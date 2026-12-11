@@ -1,0 +1,8 @@
+.tmp/
+.env
+.env.*
+*.pem
+*.key
+*.pfx
+*.p12
+__pycache__/
