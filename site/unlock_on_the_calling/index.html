@@ -1,0 +1,898 @@
+
+<!DOCTYPE html>
+
+<html class="t-html t-middle" lang="ja" prefix="og: http://ogp.me/ns#">
+<head prefix="og: http://ogp.me/ns# fb: http://ogp.me/ns/fb# article: http://ogp.me/ns/article#">
+<meta charset="utf-8"/>
+<title>電話一本でスマートロックをあけてみる | One Tech Blog</title>
+
+
+
+
+
+<style id="wp-img-auto-sizes-contain-inline-css">
+img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
+/*# sourceURL=wp-img-auto-sizes-contain-inline-css */
+</style>
+<link href="../wp-includes/css/dashicons.min.css" id="dashicons-css" media="all" rel="stylesheet"/>
+<link href="../wp-includes/js/thickbox/thickbox.css" id="thickbox-css" media="all" rel="stylesheet"/>
+<style id="wp-block-library-inline-css">
+:root{--wp-block-synced-color:#7a00df;--wp-block-synced-color--rgb:122,0,223;--wp-bound-block-color:var(--wp-block-synced-color);--wp-editor-canvas-background:#ddd;--wp-admin-theme-color:#007cba;--wp-admin-theme-color--rgb:0,124,186;--wp-admin-theme-color-darker-10:#006ba1;--wp-admin-theme-color-darker-10--rgb:0,107,160.5;--wp-admin-theme-color-darker-20:#005a87;--wp-admin-theme-color-darker-20--rgb:0,90,135;--wp-admin-border-width-focus:2px}@media (min-resolution:192dpi){:root{--wp-admin-border-width-focus:1.5px}}.wp-element-button{cursor:pointer}:root .has-very-light-gray-background-color{background-color:#eee}:root .has-very-dark-gray-background-color{background-color:#313131}:root .has-very-light-gray-color{color:#eee}:root .has-very-dark-gray-color{color:#313131}:root .has-vivid-green-cyan-to-vivid-cyan-blue-gradient-background{background:linear-gradient(135deg,#00d084,#0693e3)}:root .has-purple-crush-gradient-background{background:linear-gradient(135deg,#34e2e4,#4721fb 50%,#ab1dfe)}:root .has-hazy-dawn-gradient-background{background:linear-gradient(135deg,#faaca8,#dad0ec)}:root .has-subdued-olive-gradient-background{background:linear-gradient(135deg,#fafae1,#67a671)}:root .has-atomic-cream-gradient-background{background:linear-gradient(135deg,#fdd79a,#004a59)}:root .has-nightshade-gradient-background{background:linear-gradient(135deg,#330968,#31cdcf)}:root .has-midnight-gradient-background{background:linear-gradient(135deg,#020381,#2874fc)}:root{--wp--preset--font-size--normal:16px;--wp--preset--font-size--huge:42px}.has-regular-font-size{font-size:1em}.has-larger-font-size{font-size:2.625em}.has-normal-font-size{font-size:var(--wp--preset--font-size--normal)}.has-huge-font-size{font-size:var(--wp--preset--font-size--huge)}:root .has-text-align-center{text-align:center}:root .has-text-align-left{text-align:left}:root .has-text-align-right{text-align:right}.has-fit-text{white-space:nowrap!important}#end-resizable-editor-section{display:none}.aligncenter{clear:both}.items-justified-left{justify-content:flex-start}.items-justified-center{justify-content:center}.items-justified-right{justify-content:flex-end}.items-justified-space-between{justify-content:space-between}.screen-reader-text{word-wrap:normal!important;border:0;clip-path:inset(50%);height:1px;margin:-1px;overflow:hidden;padding:0;position:absolute;width:1px;word-break:normal!important}.screen-reader-text:focus{background-color:#ddd;clip-path:none;color:#444;display:block;font-size:1em;height:auto;left:5px;line-height:normal;padding:15px 23px 14px;text-decoration:none;top:5px;width:auto;z-index:100000}html :where(.has-border-color){border-style:solid}html :where([style^=border-color],[style*=";border-color"],[style*="; border-color"]){border-style:solid}html :where([style^=border-top-color],[style*=";border-top-color"],[style*="; border-top-color"]){border-top-style:solid}html :where([style^=border-right-color],[style*=";border-right-color"],[style*="; border-right-color"]){border-right-style:solid}html :where([style^=border-bottom-color],[style*=";border-bottom-color"],[style*="; border-bottom-color"]){border-bottom-style:solid}html :where([style^=border-left-color],[style*=";border-left-color"],[style*="; border-left-color"]){border-left-style:solid}html :where([style^=border-width],[style*=";border-width"],[style*="; border-width"]){border-style:solid}html :where([style^=border-top-width],[style*=";border-top-width"],[style*="; border-top-width"]){border-top-style:solid}html :where([style^=border-right-width],[style*=";border-right-width"],[style*="; border-right-width"]){border-right-style:solid}html :where([style^=border-bottom-width],[style*=";border-bottom-width"],[style*="; border-bottom-width"]){border-bottom-style:solid}html :where([style^=border-left-width],[style*=";border-left-width"],[style*="; border-left-width"]){border-left-style:solid}html :where(img[class*=wp-image-]){height:auto;max-width:100%}:where(figure){margin:0 0 1em}html :where(.is-position-sticky){--wp-admin--admin-bar--position-offset:var(--wp-admin--admin-bar--height,0px)}@media screen and (max-width:600px){html :where(.is-position-sticky){--wp-admin--admin-bar--position-offset:0px}}
+
+/*# sourceURL=/wp-includes/css/dist/block-library/common.min.css */
+</style>
+<style id="classic-theme-styles-inline-css">
+/*! This file is auto-generated */
+.wp-block-button__link{color:#fff;background-color:#32373c;border-radius:9999px;box-shadow:none;text-decoration:none;padding:calc(.667em + 2px) calc(1.333em + 2px);font-size:1.125em}.wp-block-file__button{background:#32373c;color:#fff;text-decoration:none}
+/*# sourceURL=/wp-includes/css/classic-themes.min.css */
+</style>
+<style id="global-styles-inline-css">
+:root{--wp--preset--aspect-ratio--square: 1;--wp--preset--aspect-ratio--4-3: 4/3;--wp--preset--aspect-ratio--3-4: 3/4;--wp--preset--aspect-ratio--3-2: 3/2;--wp--preset--aspect-ratio--2-3: 2/3;--wp--preset--aspect-ratio--16-9: 16/9;--wp--preset--aspect-ratio--9-16: 9/16;--wp--preset--color--black: #000000;--wp--preset--color--cyan-bluish-gray: #abb8c3;--wp--preset--color--white: #ffffff;--wp--preset--color--pale-pink: #f78da7;--wp--preset--color--vivid-red: #cf2e2e;--wp--preset--color--luminous-vivid-orange: #ff6900;--wp--preset--color--luminous-vivid-amber: #fcb900;--wp--preset--color--light-green-cyan: #7bdcb5;--wp--preset--color--vivid-green-cyan: #00d084;--wp--preset--color--pale-cyan-blue: #8ed1fc;--wp--preset--color--vivid-cyan-blue: #0693e3;--wp--preset--color--vivid-purple: #9b51e0;--wp--preset--gradient--vivid-cyan-blue-to-vivid-purple: linear-gradient(135deg,rgb(6,147,227) 0%,rgb(155,81,224) 100%);--wp--preset--gradient--light-green-cyan-to-vivid-green-cyan: linear-gradient(135deg,rgb(122,220,180) 0%,rgb(0,208,130) 100%);--wp--preset--gradient--luminous-vivid-amber-to-luminous-vivid-orange: linear-gradient(135deg,rgb(252,185,0) 0%,rgb(255,105,0) 100%);--wp--preset--gradient--luminous-vivid-orange-to-vivid-red: linear-gradient(135deg,rgb(255,105,0) 0%,rgb(207,46,46) 100%);--wp--preset--gradient--very-light-gray-to-cyan-bluish-gray: linear-gradient(135deg,rgb(238,238,238) 0%,rgb(169,184,195) 100%);--wp--preset--gradient--cool-to-warm-spectrum: linear-gradient(135deg,rgb(74,234,220) 0%,rgb(151,120,209) 20%,rgb(207,42,186) 40%,rgb(238,44,130) 60%,rgb(251,105,98) 80%,rgb(254,248,76) 100%);--wp--preset--gradient--blush-light-purple: linear-gradient(135deg,rgb(255,206,236) 0%,rgb(152,150,240) 100%);--wp--preset--gradient--blush-bordeaux: linear-gradient(135deg,rgb(254,205,165) 0%,rgb(254,45,45) 50%,rgb(107,0,62) 100%);--wp--preset--gradient--luminous-dusk: linear-gradient(135deg,rgb(255,203,112) 0%,rgb(199,81,192) 50%,rgb(65,88,208) 100%);--wp--preset--gradient--pale-ocean: linear-gradient(135deg,rgb(255,245,203) 0%,rgb(182,227,212) 50%,rgb(51,167,181) 100%);--wp--preset--gradient--electric-grass: linear-gradient(135deg,rgb(202,248,128) 0%,rgb(113,206,126) 100%);--wp--preset--gradient--midnight: linear-gradient(135deg,rgb(2,3,129) 0%,rgb(40,116,252) 100%);--wp--preset--font-size--small: 13px;--wp--preset--font-size--medium: 20px;--wp--preset--font-size--large: 36px;--wp--preset--font-size--x-large: 42px;--wp--preset--spacing--20: 0.44rem;--wp--preset--spacing--30: 0.67rem;--wp--preset--spacing--40: 1rem;--wp--preset--spacing--50: 1.5rem;--wp--preset--spacing--60: 2.25rem;--wp--preset--spacing--70: 3.38rem;--wp--preset--spacing--80: 5.06rem;--wp--preset--shadow--natural: 6px 6px 9px rgba(0, 0, 0, 0.2);--wp--preset--shadow--deep: 12px 12px 50px rgba(0, 0, 0, 0.4);--wp--preset--shadow--sharp: 6px 6px 0px rgba(0, 0, 0, 0.2);--wp--preset--shadow--outlined: 6px 6px 0px -3px rgb(255, 255, 255), 6px 6px rgb(0, 0, 0);--wp--preset--shadow--crisp: 6px 6px 0px rgb(0, 0, 0);}.wp-block-button{--wp--preset--dimension--25: 25%;--wp--preset--dimension--50: 50%;--wp--preset--dimension--75: 75%;--wp--preset--dimension--100: 100%;}:where(body) { margin: 0; }:where(.is-layout-flex){gap: 0.5em;}:where(.is-layout-grid){gap: 0.5em;}body .is-layout-flex{display: flex;}.is-layout-flex{flex-wrap: wrap;align-items: center;}.is-layout-flex > :is(*, div){margin: 0;}body .is-layout-grid{display: grid;}.is-layout-grid > :is(*, div){margin: 0;}body{padding-top: 0px;padding-right: 0px;padding-bottom: 0px;padding-left: 0px;}:root :where(.wp-element-button, .wp-block-button__link){background-color: #32373c;border-width: 0;color: #fff;font-family: inherit;font-size: inherit;font-style: inherit;font-weight: inherit;letter-spacing: inherit;line-height: inherit;padding-top: calc(0.667em + 2px);padding-right: calc(1.333em + 2px);padding-bottom: calc(0.667em + 2px);padding-left: calc(1.333em + 2px);text-decoration: none;text-transform: inherit;}.has-black-color{color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-color{color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-color{color: var(--wp--preset--color--white) !important;}.has-pale-pink-color{color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-color{color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-color{color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-color{color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-color{color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-color{color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-color{color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-color{color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-color{color: var(--wp--preset--color--vivid-purple) !important;}.has-black-background-color{background-color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-background-color{background-color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-background-color{background-color: var(--wp--preset--color--white) !important;}.has-pale-pink-background-color{background-color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-background-color{background-color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-background-color{background-color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-background-color{background-color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-background-color{background-color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-background-color{background-color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-background-color{background-color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-background-color{background-color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-background-color{background-color: var(--wp--preset--color--vivid-purple) !important;}.has-black-border-color{border-color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-border-color{border-color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-border-color{border-color: var(--wp--preset--color--white) !important;}.has-pale-pink-border-color{border-color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-border-color{border-color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-border-color{border-color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-border-color{border-color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-border-color{border-color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-border-color{border-color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-border-color{border-color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-border-color{border-color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-border-color{border-color: var(--wp--preset--color--vivid-purple) !important;}.has-vivid-cyan-blue-to-vivid-purple-gradient-background{background: var(--wp--preset--gradient--vivid-cyan-blue-to-vivid-purple) !important;}.has-light-green-cyan-to-vivid-green-cyan-gradient-background{background: var(--wp--preset--gradient--light-green-cyan-to-vivid-green-cyan) !important;}.has-luminous-vivid-amber-to-luminous-vivid-orange-gradient-background{background: var(--wp--preset--gradient--luminous-vivid-amber-to-luminous-vivid-orange) !important;}.has-luminous-vivid-orange-to-vivid-red-gradient-background{background: var(--wp--preset--gradient--luminous-vivid-orange-to-vivid-red) !important;}.has-very-light-gray-to-cyan-bluish-gray-gradient-background{background: var(--wp--preset--gradient--very-light-gray-to-cyan-bluish-gray) !important;}.has-cool-to-warm-spectrum-gradient-background{background: var(--wp--preset--gradient--cool-to-warm-spectrum) !important;}.has-blush-light-purple-gradient-background{background: var(--wp--preset--gradient--blush-light-purple) !important;}.has-blush-bordeaux-gradient-background{background: var(--wp--preset--gradient--blush-bordeaux) !important;}.has-luminous-dusk-gradient-background{background: var(--wp--preset--gradient--luminous-dusk) !important;}.has-pale-ocean-gradient-background{background: var(--wp--preset--gradient--pale-ocean) !important;}.has-electric-grass-gradient-background{background: var(--wp--preset--gradient--electric-grass) !important;}.has-midnight-gradient-background{background: var(--wp--preset--gradient--midnight) !important;}.has-small-font-size{font-size: var(--wp--preset--font-size--small) !important;}.has-medium-font-size{font-size: var(--wp--preset--font-size--medium) !important;}.has-large-font-size{font-size: var(--wp--preset--font-size--large) !important;}.has-x-large-font-size{font-size: var(--wp--preset--font-size--x-large) !important;}
+/*# sourceURL=global-styles-inline-css */
+</style>
+
+
+<!-- Google タグ (gtag.js) スニペット (Site Kit が追加) -->
+<!-- Google アナリティクス スニペット (Site Kit が追加) -->
+
+
+
+
+
+
+<link href="../wp-content/themes/the-thor/style.min.css" rel="stylesheet"/>
+
+
+
+<meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
+<style>
+.widget.widget_nav_menu ul.menu{border-color: rgba(65,166,222,0.15);}.widget.widget_nav_menu ul.menu li{border-color: rgba(65,166,222,0.75);}.widget.widget_nav_menu ul.menu .sub-menu li{border-color: rgba(65,166,222,0.15);}.widget.widget_nav_menu ul.menu .sub-menu li .sub-menu li:first-child{border-color: rgba(65,166,222,0.15);}.widget.widget_nav_menu ul.menu li a:hover{background-color: rgba(65,166,222,0.75);}.widget.widget_nav_menu ul.menu .current-menu-item > a{background-color: rgba(65,166,222,0.75);}.widget.widget_nav_menu ul.menu li .sub-menu li a:before {color:#41a6de;}.widget.widget_nav_menu ul.menu li a{background-color:#41a6de;}.widget.widget_nav_menu ul.menu .sub-menu a:hover{color:#41a6de;}.widget.widget_nav_menu ul.menu .sub-menu .current-menu-item a{color:#41a6de;}.widget.widget_categories ul{border-color: rgba(65,166,222,0.15);}.widget.widget_categories ul li{border-color: rgba(65,166,222,0.75);}.widget.widget_categories ul .children li{border-color: rgba(65,166,222,0.15);}.widget.widget_categories ul .children li .children li:first-child{border-color: rgba(65,166,222,0.15);}.widget.widget_categories ul li a:hover{background-color: rgba(65,166,222,0.75);}.widget.widget_categories ul .current-menu-item > a{background-color: rgba(65,166,222,0.75);}.widget.widget_categories ul li .children li a:before {color:#41a6de;}.widget.widget_categories ul li a{background-color:#41a6de;}.widget.widget_categories ul .children a:hover{color:#41a6de;}.widget.widget_categories ul .children .current-menu-item a{color:#41a6de;}.widgetSearch__input:hover{border-color:#41a6de;}.widgetCatTitle{background-color:#41a6de;}.widgetCatTitle__inner{background-color:#41a6de;}.widgetSearch__submit:hover{background-color:#41a6de;}.widgetProfile__sns{background-color:#41a6de;}.widget.widget_calendar .calendar_wrap tbody a:hover{background-color:#41a6de;}.widget ul li a:hover{color:#41a6de;}.widget.widget_rss .rsswidget:hover{color:#41a6de;}.widget.widget_tag_cloud a:hover{background-color:#41a6de;}.widget select:hover{border-color:#41a6de;}.widgetSearch__checkLabel:hover:after{border-color:#41a6de;}.widgetSearch__check:checked .widgetSearch__checkLabel:before, .widgetSearch__check:checked + .widgetSearch__checkLabel:before{border-color:#41a6de;}.widgetTab__item.current{border-top-color:#41a6de;}.widgetTab__item:hover{border-top-color:#41a6de;}.searchHead__title{background-color:#41a6de;}.searchHead__submit:hover{color:#41a6de;}.menuBtn__close:hover{color:#41a6de;}.menuBtn__link:hover{color:#41a6de;}@media only screen and (min-width: 992px){.menuBtn__link {background-color:#41a6de;}}.t-headerCenter .menuBtn__link:hover{color:#41a6de;}.searchBtn__close:hover{color:#41a6de;}.searchBtn__link:hover{color:#41a6de;}.breadcrumb__item a:hover{color:#41a6de;}.pager__item{color:#41a6de;}.pager__item:hover, .pager__item-current{background-color:#41a6de; color:#fff;}.page-numbers{color:#41a6de;}.page-numbers:hover, .page-numbers.current{background-color:#41a6de; color:#fff;}.pagePager__item{color:#41a6de;}.pagePager__item:hover, .pagePager__item-current{background-color:#41a6de; color:#fff;}.heading a:hover{color:#41a6de;}.eyecatch__cat{background-color:#41a6de;}.the__category{background-color:#41a6de;}.dateList__item a:hover{color:#41a6de;}.controllerFooter__item:last-child{background-color:#41a6de;}.controllerFooter__close{background-color:#41a6de;}.bottomFooter__topBtn{background-color:#41a6de;}.mask-color{background-color:#41a6de;}.mask-colorgray{background-color:#41a6de;}.pickup3__item{background-color:#41a6de;}.categoryBox__title{color:#41a6de;}.comments__list .comment-meta{background-color:#41a6de;}.comment-respond .submit{background-color:#41a6de;}.prevNext__pop{background-color:#41a6de;}.swiper-pagination-bullet-active{background-color:#41a6de;}.swiper-slider .swiper-button-next, .swiper-slider .swiper-container-rtl .swiper-button-prev, .swiper-slider .swiper-button-prev, .swiper-slider .swiper-container-rtl .swiper-button-next	{background-color:#41a6de;}body{background:#ffffff;}.l-header{background-color:#ffffff;}.globalNavi::before{background: -webkit-gradient(linear,left top,right top,color-stop(0%,rgba(255,255,255,0)),color-stop(100%,#ffffff));}.snsFooter{background-color:#41a6de}.widget-main .heading.heading-widget{background-color:#41a6de}.widget-main .heading.heading-widgetsimple{background-color:#41a6de}.widget-main .heading.heading-widgetsimplewide{background-color:#41a6de}.widget-main .heading.heading-widgetwide{background-color:#41a6de}.widget-main .heading.heading-widgetbottom:before{border-color:#41a6de}.widget-main .heading.heading-widgetborder{border-color:#41a6de}.widget-main .heading.heading-widgetborder::before,.widget-main .heading.heading-widgetborder::after{background-color:#41a6de}.widget-side .heading.heading-widget{background-color:#7c9ac1}.widget-side .heading.heading-widgetsimple{background-color:#7c9ac1}.widget-side .heading.heading-widgetsimplewide{background-color:#7c9ac1}.widget-side .heading.heading-widgetwide{background-color:#7c9ac1}.widget-side .heading.heading-widgetbottom:before{border-color:#7c9ac1}.widget-side .heading.heading-widgetborder{border-color:#7c9ac1}.widget-side .heading.heading-widgetborder::before,.widget-side .heading.heading-widgetborder::after{background-color:#7c9ac1}.widget-foot .heading.heading-widget{background-color:#41a6de}.widget-foot .heading.heading-widgetsimple{background-color:#41a6de}.widget-foot .heading.heading-widgetsimplewide{background-color:#41a6de}.widget-foot .heading.heading-widgetwide{background-color:#41a6de}.widget-foot .heading.heading-widgetbottom:before{border-color:#41a6de}.widget-foot .heading.heading-widgetborder{border-color:#41a6de}.widget-foot .heading.heading-widgetborder::before,.widget-foot .heading.heading-widgetborder::after{background-color:#41a6de}.widget-menu .heading.heading-widget{background-color:#005bac}.widget-menu .heading.heading-widgetsimple{background-color:#005bac}.widget-menu .heading.heading-widgetsimplewide{background-color:#005bac}.widget-menu .heading.heading-widgetwide{background-color:#005bac}.widget-menu .heading.heading-widgetbottom:before{border-color:#005bac}.widget-menu .heading.heading-widgetborder{border-color:#005bac}.widget-menu .heading.heading-widgetborder::before,.widget-menu .heading.heading-widgetborder::after{background-color:#005bac}.still{height: 150px;}@media only screen and (min-width: 768px){.still {height: 500px;}}.still__bg.mask.mask-color{background-color:#efe4da}.rankingBox__bg{background-color:#41a6de}.the__ribbon{background-color:#bc3531}.the__ribbon:after{border-left-color:#bc3531; border-right-color:#bc3531}.eyecatch__link.eyecatch__link-mask:hover::after {background-color: rgba(255,255,255,0.5);}.eyecatch__link.eyecatch__link-maskzoom:hover::after {background-color: rgba(255,255,255,0.5);}.eyecatch__link.eyecatch__link-maskzoomrotate:hover::after {background-color: rgba(255,255,255,0.5);}.postcta-bg{background-color:#3970a2}.content .afTagBox__btnDetail{background-color:#005bac;}.widget .widgetAfTag__btnDetail{background-color:#005bac;}.content .afTagBox__btnAf{background-color:#005bac;}.widget .widgetAfTag__btnAf{background-color:#005bac;}.content a{color:#005bac;}.phrase a{color:#005bac;}.content .sitemap li a:hover{color:#005bac;}.content h2 a:hover,.content h3 a:hover,.content h4 a:hover,.content h5 a:hover{color:#005bac;}.content ul.menu li a:hover{color:#005bac;}.content .es-LiconBox:before{background-color:#a83f3f;}.content .es-LiconCircle:before{background-color:#a83f3f;}.content .es-BTiconBox:before{background-color:#a83f3f;}.content .es-BTiconCircle:before{background-color:#a83f3f;}.content .es-BiconObi{border-color:#a83f3f;}.content .es-BiconCorner:before{background-color:#a83f3f;}.content .es-BiconCircle:before{background-color:#a83f3f;}.content .es-BmarkHatena::before{background-color:#005293;}.content .es-BmarkExcl::before{background-color:#b60105;}.content .es-BmarkQ::before{background-color:#005293;}.content .es-BmarkQ::after{border-top-color:#005293;}.content .es-BmarkA::before{color:#b60105;}.content .es-BsubTradi::before{color:#ffffff;background-color:#b60105;border-color:#b60105;}.btn__link-primary{color:#ffffff; background-color:#b2384e;}.content .btn__link-primary{color:#ffffff; background-color:#b2384e;}.searchBtn__contentInner .btn__link-search{color:#ffffff; background-color:#b2384e;}.btn__link-secondary{color:#ffffff; background-color:#b2384e;}.content .btn__link-secondary{color:#ffffff; background-color:#b2384e;}.btn__link-search{color:#ffffff; background-color:#b2384e;}.btn__link-normal{color:#b2384e;}.content .btn__link-normal{color:#b2384e;}.btn__link-normal:hover{background-color:#b2384e;}.content .btn__link-normal:hover{background-color:#b2384e;}.comments__list .comment-reply-link{color:#b2384e;}.comments__list .comment-reply-link:hover{background-color:#b2384e;}@media only screen and (min-width: 992px){.subNavi__link-pickup{color:#b2384e;}}@media only screen and (min-width: 992px){.subNavi__link-pickup:hover{background-color:#b2384e;}}.partsH2-4 h2{color:#191919;}.partsH2-4 h2::before{border-color:#b2384e;}.partsH2-4 h2::after{border-color:#d8d8d8;}.partsH3-61 h3{color:#191919;}.partsH3-61 h3::after{background-color:#b2384e;}.content h4{color:#191919}.content h5{color:#191919}.content ul > li::before{color:#a83f3f;}.content ul{color:#191919;}.content ol > li::before{color:#a83f3f; border-color:#a83f3f;}.content ol > li > ol > li::before{background-color:#a83f3f; border-color:#a83f3f;}.content ol > li > ol > li > ol > li::before{color:#a83f3f; border-color:#a83f3f;}.content ol{color:#191919;}.content .balloon .balloon__text{color:#191919; background-color:#f2f2f2;}.content .balloon .balloon__text-left:before{border-left-color:#f2f2f2;}.content .balloon .balloon__text-right:before{border-right-color:#f2f2f2;}.content .balloon-boder .balloon__text{color:#191919; background-color:#ffffff;  border-color:#d8d8d8;}.content .balloon-boder .balloon__text-left:before{border-left-color:#d8d8d8;}.content .balloon-boder .balloon__text-left:after{border-left-color:#ffffff;}.content .balloon-boder .balloon__text-right:before{border-right-color:#d8d8d8;}.content .balloon-boder .balloon__text-right:after{border-right-color:#ffffff;}.content blockquote{color:#191919; background-color:#f2f2f2;}.content blockquote::before{color:#d8d8d8;}.content table{color:#191919; border-top-color:#E5E5E5; border-left-color:#E5E5E5;}.content table th{background:#7f7f7f; color:#ffffff; ;border-right-color:#E5E5E5; border-bottom-color:#E5E5E5;}.content table td{background:#ffffff; ;border-right-color:#E5E5E5; border-bottom-color:#E5E5E5;}.content table tr:nth-child(odd) td{background-color:#f2f2f2;}
+</style>
+<link href="../wp-content/uploads/2020/10/cropped-ico_otb-32x32.png" rel="icon" sizes="32x32"/>
+<link href="../wp-content/uploads/2020/10/cropped-ico_otb-192x192.png" rel="icon" sizes="192x192"/>
+<link href="../wp-content/uploads/2020/10/cropped-ico_otb-180x180.png" rel="apple-touch-icon"/>
+
+<style id="wp-custom-css">
+.eyecatch .eyecatch__link img{transition:.8s;}
+.bottomFooter{background:#ebeef2;}
+.bottomFooter__copyright, .bottomFooter__producer{color:#888;}
+.searchHead__keywordItem{color:rgba(0,0,0,.5);}
+.searchHead__keywordItem a:hover{color:#41a6de;}
+.breadcrumb{background:#fff;border-bottom:none;}
+.searchHead{border-top:1px solid #ddd;border-bottom:1px solid #ddd;}
+.searchHead__input{border:1px solid #ddd}
+.searchHead__submit{background:#41a6de;color:#fff;}
+.searchHead__title{background:#ebeef2;color:#888;}
+.partsH2-4 h2::before, .partsH3-4 h3::before, .partsH4-4 h4::before, .partsH5-4 h5::before{border-color:#41a6de;}
+.partsH3-61 h3::after{background-color:#41a6de;}
+.content ol>li:before, .content ul>li:before{color:#41a6de;border-color:#41a6de;}
+.postcta-bg{background-color:#fff;}
+
+.t-logoPc70 .siteTitle__logo{height:80px!important;}
+.footer{
+    display: flex;
+    justify-content: space-between;
+    width: 90%;
+    max-width: 1200px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* 画像がダウンロードできないようにする */
+/* 
+img {
+pointer-events: none;
+}
+*/
+
+/* サイトシール */
+#ss_gmo_globalsign_secured_site_seal {
+    display: inline-block;
+}
+#ss_gmo_globalsign_img{
+	  pointer-events: auto;
+}
+#csi_siteseal_image{
+	  pointer-events: auto;
+}
+
+/* Security Footer */
+.gmo-security-footer {
+	padding-bottom: 20px;
+	line-height: 1;
+}
+
+.gmo-security-footer__inner,
+.sns-icons ul {
+	display: flex;
+}
+
+.gmo-security-footer__inner {
+	width: 100%;
+	max-width: 1040px;
+	box-sizing: border-box;
+	margin: 0 auto;
+	padding: 20px 10px;
+	gap: 20px;
+
+	@media screen and (max-width: 768px) {
+		flex-direction: column;
+		align-items: center;
+
+	}
+}
+
+.sns-icons ul {
+	align-items: center;
+	gap: 10px;
+}
+
+/**
+ * WP Editor.mdが廃止になったので、CSSだけコピー
+ * prism.js default theme for JavaScript, CSS and HTML
+ * Based on dabblet (http://dabblet.com)
+ * @author Lea Verou
+ */
+
+code[class*="language-"],
+pre[class*="language-"] {
+	color: black;
+	background: none;
+	text-shadow: 0 1px white;
+	font-family: Consolas, Monaco, 'Andale Mono', 'Ubuntu Mono', monospace;
+	font-size: 1em;
+	text-align: left;
+	white-space: pre;
+	word-spacing: normal;
+	word-break: normal;
+	word-wrap: normal;
+	line-height: 1.5;
+
+	-moz-tab-size: 4;
+	-o-tab-size: 4;
+	tab-size: 4;
+
+	-webkit-hyphens: none;
+	-moz-hyphens: none;
+	-ms-hyphens: none;
+	hyphens: none;
+}
+
+pre[class*="language-"]::-moz-selection, pre[class*="language-"] ::-moz-selection,
+code[class*="language-"]::-moz-selection, code[class*="language-"] ::-moz-selection {
+	text-shadow: none;
+	background: #b3d4fc;
+}
+
+pre[class*="language-"]::selection, pre[class*="language-"] ::selection,
+code[class*="language-"]::selection, code[class*="language-"] ::selection {
+	text-shadow: none;
+	background: #b3d4fc;
+}
+
+@media print {
+	code[class*="language-"],
+	pre[class*="language-"] {
+		text-shadow: none;
+	}
+}
+
+/* Code blocks */
+pre[class*="language-"] {
+	padding: 1em;
+	margin: .5em 0;
+	overflow: auto;
+}
+
+:not(pre) > code[class*="language-"],
+pre[class*="language-"] {
+	background: #f5f2f0;
+}
+
+/* Inline code */
+:not(pre) > code[class*="language-"] {
+	padding: .1em;
+	border-radius: .3em;
+	white-space: normal;
+}
+
+.token.comment,
+.token.prolog,
+.token.doctype,
+.token.cdata {
+	color: slategray;
+}
+
+.token.punctuation {
+	color: #999;
+}
+
+.token.namespace {
+	opacity: .7;
+}
+
+.token.property,
+.token.tag,
+.token.boolean,
+.token.number,
+.token.constant,
+.token.symbol,
+.token.deleted {
+	color: #905;
+}
+
+.token.selector,
+.token.attr-name,
+.token.string,
+.token.char,
+.token.builtin,
+.token.inserted {
+	color: #690;
+}
+
+.token.operator,
+.token.entity,
+.token.url,
+.language-css .token.string,
+.style .token.string {
+	color: #9a6e3a;
+	background: hsla(0, 0%, 100%, .5);
+}
+
+.token.atrule,
+.token.attr-value,
+.token.keyword {
+	color: #07a;
+}
+
+.token.function,
+.token.class-name {
+	color: #DD4A68;
+}
+
+.token.regex,
+.token.important,
+.token.variable {
+	color: #e90;
+}
+
+.token.important,
+.token.bold {
+	font-weight: bold;
+}
+.token.italic {
+	font-style: italic;
+}
+
+.token.entity {
+	cursor: help;
+}
+</style>
+
+
+
+
+
+
+
+
+
+<link href="../wp-includes/js/mediaelement/mediaelementplayer-legacy.min.css" id="mediaelement-css" media="all" rel="stylesheet"/>
+<link href="../wp-includes/js/mediaelement/wp-mediaelement.min.css" id="wp-mediaelement-css" media="all" rel="stylesheet"/>
+<meta content="noindex, nofollow" name="robots"/></head>
+<body class="t-noto t-logoSp40 t-logoPc70 t-naviNoneSp t-naviNonePc t-headerCenter" id="top"><aside style="padding:.4rem 1rem;text-align:center;background:#f1f3f5;color:#30343b;font:14px sans-serif">配信検証用のコピーです。元サイトは tech.gmogshd.com です。</aside>
+<!--l-header-->
+<header class="l-header l-header-border">
+<div class="container container-header">
+<!--logo-->
+<p class="siteTitle">
+<a class="siteTitle__link" href="../">
+<img alt="One Tech Blog" class="siteTitle__logo" height="320" src="../wp-content/uploads/2024/07/logo.png" width="510"/>
+</a>
+</p> <!--/logo-->
+<!--searchBtn-->
+<div class="searchBtn searchBtn-right">
+<input class="searchBtn__checkbox" id="searchBtn-checkbox" type="checkbox"/>
+<label class="searchBtn__link searchBtn__link-text icon-search" for="searchBtn-checkbox"></label>
+<label class="searchBtn__unshown" for="searchBtn-checkbox"></label>
+<div class="searchBtn__content">
+<div class="searchBtn__scroll">
+<label class="searchBtn__close" for="searchBtn-checkbox"><i class="icon-close"></i>CLOSE</label>
+<div class="searchBtn__contentInner">
+<aside class="widget">
+<div class="widgetSearch">
+
+</div>
+</aside>
+</div>
+</div>
+</div>
+</div>
+<!--/searchBtn-->
+<!--menuBtn-->
+<div class="menuBtn">
+<input class="menuBtn__checkbox" id="menuBtn-checkbox" type="checkbox"/>
+<label class="menuBtn__link menuBtn__link-text icon-menu" for="menuBtn-checkbox"></label>
+<label class="menuBtn__unshown" for="menuBtn-checkbox"></label>
+<div class="menuBtn__content">
+<div class="menuBtn__scroll">
+<label class="menuBtn__close" for="menuBtn-checkbox"><i class="icon-close"></i>CLOSE</label>
+<div class="menuBtn__contentInner">
+<aside class="widget widget-menu widget_categories"><h2 class="heading heading-widget">カテゴリー一覧</h2>
+<ul>
+<li class="cat-item cat-item-84"><a href="../category/3dcg/">3DCG</a>
+</li>
+<li class="cat-item cat-item-13"><a href="../category/ai/">AI</a>
+</li>
+<li class="cat-item cat-item-43"><a href="../category/backend/">Backend</a>
+</li>
+<li class="cat-item cat-item-29"><a href="../category/blockchain/">Blockchain</a>
+</li>
+<li class="cat-item cat-item-3"><a href="../category/decentralized-identity/">Decentralized Identity</a>
+</li>
+<li class="cat-item cat-item-103"><a href="../category/decision-model/">Decision model</a>
+</li>
+<li class="cat-item cat-item-60"><a href="../category/drone/">Drone</a>
+</li>
+<li class="cat-item cat-item-61"><a href="../category/evtol/">eVTOL</a>
+</li>
+<li class="cat-item cat-item-16"><a href="../category/frontend/">Frontend</a>
+</li>
+<li class="cat-item cat-item-15"><a href="../category/general/">General</a>
+</li>
+<li class="cat-item cat-item-83"><a href="../category/infra/">Infra</a>
+</li>
+<li class="cat-item cat-item-8"><a href="../category/iot/">IoT</a>
+</li>
+<li class="cat-item cat-item-49"><a href="../category/mobile/">Mobile</a>
+</li>
+<li class="cat-item cat-item-30"><a href="../category/nft/">NFT</a>
+</li>
+<li class="cat-item cat-item-56"><a href="../category/playcanvas/">PlayCanvas</a>
+</li>
+<li class="cat-item cat-item-23"><a href="../category/programming/">Programming</a>
+</li>
+<li class="cat-item cat-item-2"><a href="../category/security/">Security</a>
+</li>
+<li class="cat-item cat-item-101"><a href="../category/voice/">voice</a>
+</li>
+<li class="cat-item cat-item-57"><a href="../category/xr/">XR</a>
+</li>
+</ul>
+</aside><aside class="widget widget-menu widget_tag_cloud"><h2 class="heading heading-widget">タグ一覧</h2><div class="tagcloud"><a aria-label="3DCG (2個の項目)" class="tag-cloud-link tag-link-0 tag-link-position-1" href="https://tech.gmogshd.com/tag/3dcg/" style="font-size: 10.172413793103pt;">3DCG</a>
+<a aria-label="3DGS (2個の項目)" class="tag-cloud-link tag-link-1 tag-link-position-2" href="https://tech.gmogshd.com/tag/3dgs/" style="font-size: 10.172413793103pt;">3DGS</a>
+<a aria-label="A2A (1個の項目)" class="tag-cloud-link tag-link-2 tag-link-position-3" href="https://tech.gmogshd.com/tag/a2a/" style="font-size: 8pt;">A2A</a>
+<a aria-label="Actcast (1個の項目)" class="tag-cloud-link tag-link-3 tag-link-position-4" href="https://tech.gmogshd.com/tag/actcast/" style="font-size: 8pt;">Actcast</a>
+<a aria-label="AI (4個の項目)" class="tag-cloud-link tag-link-4 tag-link-position-5" href="https://tech.gmogshd.com/tag/ai/" style="font-size: 12.827586206897pt;">AI</a>
+<a aria-label="ALTUS (3個の項目)" class="tag-cloud-link tag-link-5 tag-link-position-6" href="https://tech.gmogshd.com/tag/altus/" style="font-size: 11.620689655172pt;">ALTUS</a>
+<a aria-label="Amplify (2個の項目)" class="tag-cloud-link tag-link-6 tag-link-position-7" href="https://tech.gmogshd.com/tag/amplify/" style="font-size: 10.172413793103pt;">Amplify</a>
+<a aria-label="Antigravity (1個の項目)" class="tag-cloud-link tag-link-7 tag-link-position-8" href="https://tech.gmogshd.com/tag/antigravity/" style="font-size: 8pt;">Antigravity</a>
+<a aria-label="AP2 (1個の項目)" class="tag-cloud-link tag-link-8 tag-link-position-9" href="https://tech.gmogshd.com/tag/ap2/" style="font-size: 8pt;">AP2</a>
+<a aria-label="AWS (5個の項目)" class="tag-cloud-link tag-link-9 tag-link-position-10" href="https://tech.gmogshd.com/tag/aws/" style="font-size: 13.793103448276pt;">AWS</a>
+<a aria-label="Azure (1個の項目)" class="tag-cloud-link tag-link-10 tag-link-position-11" href="https://tech.gmogshd.com/tag/azure/" style="font-size: 8pt;">Azure</a>
+<a aria-label="Blockchain (1個の項目)" class="tag-cloud-link tag-link-11 tag-link-position-12" href="https://tech.gmogshd.com/tag/blockchain/" style="font-size: 8pt;">Blockchain</a>
+<a aria-label="C2PA (3個の項目)" class="tag-cloud-link tag-link-12 tag-link-position-13" href="https://tech.gmogshd.com/tag/c2pa/" style="font-size: 11.620689655172pt;">C2PA</a>
+<a aria-label="ChatGPT (1個の項目)" class="tag-cloud-link tag-link-13 tag-link-position-14" href="https://tech.gmogshd.com/tag/chatgpt/" style="font-size: 8pt;">ChatGPT</a>
+<a aria-label="CI/CD (2個の項目)" class="tag-cloud-link tag-link-14 tag-link-position-15" href="https://tech.gmogshd.com/tag/ci-cd/" style="font-size: 10.172413793103pt;">CI/CD</a>
+<a aria-label="cloud (1個の項目)" class="tag-cloud-link tag-link-15 tag-link-position-16" href="https://tech.gmogshd.com/tag/cloud/" style="font-size: 8pt;">cloud</a>
+<a aria-label="Cloudstack (1個の項目)" class="tag-cloud-link tag-link-16 tag-link-position-17" href="https://tech.gmogshd.com/tag/cloudstack/" style="font-size: 8pt;">Cloudstack</a>
+<a aria-label="Docker (3個の項目)" class="tag-cloud-link tag-link-17 tag-link-position-18" href="https://tech.gmogshd.com/tag/docker/" style="font-size: 11.620689655172pt;">Docker</a>
+<a aria-label="Drone (2個の項目)" class="tag-cloud-link tag-link-18 tag-link-position-19" href="https://tech.gmogshd.com/tag/drone/" style="font-size: 10.172413793103pt;">Drone</a>
+<a aria-label="ECS (1個の項目)" class="tag-cloud-link tag-link-19 tag-link-position-20" href="https://tech.gmogshd.com/tag/ecs/" style="font-size: 8pt;">ECS</a>
+<a aria-label="Ethereum (1個の項目)" class="tag-cloud-link tag-link-20 tag-link-position-21" href="https://tech.gmogshd.com/tag/ethereum/" style="font-size: 8pt;">Ethereum</a>
+<a aria-label="eVTOL (1個の項目)" class="tag-cloud-link tag-link-21 tag-link-position-22" href="https://tech.gmogshd.com/tag/evtol/" style="font-size: 8pt;">eVTOL</a>
+<a aria-label="Fargate (1個の項目)" class="tag-cloud-link tag-link-22 tag-link-position-23" href="https://tech.gmogshd.com/tag/fargate/" style="font-size: 8pt;">Fargate</a>
+<a aria-label="Flask (1個の項目)" class="tag-cloud-link tag-link-23 tag-link-position-24" href="https://tech.gmogshd.com/tag/flask/" style="font-size: 8pt;">Flask</a>
+<a aria-label="Gaussian Splatting (1個の項目)" class="tag-cloud-link tag-link-24 tag-link-position-25" href="https://tech.gmogshd.com/tag/gaussian-splatting/" style="font-size: 8pt;">Gaussian Splatting</a>
+<a aria-label="Hypeledger (1個の項目)" class="tag-cloud-link tag-link-25 tag-link-position-26" href="https://tech.gmogshd.com/tag/hypeledger/" style="font-size: 8pt;">Hypeledger</a>
+<a aria-label="Hyperledger (20個の項目)" class="tag-cloud-link tag-link-26 tag-link-position-27" href="https://tech.gmogshd.com/tag/hyperledger/" style="font-size: 20.310344827586pt;">Hyperledger</a>
+<a aria-label="Iac (1個の項目)" class="tag-cloud-link tag-link-27 tag-link-position-28" href="https://tech.gmogshd.com/tag/iac/" style="font-size: 8pt;">Iac</a>
+<a aria-label="Identity (1個の項目)" class="tag-cloud-link tag-link-28 tag-link-position-29" href="https://tech.gmogshd.com/tag/identity/" style="font-size: 8pt;">Identity</a>
+<a aria-label="Identity Wallet (1個の項目)" class="tag-cloud-link tag-link-29 tag-link-position-30" href="https://tech.gmogshd.com/tag/identity-wallet/" style="font-size: 8pt;">Identity Wallet</a>
+<a aria-label="iOS (1個の項目)" class="tag-cloud-link tag-link-30 tag-link-position-31" href="https://tech.gmogshd.com/tag/ios/" style="font-size: 8pt;">iOS</a>
+<a aria-label="IoT (1個の項目)" class="tag-cloud-link tag-link-31 tag-link-position-32" href="https://tech.gmogshd.com/tag/iot/" style="font-size: 8pt;">IoT</a>
+<a aria-label="JAMStack (1個の項目)" class="tag-cloud-link tag-link-32 tag-link-position-33" href="https://tech.gmogshd.com/tag/jamstack/" style="font-size: 8pt;">JAMStack</a>
+<a aria-label="Java (1個の項目)" class="tag-cloud-link tag-link-33 tag-link-position-34" href="https://tech.gmogshd.com/tag/java/" style="font-size: 8pt;">Java</a>
+<a aria-label="JOSE (1個の項目)" class="tag-cloud-link tag-link-34 tag-link-position-35" href="https://tech.gmogshd.com/tag/jose/" style="font-size: 8pt;">JOSE</a>
+<a aria-label="JWT (2個の項目)" class="tag-cloud-link tag-link-35 tag-link-position-36" href="https://tech.gmogshd.com/tag/jwt/" style="font-size: 10.172413793103pt;">JWT</a>
+<a aria-label="KERI (2個の項目)" class="tag-cloud-link tag-link-36 tag-link-position-37" href="https://tech.gmogshd.com/tag/keri/" style="font-size: 10.172413793103pt;">KERI</a>
+<a aria-label="Node.js (1個の項目)" class="tag-cloud-link tag-link-37 tag-link-position-38" href="https://tech.gmogshd.com/tag/node-js/" style="font-size: 8pt;">Node.js</a>
+<a aria-label="OID4VC (1個の項目)" class="tag-cloud-link tag-link-38 tag-link-position-39" href="https://tech.gmogshd.com/tag/oid4vc/" style="font-size: 8pt;">OID4VC</a>
+<a aria-label="Open Wallet Foundation (1個の項目)" class="tag-cloud-link tag-link-39 tag-link-position-40" href="https://tech.gmogshd.com/tag/open-wallet-foundation/" style="font-size: 8pt;">Open Wallet Foundation</a>
+<a aria-label="PlayCanvas (1個の項目)" class="tag-cloud-link tag-link-40 tag-link-position-41" href="https://tech.gmogshd.com/tag/playcanvas/" style="font-size: 8pt;">PlayCanvas</a>
+<a aria-label="Plesk (2個の項目)" class="tag-cloud-link tag-link-41 tag-link-position-42" href="https://tech.gmogshd.com/tag/plesk/" style="font-size: 10.172413793103pt;">Plesk</a>
+<a aria-label="Python (1個の項目)" class="tag-cloud-link tag-link-42 tag-link-position-43" href="https://tech.gmogshd.com/tag/python/" style="font-size: 8pt;">Python</a>
+<a aria-label="RaspberryPi (4個の項目)" class="tag-cloud-link tag-link-43 tag-link-position-44" href="https://tech.gmogshd.com/tag/raspberrypi/" style="font-size: 12.827586206897pt;">RaspberryPi</a>
+<a aria-label="Serverless (2個の項目)" class="tag-cloud-link tag-link-44 tag-link-position-45" href="https://tech.gmogshd.com/tag/serverless/" style="font-size: 10.172413793103pt;">Serverless</a>
+<a aria-label="Shap-E (1個の項目)" class="tag-cloud-link tag-link-45 tag-link-position-46" href="https://tech.gmogshd.com/tag/shap-e/" style="font-size: 8pt;">Shap-E</a>
+<a aria-label="SSI (4個の項目)" class="tag-cloud-link tag-link-46 tag-link-position-47" href="https://tech.gmogshd.com/tag/ssi/" style="font-size: 12.827586206897pt;">SSI</a>
+<a aria-label="Stablecoin (1個の項目)" class="tag-cloud-link tag-link-47 tag-link-position-48" href="https://tech.gmogshd.com/tag/stablecoin/" style="font-size: 8pt;">Stablecoin</a>
+<a aria-label="Swift (1個の項目)" class="tag-cloud-link tag-link-48 tag-link-position-49" href="https://tech.gmogshd.com/tag/swift/" style="font-size: 8pt;">Swift</a>
+<a aria-label="SwiftUI (1個の項目)" class="tag-cloud-link tag-link-49 tag-link-position-50" href="https://tech.gmogshd.com/tag/swiftui/" style="font-size: 8pt;">SwiftUI</a>
+<a aria-label="Terraform (1個の項目)" class="tag-cloud-link tag-link-50 tag-link-position-51" href="https://tech.gmogshd.com/tag/terraform/" style="font-size: 8pt;">Terraform</a>
+<a aria-label="UIKit (1個の項目)" class="tag-cloud-link tag-link-51 tag-link-position-52" href="https://tech.gmogshd.com/tag/uikit/" style="font-size: 8pt;">UIKit</a>
+<a aria-label="Verifiable Credentials (28個の項目)" class="tag-cloud-link tag-link-52 tag-link-position-53" href="https://tech.gmogshd.com/tag/verifiable-credentials/" style="font-size: 22pt;">Verifiable Credentials</a>
+<a aria-label="Vue.js (2個の項目)" class="tag-cloud-link tag-link-53 tag-link-position-54" href="https://tech.gmogshd.com/tag/vue-js/" style="font-size: 10.172413793103pt;">Vue.js</a>
+<a aria-label="W3C DIDs (26個の項目)" class="tag-cloud-link tag-link-54 tag-link-position-55" href="https://tech.gmogshd.com/tag/w3c-dids/" style="font-size: 21.637931034483pt;">W3C DIDs</a>
+<a aria-label="Web5 (2個の項目)" class="tag-cloud-link tag-link-55 tag-link-position-56" href="https://tech.gmogshd.com/tag/web5/" style="font-size: 10.172413793103pt;">Web5</a>
+<a aria-label="WebXR (1個の項目)" class="tag-cloud-link tag-link-56 tag-link-position-57" href="https://tech.gmogshd.com/tag/webxr/" style="font-size: 8pt;">WebXR</a>
+<a aria-label="x.509 (2個の項目)" class="tag-cloud-link tag-link-57 tag-link-position-58" href="https://tech.gmogshd.com/tag/x-509/" style="font-size: 10.172413793103pt;">x.509</a>
+<a aria-label="ZKP (1個の項目)" class="tag-cloud-link tag-link-58 tag-link-position-59" href="https://tech.gmogshd.com/tag/zkp/" style="font-size: 8pt;">ZKP</a>
+<a aria-label="ホラクラシー (1個の項目)" class="tag-cloud-link tag-link-59 tag-link-position-60" href="https://tech.gmogshd.com/tag/%e3%83%9b%e3%83%a9%e3%82%af%e3%83%a9%e3%82%b7%e3%83%bc/" style="font-size: 8pt;">ホラクラシー</a>
+<a aria-label="技術書典 (1個の項目)" class="tag-cloud-link tag-link-60 tag-link-position-61" href="https://tech.gmogshd.com/tag/%e6%8a%80%e8%a1%93%e6%9b%b8%e5%85%b8/" style="font-size: 8pt;">技術書典</a>
+<a aria-label="画像処理 (1個の項目)" class="tag-cloud-link tag-link-61 tag-link-position-62" href="https://tech.gmogshd.com/tag/%e7%94%bb%e5%83%8f%e5%87%a6%e7%90%86/" style="font-size: 8pt;">画像処理</a>
+<a aria-label="空飛ぶクルマ (2個の項目)" class="tag-cloud-link tag-link-62 tag-link-position-63" href="https://tech.gmogshd.com/tag/%e7%a9%ba%e9%a3%9b%e3%81%b6%e3%82%af%e3%83%ab%e3%83%9e/" style="font-size: 10.172413793103pt;">空飛ぶクルマ</a></div>
+</aside> </div>
+</div>
+</div>
+</div>
+<!--/menuBtn-->
+</div>
+</header>
+<!--/l-header-->
+<!--l-headerBottom-->
+<div class="l-headerBottom">
+</div>
+<!--l-headerBottom-->
+<div class="wider">
+<div class="breadcrumb"><ul class="breadcrumb__list container"><li class="breadcrumb__item icon-home"><a href="../">HOME</a></li><li class="breadcrumb__item"><a href="../category/iot/">IoT</a></li><li class="breadcrumb__item breadcrumb__item-current"><a href="./">電話一本でスマートロックをあけてみる</a></li></ul></div> </div>
+<!--l-wrapper-->
+<div class="l-wrapper">
+<!--l-main-->
+<main class="l-main l-main-wide700">
+<div class="dividerBottom">
+<h1 class="heading heading-primary">電話一本でスマートロックをあけてみる</h1>
+<ul class="dateList dateList-main">
+<li class="dateList__item icon-clock">2021-08-17</li>
+<li class="dateList__item icon-update">2024-11-28</li>
+<li class="dateList__item icon-folder"><a href="../category/iot/" rel="category tag">IoT</a></li>
+<li class="dateList__item icon-eye">1318回</li>
+<li class="dateList__item icon-bubble2" title="コメント数">0件</li>
+</ul>
+<div class="eyecatch eyecatch-main">
+<span class="eyecatch__cat eyecatch__cat-big cc-bg8"><a href="../category/iot/">IoT</a></span> <span class="eyecatch__link">
+<img alt="" class="attachment-icatch768 size-icatch768 wp-post-image" decoding="async" height="432" src="../wp-content/uploads/2024/11/top_1276-768x432.png" width="768"/> </span>
+</div>
+<!--postContents-->
+<div class="postContents">
+<aside class="social-top"><ul class="socialList socialList-type02">
+<li class="socialList__item"><a class="socialList__link icon-facebook" href="http://www.facebook.com/sharer.php?u=https%3A%2F%2Ftech.gmogshd.com%2Funlock_on_the_calling%2F&amp;t=%E9%9B%BB%E8%A9%B1%E4%B8%80%E6%9C%AC%E3%81%A7%E3%82%B9%E3%83%9E%E3%83%BC%E3%83%88%E3%83%AD%E3%83%83%E3%82%AF%E3%82%92%E3%81%82%E3%81%91%E3%81%A6%E3%81%BF%E3%82%8B" target="_blank" title="Facebook"></a></li><li class="socialList__item"><a class="socialList__link icon-twitter" href="http://twitter.com/intent/tweet?text=%E9%9B%BB%E8%A9%B1%E4%B8%80%E6%9C%AC%E3%81%A7%E3%82%B9%E3%83%9E%E3%83%BC%E3%83%88%E3%83%AD%E3%83%83%E3%82%AF%E3%82%92%E3%81%82%E3%81%91%E3%81%A6%E3%81%BF%E3%82%8B&amp;https%3A%2F%2Ftech.gmogshd.com%2Funlock_on_the_calling%2F&amp;url=https%3A%2F%2Ftech.gmogshd.com%2Funlock_on_the_calling%2F" target="_blank" title="Twitter"></a></li></ul>
+</aside>
+<section class="content partsH2-4 partsH3-61">
+<p>GMOグローバルサイン・ホールディングス・企画開発部・AIシステムグループの岸本です。<br/>
+今回は電話をかけてスマートロックがついた我が家の扉を開けてみようという試みになります。</p>
+<div class="outline">
+<span class="outline__title">目次</span>
+<input class="outline__toggle" id="outline__toggle" type="checkbox"/>
+<label class="outline__switch" for="outline__toggle"></label>
+<ul class="outline__list outline__list-2"><li class="outline__item"><a class="outline__link" href="#outline_1__1"><span class="outline__number">1</span> はじめに</a><ul class="outline__list outline__list-3"><li class="outline__item"><a class="outline__link" href="#outline_1__1_1"><span class="outline__number">1.1</span> インキーという状況</a></li></ul></li><li class="outline__item"><a class="outline__link" href="#outline_1__2"><span class="outline__number">2</span> 電話で鍵をあける仕組み</a><ul class="outline__list outline__list-3"><li class="outline__item"><a class="outline__link" href="#outline_1__2_1"><span class="outline__number">2.1</span> 使用するもの</a></li><li class="outline__item"><a class="outline__link" href="#outline_1__2_2"><span class="outline__number">2.2</span> 1. 電話を受け取る</a></li><li class="outline__item"><a class="outline__link" href="#outline_1__2_3"><span class="outline__number">2.3</span> 2. beebotteでデータをやりとりする</a></li><li class="outline__item"><a class="outline__link" href="#outline_1__2_4"><span class="outline__number">2.4</span> 3. 鍵を開ける</a></li></ul></li><li class="outline__item"><a class="outline__link" href="#outline_1__3"><span class="outline__number">3</span> 各種サービスの設定</a></li><li class="outline__item"><a class="outline__link" href="#outline_1__4"><span class="outline__number">4</span> beebotte の設定</a><ul class="outline__list outline__list-3"><li class="outline__item"><a class="outline__link" href="#outline_1__4_1"><span class="outline__number">4.1</span> 認証情報の取得</a></li><li class="outline__item"><a class="outline__link" href="#outline_1__4_2"><span class="outline__number">4.2</span> チャンネルの作成</a></li><li class="outline__item"><a class="outline__link" href="#outline_1__4_3"><span class="outline__number">4.3</span> チャンネルのテスト</a></li></ul></li><li class="outline__item"><a class="outline__link" href="#outline_1__5"><span class="outline__number">5</span> AWS Lambda の設定</a><ul class="outline__list outline__list-3"><li class="outline__item"><a class="outline__link" href="#outline_1__5_1"><span class="outline__number">5.1</span> 関数の作成と必要なモジュールのインポート</a><ul class="outline__list outline__list-4"><li class="outline__item"><a class="outline__link" href="#outline_1__5_1_1"><span class="outline__number">5.1.1</span> zipファイルの作成</a></li></ul></li><li class="outline__item"><a class="outline__link" href="#outline_1__5_2"><span class="outline__number">5.2</span> 関数のテスト</a></li></ul></li><li class="outline__item"><a class="outline__link" href="#outline_1__6"><span class="outline__number">6</span> Amazon Connect の設定</a><ul class="outline__list outline__list-3"><li class="outline__item"><a class="outline__link" href="#outline_1__6_1"><span class="outline__number">6.1</span> インスタンスの生成</a></li><li class="outline__item"><a class="outline__link" href="#outline_1__6_2"><span class="outline__number">6.2</span> 電話番号の取得</a></li><li class="outline__item"><a class="outline__link" href="#outline_1__6_3"><span class="outline__number">6.3</span> 作成したLambda関数を許可する</a></li><li class="outline__item"><a class="outline__link" href="#outline_1__6_4"><span class="outline__number">6.4</span> 問い合わせフローの作成</a><ul class="outline__list outline__list-4"><li class="outline__item"><a class="outline__link" href="#outline_1__6_4_1"><span class="outline__number">6.4.1</span> 挨拶して電話を切るフローの作成</a></li><li class="outline__item"><a class="outline__link" href="#outline_1__6_4_2"><span class="outline__number">6.4.2</span> 電話番号と問い合わせフローを紐づける</a></li><li class="outline__item"><a class="outline__link" href="#outline_1__6_4_3"><span class="outline__number">6.4.3</span> 暗証番号入力フローの作成</a><ul class="outline__list outline__list-5"><li class="outline__item"><a class="outline__link" href="#outline_1__6_4_3_1"><span class="outline__number">6.4.3.1</span> 4桁の入力を受け取る</a></li><li class="outline__item"><a class="outline__link" href="#outline_1__6_4_3_2"><span class="outline__number">6.4.3.2</span> Lambda関数を実行する</a></li><li class="outline__item"><a class="outline__link" href="#outline_1__6_4_3_3"><span class="outline__number">6.4.3.3</span> 最終的に完成したフロー</a></li></ul></li></ul></li></ul></li><li class="outline__item"><a class="outline__link" href="#outline_1__7"><span class="outline__number">7</span> Node-RED の設定</a><ul class="outline__list outline__list-3"><li class="outline__item"><a class="outline__link" href="#outline_1__7_1"><span class="outline__number">7.1</span> MQTTブローカーからメッセージを受信する</a><ul class="outline__list outline__list-4"><li class="outline__item"><a class="outline__link" href="#outline_1__7_1_1"><span class="outline__number">7.1.1</span> mqtt-in ノード でメッセージを確認する</a></li></ul></li><li class="outline__item"><a class="outline__link" href="#outline_1__7_2"><span class="outline__number">7.2</span> Sesame RESTul APIを実行する</a></li><li class="outline__item"><a class="outline__link" href="#outline_1__7_3"><span class="outline__number">7.3</span> 各パーツの連結</a></li></ul></li><li class="outline__item"><a class="outline__link" href="#outline_1__8"><span class="outline__number">8</span> 役者は揃った</a></li><li class="outline__item"><a class="outline__link" href="#outline_1__9"><span class="outline__number">9</span> さいごに</a></li></ul>
+</div><h2 id="outline_1__1">はじめに</h2>
+<p>みなさんはスマートロックは使っていますか？私は使い始めてかれこれ2年ぐらいになると思います。そんな私でも一つだけ悩まされ続けている問題があります。それが <strong>インキー問題</strong> です。</p>
+<p>ホテルなどで鍵を部屋に置いたまま外に出てしまい、オートロックにより自動で部屋の鍵がかかり、締め出しを食らうことあります。これをインキーと呼んでおり、オートロックを有効にしたスマートロックでも例外なく同じことが起きてしまうのです。</p>
+<p>実際に私は何回もインキーをしてしまい路頭に迷う経験をしました。なので今回は <font color="gray" size="1">先日インキーした際に思いついた</font>「電話で鍵をあける」というアイデアを実装してみたので記事にしてみました。</p>
+<h3 id="outline_1__1_1">インキーという状況</h3>
+<p>私が使用しているスマートロックはCANDY HOUSEのsesami miniになります。このスマートロックはスマートフォンのアプリから鍵の開錠・施錠を行うことができるとても便利な機能を持っています。にもかかわらずインキーするということは以下の状況が考えられます。</p>
+<p><font size="6">スマートフォンを持たずに外出している</font></p>
+<p>当たり前ですね。とはいえ、ふらっとコンビニや散歩に出た時にやりがちです。<br/>
+この状況で電話を使用したい時は <font color="#3789B9">公衆電話を利用する</font> か <font color="#3789B9"> 他人から電話を借りる</font> しか私は思いつきませんでした。後者はかなり難易度が高いので前者の<font color="#3789B9">公衆電話を利用して鍵を開けること</font>を目指していきたいと思います。</p>
+<h2 id="outline_1__2">電話で鍵をあける仕組み</h2>
+<h3 id="outline_1__2_1">使用するもの</h3>
+<p>今回、私が使用したサービスは以下になります。</p>
+<ul>
+<li><strong>Sesame v2 ( +REST API )</strong></li>
+<li><strong>Amazon connect</strong></li>
+<li><strong>AWS Lambda</strong></li>
+<li><font color="gray">Node-RED *</font></li>
+<li><font color="gray">Beebotte *</font></li>
+</ul>
+<p>太字のものは電話で鍵を開ける際に必須です。* が付いたものは必須でないものの、私が実装するにあたって使用したものになります。各サービスの役割は下記の構成図を見ながら細かく説明していきます。</p>
+<p><img alt="diagram" decoding="async" src="../wp-content/uploads/2021/08/diagram.png"/></p>
+<h3 id="outline_1__2_2">1. 電話を受け取る</h3>
+<p>かかってきた電話を受け取ってくれる部分が Amazon Connect になります。電話を受け取った際に暗証番号を促す音声を再生し、入力された暗証番号が正しかった場合に Lambda を通して beebotte にデータを送信するようにフローを作成します。</p>
+<p>Lambda に直接スマートロックを開ける処理を記述すれば、beebotte や Node-RED といったミドルウェアは必要なくなりますが、スマートロックを開ける際の認証情報をLambdaに直接記述するのは少々不安です。</p>
+<p>また、Amazon Conndect で鍵を開ける際に致命的なのが Lambda の実行時間の制限です。近場に公衆電話がある場合は良いですが、最悪のケースを考えると数十分後や開錠のスケジューリングを行いたいです。なので、鍵を開ける処理は自宅のサーバーで行うようにしました。</p>
+<h3 id="outline_1__2_3">2. beebotteでデータをやりとりする</h3>
+<p><a class="wp-editor-md-post-content-link" href="https://beebotte.com/" title="beebotte">beebotte</a> はMQTTのクラウドサービスになります。このサービスを使うことで簡単に AWS と 自宅サーバー の橋渡しを実現できます。</p>
+<p>私の場合、自宅に<a class="wp-editor-md-post-content-link" href="https://nodered.jp/">Node-RED</a>が家電の操作から様々な仕事をしてもらうために常時稼働しているので、beebotteのMQTTブローカーと Node-RED を接続して Amazon Connect のイベントを自宅のサーバーで受信できるようにしました。</p>
+<p>Node-REDについて説明は割愛させていただきますが、簡単に紹介させていただきますとデータフロープログラミング型の開発環境でHTTPやMQTTなどの通信手段を簡単に使用できるすごいやつになります。</p>
+<h3 id="outline_1__2_4">3. 鍵を開ける</h3>
+<p>私が使用する Sesame には Sesame RESTful API というものが公開されており、このAPIを使用することで自宅の鍵をどこからでも開けることが可能となっています。使用するにはトークンを取得する必要があるので<a class="wp-editor-md-post-content-link" href="https://jp.candyhouse.co/blogs/how-to/api%E3%82%AD%E3%83%BC%E5%8F%96%E5%BE%97%E6%96%B9%E6%B3%95%E3%81%A8%E3%82%BB%E3%82%B5%E3%83%9Fid%E3%81%AE%E7%A2%BA%E8%AA%8D%E6%96%B9%E6%B3%95">こちら</a> を参照してください。（新しく発売されている sesame 3 のトークン取得方法は異なるようです）</p>
+<p>Amazon Connectの発火されたイベントをもとに、HTTP で鍵を開ける処理をNode-REDで構築します。また、HTTPリクエストを投げる際に数分待ってから実行することで時間経過ののちに開錠する機能を実現できます。</p>
+<h2 id="outline_1__3">各種サービスの設定</h2>
+<p>上記で紹介した各種サービスの設定について説明していきます。Amazon Connect で Lambda を使用したフローを作成する都合上</p>
+<ol>
+<li>beebotte</li>
+<li>AWS Lambda</li>
+<li>Amazon Connect</li>
+<li>Node-RED</li>
+</ol>
+<p>の順に説明していきます。</p>
+<h2 id="outline_1__4">beebotte の設定</h2>
+<p><a class="wp-editor-md-post-content-link" href="https://beebotte.com/" title="beebotte">beebotte</a> のアカウントを持っていない場合は作成しましょう。無料プランだと下記のような条件でした。（2021/8/15 執筆時点）</p>
+<ul>
+<li>Unlimited Channels</li>
+<li>50,000 Messages/day</li>
+<li>5,000 Persistent Messages/day</li>
+<li>3 Months History</li>
+<li>SSL Encryption</li>
+</ul>
+<h3 id="outline_1__4_1">認証情報の取得</h3>
+<p>beebotteのダッシュボードから「Account Settings」→「Access Management」で <strong>API Key</strong> と <strong>Secret Key</strong> を取得することができます。</p>
+<p>後ほど必要なのでコピーしておいてください。</p>
+<h3 id="outline_1__4_2">チャンネルの作成</h3>
+<p>スマートロックの開錠・施錠のデータを受け取るチャンネルを作成します。beebotte上で下記のように作成しました。</p>
+<p><img alt="beebotte_001" decoding="async" src="../wp-content/uploads/2021/08/beebotte_001-1024x504.png"/></p>
+<p>また、beebotteのダッシュボードから「Channels」→「sesame」（作成したチャンネル名）をクリックして　<strong>Channel Token</strong> を取得することができます。こちらも後ほど必要なのでコピーしておきます。</p>
+<h3 id="outline_1__4_3">チャンネルのテスト</h3>
+<p>beebotte では Web上でデータの送受信を確認することができます。ダッシュボードから「Console」をクリックして簡単なテストを行ってみます。</p>
+<p>Secrete Key を入力して <font color="green"> Subscribe</font> と<font color="#3789B9">Publish</font>に先ほど作成したチャンネルの名前とリソース名を入力して「Subscribe」ボタンを押すとチャンネルの受信が始まります。次に <font color="#3789B9">Publish</font> の Data に “open” を入力して 「Publish」ボタンを押すと右側の Messages に配信されたデータの情報が表示されます。表示されたデータが正しければ beebotte の設定は終了です。</p>
+<p><img alt="beebotte_002" decoding="async" src="../wp-content/uploads/2021/08/beebotte_002-1024x789.png"/></p>
+<h2 id="outline_1__5">AWS Lambda の設定</h2>
+<p>AWS Lambda で beebotte にメッセージを配信する関数をPythonで作成します。AWSのコンソールからLambdaを選択しましょう。</p>
+<h3 id="outline_1__5_1">関数の作成と必要なモジュールのインポート</h3>
+<p>Lambdaの管理画面から「関数の作成」をクリックして関数を下記の設定で作成します。今回は”amazonConnectToBeebotte”という名前で作成します。</p>
+<p><img alt="lambda_001" decoding="async" src="../wp-content/uploads/2021/08/lambda_001.png"/></p>
+<p>今回は beebotte にメッセージを配信するために<a class="wp-editor-md-post-content-link" href="https://pypi.org/project/beebotte/">Python用のSDK</a>を使用します。そのため、Lambdaにモジュールを配置する必要があるのでzipでまとめて Lambda にアップロードします。</p>
+<h4 id="outline_1__5_1_1">zipファイルの作成</h4>
+<p>zipファイルを作成する際に ローカル環境の Python のバージョンが Lambda で指定したバージョンと異なるとLambdaを実行する際にインポートエラーを起こすことがあるので注意してください。</p>
+<pre><code class="language-sh line-numbers">python -V
+# Python 3.7.11
+
+mkdir lambda_beebotte
+pip install beebotte -t ./lambda_beebotte
+touch ./lambda_beebotte/lambda_function.py
+zip -r ./beebottePackage.zip ./lambda_beebotte/*
+</code></pre>
+<p>Lambda のコード編集画面から「アップロード元」→「.zipファイル」をクリックして作成されたzipファイルをアップロードします。</p>
+<p><img alt="lambda_002" decoding="async" src="../wp-content/uploads/2021/08/lambda_002.png"/></p>
+<p>アップロードが完了したらディレクトリ構造を以下のようにしてください。</p>
+<p><img alt="lambda_003" decoding="async" src="../wp-content/uploads/2021/08/lambda_003.png"/></p>
+<p>lambda_function.py には Amazon Connect から渡されたデータを beebotte に配信するスクリプトを記述します。</p>
+<pre><code class="language-py line-numbers">import json
+from beebotte import *
+
+API_KEY = "YOUR API KEY"
+SECRET_KEY = "YOUR SECRET KEY"
+
+CHANNEL = "sesame"
+RESOURCE = "action"
+
+def connect_beebotte():
+    return BBT(API_KEY, SECRET_KEY)
+
+def lambda_handler(event, context):
+    bclient = connect_beebotte()
+
+    # Amazon Connect から渡されたデータを取得
+    data = event["Details"]["Parameters"]["data"]
+
+    bclient.write(CHANNEL, RESOURCE, data)
+
+    return {
+        'statusCode': 200,
+        'body': json.dumps('Hello from Lambda!')
+    }
+
+</code></pre>
+<p>モジュールの用意と lambda_function.py への記述が完了したら「Deploy」ボタンをクリックしましょう。”Changes deployed” と表示されていれば問題ありません。</p>
+<h3 id="outline_1__5_2">関数のテスト</h3>
+<p>Lambdaのテスト機能を使用して、Amazon Connect から データが渡された状況を再現して実際に beebotte のコンソールでデータが渡されたかを確認してみしょう。</p>
+<p>「Test」ボタンの隣の「▼」を押して「Configure test event」をクリックします。するとテストイベント作成画面が表示されるので以下のJSONを渡すテストを作成します。</p>
+<pre><code class="language-json line-numbers">{
+    "Details":{
+        "Parameters":{
+            "data":"lambda-test"
+        }
+    }
+}
+</code></pre>
+<p>作成できたら「Test」ボタンを押して、作成したテストケースを実行します。実行後に beebotte のコンソールに戻って Read API から「Read Data」ボタンをクリックして”lambda-test”という内容のメッセージが出力されれば Lambda と Beebotte の繋ぎこみが完了です。</p>
+<p><img alt="lambda_004" decoding="async" src="../wp-content/uploads/2021/08/lambda_004.png"/></p>
+<h2 id="outline_1__6">Amazon Connect の設定</h2>
+<h3 id="outline_1__6_1">インスタンスの生成</h3>
+<p>AWSのマネージメントコンソールにサインインし、Amazon Connect を選択し 「今すぐ始める」をクリックすると、Amazon Connect のインスタンス生成画面になります。</p>
+<p><img alt="amazon_connect_001" decoding="async" src="../wp-content/uploads/2021/08/amazon_connect_001.png"/></p>
+<p>「Amazon Connect内にユーザーを保存」を選択し「アクセスURL」は好きなものを設定して問題ありません。次のステップの管理者は現在のアカウントを使用したいので「スキップ」を選択しましょう。</p>
+<p>次のステップの「テレフォニーオプション」は今回電話を受け取ってもらえればよいので、着信の項目のみチェックしました。</p>
+<p><img alt="amazon_connect_002" decoding="async" src="../wp-content/uploads/2021/08/amazon_connect_002.png"/></p>
+<p>次のステップの「データストレージ」もログなどの保存先を指定したいわけではないので、そのまま「次のステップ」をクリックします。すると、下記のような確認画面になるので「インスタンスの作成」をクリックしましょう。</p>
+<p><img alt="amazon_connect_003" decoding="async" src="../wp-content/uploads/2021/08/amazon_connect_003.png"/></p>
+<p>インスタンスの作成中は「Amazon Connect のセットアップ」というポップアップが表示されます。作成が終わると「今すぐ始める」というボタンが表示されるのでクリックして”ようこそ”と表示されたらインスタンスの作成完了です。必要な場合は適宜言語を日本語に変えてください。</p>
+<p><img alt="amazon_connect_004" decoding="async" src="../wp-content/uploads/2021/08/amazon_connect_004-1024x547.png"/></p>
+<h3 id="outline_1__6_2">電話番号の取得</h3>
+<p>Amazon Connect の初期画面から「今すぐ始める」をクリックすることで電話番号を取得することができます。今回はすぐ取得できる米国の電話番号で進めます。</p>
+<p><img alt="amazon_connect_005" decoding="async" src="../wp-content/uploads/2021/08/amazon_connect_005-1024x547.png"/></p>
+<p>「次へ」を押すと少し時間が経ってから取得した電話番号に電話をかけてテストする画面が表示されますが、今回はスキップするので「Skip for now」をクリックしましょう。</p>
+<p><img alt="amazon_connect_006" decoding="async" src="../wp-content/uploads/2021/08/amazon_connect_006.png"/></p>
+<p>Amazon Connect のダッシュボードに戻れば電話番号の取得完了です。</p>
+<h3 id="outline_1__6_3">作成したLambda関数を許可する</h3>
+<p>AWS のマネージメントコンソールに戻り、Amazon Connect を選択してインスタンス一覧の画面に移動します。先ほど作成したインスタンスが存在するので、インスタンス名をクリックしてインスタンスの設定画面に移動します。</p>
+<p><img alt="amazon_connect_007" decoding="async" src="../wp-content/uploads/2021/08/amazon_connect_007.png"/></p>
+<p>インスタンスの設定画面から「問い合わせフロー」→「AWS Lambda」→「関数」を選択することで作成したLambda関数をAmazon Connect内で使用できるようになります。先ほど作成した”amazonConnectToBeebotte”を選択して「Add Lambda Function」をクリックしましょう。</p>
+<p><img alt="amazon_connect_008" decoding="async" src="../wp-content/uploads/2021/08/amazon_connect_008.png"/></p>
+<p>上記の図のように追加されていれば完了です。</p>
+<h3 id="outline_1__6_4">問い合わせフローの作成</h3>
+<p>Amazon Connect では用意されたノードを繋いでいくだけで簡単にIVR（Interactive Voice Response）を実現することができます。</p>
+<p>試しにとても単純な問い合わせフローを作成する例を書きましたが、読み飛ばしても問題ないので折りたたんでいます。フローの作成方法が１から気になる方はクリックして覗いてみてください。</p>
+<p></p>
+<details>
+<summary>挨拶して電話を切るフローの作成</summary>
+<h4 id="outline_1__6_4_1">挨拶して電話を切るフローの作成</h4>
+<p>かかってきた電話を受け取って日本語で「こんにちは、せかい」と応答しして電話を切るだけのフローを作成してみます。Amazon Connect のダッシュボードから「ルーティング」→「問い合わせフロー」→「コンタクトフローの作成」とクリックして１からフローを作成します。</p>
+<p>フローの編集画面が表示されてから、以下の4つのノードを作成して上から順番に繋げてみます。</p>
+<ul>
+<li>エントリポイント (最初から存在しています)</li>
+<li>音声の設定 （設定）</li>
+<li>プロンプトの再生　（操作）</li>
+<li>切断（終了/転送）</li>
+</ul>
+<p><img alt="amazon_connect_flow_001" decoding="async" src="../wp-content/uploads/2021/08/amazon_connect_flow_001.png"/></p>
+<p>これだけでフローとして完結していますが、日本語で応答するには “音声の設定ノード” をクリックして日本語に設定する必要があります。</p>
+<p><img alt="amazon_connect_flow_002" decoding="async" src="../wp-content/uploads/2021/08/amazon_connect_flow_002.png"/></p>
+<p>また、指定したプロンプト（音声）を再生するには “プロンプトの再生ノード” をクリックして設定します。Amazon Connect では事前に .wav ファイルなどをアップロードして再生もできますが、今回はテキストから自動で生成された音声を再生してもらいます。</p>
+<p><img alt="amazon_connect_flow_003" decoding="async" src="../wp-content/uploads/2021/08/amazon_connect_flow_003.png"/></p>
+<p>最終的に作成されたフローは以下になります。”HelloWorld” という名前を付けて「公開」をクリックしましょう。<br/>
+<img alt="amazon_connect_flow_004" decoding="async" src="../wp-content/uploads/2021/08/amazon_connect_flow_004.png"/></p>
+<h4 id="outline_1__6_4_2">電話番号と問い合わせフローを紐づける</h4>
+<p>Amazon Connect のダッシュボードから「ルーティング」→「電話番号」をクリックしてから、先ほど取得した電話番号をクリックして、紐づいている問い合わせフローを変更します。</p>
+<p><img alt="amazon_connect_009" decoding="async" src="../wp-content/uploads/2021/08/amazon_connect_009.png"/></p>
+<p>先ほど作成した “HellowWorld” を選択して保存を押したら紐づけ完了です。実際に電話をかけてテストしてみてください。</p>
+</details>
+<p></p>
+<h4 id="outline_1__6_4_3">暗証番号入力フローの作成</h4>
+<p>4桁の暗証番号を入力して合っていたらLambda関数を呼ぶフローを作成します。</p>
+<h5 id="outline_1__6_4_3_1">4桁の入力を受け取る</h5>
+<p>今回は “顧客の入力を取得するノード” を4個繋げることで実現しました。入力した際に再生されるプロンプトには最初から用意されている Beep.wav を使用して 分岐を 0~9 まで作成したノードを繋げます。</p>
+<p><img alt="amazon_connect_flow_006" decoding="async" src="../wp-content/uploads/2021/08/amazon_connect_flow_006.png"/></p>
+<p>分かりずらいですが、1234と順番に押さないと切断されてしまうフローになっていることが確認できると思います。</p>
+<h5 id="outline_1__6_4_3_2">Lambda関数を実行する</h5>
+<p>左のリストから「統合」→「AWS Lambda 関数を呼び出す」を引っ張ってくることで、Lambdaノードを生成できます。設定は以下のようにしました。</p>
+<p><img alt="amazon_connect_flow_007" decoding="async" src="../wp-content/uploads/2021/08/amazon_connect_flow_007.png"/></p>
+<p>関数入力パラメーターに {“data”:”open”} を指定することによって Lambda 側では以下のコードで”open”を取得できるようになります。</p>
+<pre><code class="language-py line-numbers">data = event["Details"]["Parameters"]["data"]
+</code></pre>
+<h5 id="outline_1__6_4_3_3">最終的に完成したフロー</h5>
+<p><img alt="amazon_connect_flow_005" decoding="async" src="../wp-content/uploads/2021/08/amazon_connect_flow_005.png"/></p>
+<p>なんだか複雑に見えますが、4桁の入力とLambdaの実行の両端にプロンプトの再生を挟んでいるだけになります。作成できた問い合わせフローは適当に名前をつけて、取得した電話番号と紐づけておきましょう。</p>
+<p>また、執筆時が夏だったので応答の自動音声は某ミステリーホラー風にしてみました。</p>
+<ul>
+<li>電話受付時 : <font color="red"><em>「人を呪わば穴二つ、あなたの晴らせぬ恨み、晴らします」</em></font></li>
+<li>Lambda関数の実行（成功）: <font color="red"><em>「この恨み、地獄へ流します」</em></font></li>
+</ul>
+<p>夜中にインキーして公衆電話越しでこれを聞くことになると思うとワクワクしちゃいますね。</p>
+<h2 id="outline_1__7">Node-RED の設定</h2>
+<p>beebotte で作成したMQTTブローカーのチャンネルに接続して、家の鍵を開錠する処理を記述します。ここに関してはMQTTのメッセージを受け取ってREST APIを実行できれば何でも良いと思います。また、Node-RED自体のインストール方法については割愛するのでニュアンスだけでも図で伝わるよう心掛けます。</p>
+<h3 id="outline_1__7_1">MQTTブローカーからメッセージを受信する</h3>
+<p>Node-REDでMQTTブローカーに接続するには mqtt-inノードを使用します。mqtt-inノードをダブルクリックして「新規に mqtt-broker を追加」をクリックして beebotte のURLとUserを入力します。</p>
+<ul>
+<li>URL : mqtt.beebotte.com （ポート:1883）</li>
+<li>USER : コピーしておいたChannel Token（token_から始まります）</li>
+</ul>
+<p>無事に設定できると mqtt-inノードの下に “接続済” と表示されます</p>
+<h4 id="outline_1__7_1_1">mqtt-in ノード でメッセージを確認する</h4>
+<p>mqtt-inノードに関数ノードを繋いでメッセージ内容を確認してみます。フローデータは折りたたんでいるので適宜コピーしてNode-REDにインポートしてみてください。</p>
+<p></p>
+<details>
+<summary>flow data</summary>
+<p><code><br/>
+[{"id":"3d9b7c9c.b75944","type":"mqtt in","z":"5f4e0ca3.5c5b74","name":"","topic":"sesame/action","qos":"2","datatype":"json","broker":"d22e1135.a9eea","x":130,"y":140,"wires":[["3df0e8a4.e60d58"]]},{"id":"a6834c32.d6b4f","type":"function","z":"5f4e0ca3.5c5b74","name":"Beebott event name","func":"node.status({\n    fill:\"green\",\n    shape:\"dot\",\n    text:<code>${msg.date} - ${msg.payload.data}</code>\n});\nreturn msg;","outputs":1,"noerr":0,"initialize":"","finalize":"","x":480,"y":140,"wires":[[]]},{"id":"3df0e8a4.e60d58","type":"moment","z":"5f4e0ca3.5c5b74","name":"Date","topic":"","input":"","inputType":"date","inTz":"Asia/Tokyo","adjAmount":0,"adjType":"days","adjDir":"add","format":" YYYY-MM-DD hh:mm:ss","locale":"ja-JP","output":"date","outputType":"msg","outTz":"Asia/Tokyo","x":290,"y":140,"wires":[["a6834c32.d6b4f"]]},{"id":"6e9f882f.540a58","type":"comment","z":"5f4e0ca3.5c5b74","name":"受信したメッセージのログ","info":"","x":490,"y":100,"wires":[]},{"id":"d22e1135.a9eea","type":"mqtt-broker","z":"","name":"sesame channel","broker":"mqtt.beebotte.com","port":"1883","clientid":"","usetls":false,"compatmode":false,"keepalive":"60","cleansession":true,"birthTopic":"","birthQos":"0","birthPayload":"","closeTopic":"","closeQos":"0","closePayload":"","willTopic":"","willQos":"0","willPayload":""}]
+</code><br/>
+</p></details>
+<p>
+フローを作成したら、作成したLambda関数のテストケースを再度実行してください。再度Node-REDに戻ってみると下記の図のように受信した内容を確認することができます。</p>
+<p><img alt="node-red_001" decoding="async" src="../wp-content/uploads/2021/08/node-red_001.png"/></p>
+<h3 id="outline_1__7_2">Sesame RESTul APIを実行する</h3>
+<p>私が使用している sesame mini の API仕様は<a class="wp-editor-md-post-content-link" href="https://docs.candyhouse.co/index.html">こちら</a>に記述されており、そちらに則りNode-REDでhttp-requestノードを設定します。</p>
+<p>まず <font color="green"> <strong>[GET] /sesames</strong> </font> でデバイスIDを取得します。簡単にNode-REDで組んでみるとこんな感じでしょうか。</p>
+<p></p>
+<details>
+<summary>flow data</summary>
+<p><code><br/>
+    [{"id":"1d11db84.e1aa64","type":"inject","z":"5f4e0ca3.5c5b74","name":"Get device list","props":[{"p":"payload"},{"p":"topic","vt":"str"}],"repeat":"","crontab":"","once":false,"onceDelay":0.1,"topic":"","payload":"","payloadType":"date","x":290,"y":60,"wires":[["e7d2f519.857a68"]]},{"id":"e7d2f519.857a68","type":"template","z":"5f4e0ca3.5c5b74","name":"Set header","field":"headers","fieldType":"msg","format":"handlebars","syntax":"mustache","template":"{\n    \"Authorization\":\"YOUR_TOKEN\"\n}","output":"json","x":470,"y":120,"wires":[["2eb60171.0289ce"]]},{"id":"2eb60171.0289ce","type":"change","z":"5f4e0ca3.5c5b74","name":"Set url","rules":[{"t":"set","p":"url","pt":"msg","to":"https://api.candyhouse.co/public/sesames","tot":"str"}],"action":"","property":"","from":"","to":"","reg":false,"x":450,"y":160,"wires":[["ccf1d8c.4a4b928"]]},{"id":"ccf1d8c.4a4b928","type":"http request","z":"5f4e0ca3.5c5b74","name":"","method":"GET","ret":"txt","paytoqs":"ignore","url":"","tls":"","persist":false,"proxy":"","authType":"","x":650,"y":160,"wires":[["45fbb725.091d48"]]},{"id":"45fbb725.091d48","type":"debug","z":"5f4e0ca3.5c5b74","name":"","active":true,"tosidebar":true,"console":false,"tostatus":false,"complete":"payload","targetType":"msg","statusVal":"","statusType":"auto","x":850,"y":160,"wires":[]},{"id":"30e6bacb.8c4006","type":"comment","z":"5f4e0ca3.5c5b74","name":"tokenをヘッダーに設定","info":"","x":260,"y":120,"wires":[]},{"id":"4e26af73.fee62","type":"comment","z":"5f4e0ca3.5c5b74","name":"REST API の URL 指定","info":"","x":260,"y":160,"wires":[]}]
+</code><br/>
+</p></details>
+<p></p>
+<p><img alt="node-red_003" decoding="async" src="../wp-content/uploads/2021/08/node-red_003.png"/></p>
+<p>「Get device list」をクリックするとNode-RED右側のメッセージ欄にデバイス一覧が表示されるので使用しているsesameのデバイスIDをコピーしておきます。</p>
+<p>次に開錠するには <font color="green"> <strong>[POST] /sesame/{device_id}</strong> </font> に <strong>{“command”:”unllock”}</strong> を投げれば良いとのことなので、以下のような形にしてみました。</p>
+<p><img alt="node-red_004" decoding="async" src="../wp-content/uploads/2021/08/node-red_004.png"/></p>
+<p></p>
+<details>
+<summary>flow data</summary>
+<p><code><br/>
+[{"id":"cef7185.4661fe8","type":"http request","z":"5f4e0ca3.5c5b74","name":"","method":"POST","ret":"txt","paytoqs":"ignore","url":"","tls":"","persist":false,"proxy":"","authType":"","x":670,"y":500,"wires":[["338d67ab.f6fde8"]]},{"id":"8693b72e.d0f278","type":"comment","z":"5f4e0ca3.5c5b74","name":"開錠するJSONをBodyに設定","info":"","x":240,"y":380,"wires":[]},{"id":"e2f0bc3a.b4149","type":"template","z":"5f4e0ca3.5c5b74","name":"Set command","field":"payload","fieldType":"msg","format":"json","syntax":"mustache","template":"{\n    \"command\":\"unlock\"\n}","output":"json","x":480,"y":380,"wires":[["f4421a24.da14d8"]]},{"id":"f4421a24.da14d8","type":"template","z":"5f4e0ca3.5c5b74","name":"Set header","field":"headers","fieldType":"msg","format":"handlebars","syntax":"mustache","template":"{\n    \"Authorization\":\"YOUR_TOKEN\"\n}","output":"json","x":470,"y":420,"wires":[["ae34d7b6.e8ffb8"]]},{"id":"a38c196a.d9dc08","type":"change","z":"5f4e0ca3.5c5b74","name":"Set url","rules":[{"t":"set","p":"url","pt":"msg","to":"\"https://api.candyhouse.co/public/sesame/\" &amp; deviceID","tot":"jsonata"}],"action":"","property":"","from":"","to":"","reg":false,"x":450,"y":500,"wires":[["cef7185.4661fe8"]]},{"id":"ac0447d0.88e9d8","type":"comment","z":"5f4e0ca3.5c5b74","name":"tokenをヘッダーに設定","info":"","x":260,"y":420,"wires":[]},{"id":"5e6db707.71fcd8","type":"comment","z":"5f4e0ca3.5c5b74","name":"REST API の URL 指定","info":"","x":260,"y":500,"wires":[]},{"id":"ef0ee7c5.fbe548","type":"inject","z":"5f4e0ca3.5c5b74","name":"Open Sesame !","props":[{"p":"payload"},{"p":"topic","vt":"str"}],"repeat":"","crontab":"","once":false,"onceDelay":0.1,"topic":"","payload":"","payloadType":"date","x":280,"y":320,"wires":[["e2f0bc3a.b4149"]]},{"id":"3521f89f.e02538","type":"comment","z":"5f4e0ca3.5c5b74","name":"POST","info":"","x":650,"y":460,"wires":[]},{"id":"338d67ab.f6fde8","type":"function","z":"5f4e0ca3.5c5b74","name":"Show http status code","func":"if(msg.statusCode <span class="text-highlighted-inline" style="background-color: #fffd38;"> 200){\n    node.status({\n        fill:\"green\",\n        shape:\"dot\",\n        text:<code>${msg.statusCode} is OK!</code>\n    });\n}\nelse{\n  node.status({\n        fill:\"red\",\n        shape:\"dot\",\n        text:<code>${msg.statusCode} is error.</code>\n    });  \n}\nreturn msg;","outputs":1,"noerr":0,"initialize":"","finalize":"","x":880,"y":500,"wires":[[]]},{"id":"7d6dbbcb.5ec1b4","type":"comment","z":"5f4e0ca3.5c5b74","name":"ステータスコードの表示","info":"","x":890,"y":460,"wires":[]},{"id":"ae34d7b6.e8ffb8","type":"change","z":"5f4e0ca3.5c5b74","name":"Set device ID","rules":[{"t":"set","p":"deviceID","pt":"msg","to":"YOUR_DEVICE_ID","tot":"str"}],"action":"","property":"","from":"","to":"","reg":false,"x":470,"y":460,"wires":[["a38c196a.d9dc08"]]},{"id":"e2ef60e6.bf677","type":"comment","z":"5f4e0ca3.5c5b74","name":"device ID を設定","info":"","x":280,"y":460,"wires":[]}]
+</span></code><br/>
+</p></details>
+<p></p>
+<p>「Open Sesame !」をクリックすると家の鍵が空くことが確認できました。</p>
+<h3 id="outline_1__7_3">各パーツの連結</h3>
+<p>残る作業はmqtt-inノードとスマートロックを開錠するノードたちを連結するだけになります。開錠するまで10分待つノードを忘れずに間に挟んでくださいね。さもないと、電話してからすぐにスマートロックが開錠してしまうので超神速で自宅に戻る羽目になってしまいます。最終的に出来上がったフローは以下になります。</p>
+<p><img alt="node-red_005" decoding="async" src="../wp-content/uploads/2021/08/node-red_005.png"/></p>
+<h2 id="outline_1__8">役者は揃った</h2>
+<p>電話で1本で鍵を開けるだけなのに長い道のりですが、これで Amazon Connect → AWS Lambda → beebotte → Node-RED → スマートロック（sesame）という順番でイベントを繋ぐことができました。あとは電話をかけてみるのみです。</p>
+<p>国際電話をかける場合は+を010に変えるか0ボタンを長押しして+を入力して、Amazon Connect に表示されている番号をそのまま入力することで電話をかけることができます。</p>
+<p>実際に電話かけてみると…..</p>
+
+<p>自動音声の読み上げのせいか雰囲気も十二分にあります。Node-REDを見てみると…..</p>
+<p><img alt="node-red_006" decoding="async" src="../wp-content/uploads/2021/08/node-red_006.png"/></p>
+<p>しっかり、beebotteからのメッセージを受信してdelayノードで待っています！（24時ジャストじゃないのが悔しいですが。）</p>
+<p>10分後…….しっかりと家の鍵が空くことを確認しました！</p>
+<h2 id="outline_1__9">さいごに</h2>
+<p>Amazon Connect は簡単にコールセンターを構築できるサービスとなっており、電話をかけてLambdaを実行するのみで使用するには多機能すぎるので、もう少し簡単な実現方法があるかもしれません。とはいえ、Amazon Connect と AWS Lambda の繋ぎこみはとても簡単で、他にも個人レベルで何かに使えるのでは？と考えてしまうぐらいには面白かったです。</p>
+<p>ただ、まだ難点が一つあります。それは法改正により Amazon Connect で日本の電話番号を取得するには書類をいくつか提出しなければいけません。やや面倒なのでこのままで良いか…と思ったのですが <strong>国際電話に対応した公衆電話</strong> は体感ですが少ないです。近場の公衆電話は全滅でした。なので、実際に使用するまでもう少し時間がかかりそうです。</p>
+<p>また、電話をかけてから恨みを地獄に流してもらうまで、思いのほかスムーズに感じましたが、Lambda で使用しているbeebotte製の SDK は requests を使用しているようなので、python用のmqttモジュールを使用して Lambda → beebotte 間もMQTTで配信できればもう少し早くなるかもしれません。</p>
+<p>ここまで記事にすると長かったのですが、実装自体はそんなに高度なことはせずに手を動かしてすんなりと出来上がってしまいました。これをきっかけにNode-REDやBeebotteを活用したおうちIoTに挑戦してみるのも面白いので、ぜひ実際に触っていただけると嬉しいです。</p>
+<p>最後に….スマートフォンはちゃんと持ち歩きましょう。長々とありがとうございました。</p>
+</section>
+<aside class="social-bottom"><ul class="socialList socialList-type02">
+<li class="socialList__item"><a class="socialList__link icon-facebook" href="http://www.facebook.com/sharer.php?u=https%3A%2F%2Ftech.gmogshd.com%2Funlock_on_the_calling%2F&amp;t=%E9%9B%BB%E8%A9%B1%E4%B8%80%E6%9C%AC%E3%81%A7%E3%82%B9%E3%83%9E%E3%83%BC%E3%83%88%E3%83%AD%E3%83%83%E3%82%AF%E3%82%92%E3%81%82%E3%81%91%E3%81%A6%E3%81%BF%E3%82%8B" target="_blank" title="Facebook"></a></li><li class="socialList__item"><a class="socialList__link icon-twitter" href="http://twitter.com/intent/tweet?text=%E9%9B%BB%E8%A9%B1%E4%B8%80%E6%9C%AC%E3%81%A7%E3%82%B9%E3%83%9E%E3%83%BC%E3%83%88%E3%83%AD%E3%83%83%E3%82%AF%E3%82%92%E3%81%82%E3%81%91%E3%81%A6%E3%81%BF%E3%82%8B&amp;https%3A%2F%2Ftech.gmogshd.com%2Funlock_on_the_calling%2F&amp;url=https%3A%2F%2Ftech.gmogshd.com%2Funlock_on_the_calling%2F" target="_blank" title="Twitter"></a></li></ul>
+</aside>
+</div>
+<!--/postContents-->
+<!-- 記事下CTA -->
+<div class="content postCta postcta-bg">
+</div>
+<!-- /記事下CTA -->
+<!-- Prev Next記事 -->
+<ul class="prevNext">
+<li class="prevNext__item prevNext__item-prev">
+<div class="eyecatch">
+<div class="prevNext__pop">前の記事</div>
+<a class="eyecatch__link" href="../reflection-removal/">
+<img alt="深層学習を使って 単一画像で反射を除去する" height="211" src="../wp-content/uploads/2021/08/thumnail_z1-375x211.png" width="375"/>
+<div class="prevNext__title">
+<span class="icon-clock">2021-08-04</span>
+<h3 class="heading heading-secondary">深層学習を使って 単一画像で反射を除去する</h3>
+</div>
+</a>
+</div>
+</li>
+<li class="prevNext__item prevNext__item-next">
+<div class="eyecatch">
+<div class="prevNext__pop">次の記事</div>
+<a class="eyecatch__link" href="../ssi-jose/">
+<img alt="【Hyperledger Aries】DIDCommとJSON Object Signing and Encryption" height="266" src="../wp-content/uploads/2021/08/aries-eye-catch-3-375x266.jpg" width="375"/>
+<div class="prevNext__title">
+<span class="icon-clock">2021-08-25</span>
+<h3 class="heading heading-secondary">【Hyperledger Aries】DIDCommとJSON Object Signing and Encryption</h3>
+</div>
+</a>
+</div>
+</li>
+</ul>
+<!-- /Prev Next記事 -->
+<aside class="related"><h2 class="heading heading-sub">関連する記事</h2><ul class="related__list">
+<!-- 関連記事 -->
+<li class="related__item">
+<div class="eyecatch">
+<span class="eyecatch__cat cc-bg8"><a href="../category/iot/">IoT</a></span> <a class="eyecatch__link" href="../raspberrypi-and-awsiot-latter/">
+<img alt="RaspberryPiとAWS IoTを使用した温湿度の可視化[後編]" height="173" src="../wp-content/uploads/2020/11/arch2-375x173.png" width="375"/>
+</a>
+</div>
+<div class="archive__contents">
+<h3 class="heading heading-secondary">
+<a href="../raspberrypi-and-awsiot-latter/">RaspberryPiとAWS IoTを使用した温湿度の可視化[後編]</a>
+</h3>
+</div>
+</li>
+<!-- /関連記事 -->
+<!-- 関連記事 -->
+<li class="related__item">
+<div class="eyecatch">
+<span class="eyecatch__cat cc-bg8"><a href="../category/iot/">IoT</a></span> <a class="eyecatch__link" href="../m5photopaper-first/">
+<img alt="M5Paperでデジタルモノクロフォトフレームを作る（前編）" height="281" src="../wp-content/uploads/2021/12/1636344708301-375x281.jpg" width="375"/>
+</a>
+</div>
+<div class="archive__contents">
+<h3 class="heading heading-secondary">
+<a href="../m5photopaper-first/">M5Paperでデジタルモノクロフォトフレームを作る（前編）</a>
+</h3>
+</div>
+</li>
+<!-- /関連記事 -->
+<!-- 関連記事 -->
+<li class="related__item">
+<div class="eyecatch">
+<span class="eyecatch__cat cc-bg8"><a href="../category/iot/">IoT</a></span> <a class="eyecatch__link" href="../m5photopaper-second/">
+<img alt="M5Paperでデジタルモノクロフォトフレームを作る（後編）" height="211" src="../wp-content/uploads/2021/12/m5photopaper1-375x211.png" width="375"/>
+</a>
+</div>
+<div class="archive__contents">
+<h3 class="heading heading-secondary">
+<a href="../m5photopaper-second/">M5Paperでデジタルモノクロフォトフレームを作る（後編）</a>
+</h3>
+</div>
+</li>
+<!-- /関連記事 -->
+</ul></aside>
+<!-- コメント -->
+
+<!-- /コメント -->
+<!-- PVカウンター -->
+<!-- /PVカウンター -->
+</div>
+</main>
+<!--/l-main-->
+</div>
+<!--/l-wrapper-->
+<!-- schema -->
+
+<!-- /schema -->
+<!--l-footerTop-->
+<div class="l-footerTop">
+</div>
+<!--/l-footerTop-->
+<!--l-footer-->
+<footer class="l-footer">
+<div class="wider">
+<!--bottomFooter-->
+<div class="bottomFooter">
+<div class="container">
+<div class="bottomFooter__copyright">
+<div class="gmo-security-footer">
+<div class="gmo-security-footer__inner">
+<div class="logo-gmogshd">
+<a href="https://www.gmogshd.com/" rel="noopener noreferrer" target="_blank" title="GMOグローバルサイン・ホールディングス株式会社ウェブサイト">
+<img alt="GSHD Logo" src="../wp-content/uploads/2025/03/gshd_logo.png" width="287"/>
+</a>
+</div>
+<div class="sns-icons">
+<ul></ul>
+</div>
+</div>
+<div id="gmosecuritytag_parent"></div>
+</div>
+<div class="footer" style="justify-content: space-between;align-items: center;width: 100%;padding: 10px">
+<div style="flex: 1;justify-content: flex-end">
+<div id="ss_gmo_globalsign_secured_site_seal" style="width:100px;height:50px">
+
+</div>
+<span id="csi_siteseal_tag" style="margin: 0px 10px">
+<a id="csi_siteseal_profile_link">
+
+</a>
+</span>
+</div>
+</div>
+</div>
+</div>
+<a class="bottomFooter__topBtn" href="#top" id="bottomFooter__topBtn"></a>
+</div>
+<!--/bottomFooter-->
+</div>
+</footer>
+<!-- /l-footer -->
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- Global site tag (gtag.js) - Google Analytics -->
+
+
+<!--- GlobalSign SiteSeal --->
+
+<!--- gmo-cybersecurity SiteSeal --->
+
+<!-- GMOグループヘッダー -->
+
+<!-- GMOグループフッター -->
+
+<!-- Security Footer -->
+
+
+</body>
+</html>

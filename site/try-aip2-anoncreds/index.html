@@ -1,0 +1,1123 @@
+
+<!DOCTYPE html>
+
+<html class="t-html t-middle" lang="ja" prefix="og: http://ogp.me/ns#">
+<head prefix="og: http://ogp.me/ns# fb: http://ogp.me/ns/fb# article: http://ogp.me/ns/article#">
+<meta charset="utf-8"/>
+<title>【Hyperledger Aries】ACA-Py/AFJでAIP2.0でのIndy AnonCreds発行とコネクションレス検証を試す | One Tech Blog</title>
+
+
+
+
+
+<style id="wp-img-auto-sizes-contain-inline-css">
+img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
+/*# sourceURL=wp-img-auto-sizes-contain-inline-css */
+</style>
+<link href="../wp-includes/css/dashicons.min.css" id="dashicons-css" media="all" rel="stylesheet"/>
+<link href="../wp-includes/js/thickbox/thickbox.css" id="thickbox-css" media="all" rel="stylesheet"/>
+<style id="wp-block-library-inline-css">
+:root{--wp-block-synced-color:#7a00df;--wp-block-synced-color--rgb:122,0,223;--wp-bound-block-color:var(--wp-block-synced-color);--wp-editor-canvas-background:#ddd;--wp-admin-theme-color:#007cba;--wp-admin-theme-color--rgb:0,124,186;--wp-admin-theme-color-darker-10:#006ba1;--wp-admin-theme-color-darker-10--rgb:0,107,160.5;--wp-admin-theme-color-darker-20:#005a87;--wp-admin-theme-color-darker-20--rgb:0,90,135;--wp-admin-border-width-focus:2px}@media (min-resolution:192dpi){:root{--wp-admin-border-width-focus:1.5px}}.wp-element-button{cursor:pointer}:root .has-very-light-gray-background-color{background-color:#eee}:root .has-very-dark-gray-background-color{background-color:#313131}:root .has-very-light-gray-color{color:#eee}:root .has-very-dark-gray-color{color:#313131}:root .has-vivid-green-cyan-to-vivid-cyan-blue-gradient-background{background:linear-gradient(135deg,#00d084,#0693e3)}:root .has-purple-crush-gradient-background{background:linear-gradient(135deg,#34e2e4,#4721fb 50%,#ab1dfe)}:root .has-hazy-dawn-gradient-background{background:linear-gradient(135deg,#faaca8,#dad0ec)}:root .has-subdued-olive-gradient-background{background:linear-gradient(135deg,#fafae1,#67a671)}:root .has-atomic-cream-gradient-background{background:linear-gradient(135deg,#fdd79a,#004a59)}:root .has-nightshade-gradient-background{background:linear-gradient(135deg,#330968,#31cdcf)}:root .has-midnight-gradient-background{background:linear-gradient(135deg,#020381,#2874fc)}:root{--wp--preset--font-size--normal:16px;--wp--preset--font-size--huge:42px}.has-regular-font-size{font-size:1em}.has-larger-font-size{font-size:2.625em}.has-normal-font-size{font-size:var(--wp--preset--font-size--normal)}.has-huge-font-size{font-size:var(--wp--preset--font-size--huge)}:root .has-text-align-center{text-align:center}:root .has-text-align-left{text-align:left}:root .has-text-align-right{text-align:right}.has-fit-text{white-space:nowrap!important}#end-resizable-editor-section{display:none}.aligncenter{clear:both}.items-justified-left{justify-content:flex-start}.items-justified-center{justify-content:center}.items-justified-right{justify-content:flex-end}.items-justified-space-between{justify-content:space-between}.screen-reader-text{word-wrap:normal!important;border:0;clip-path:inset(50%);height:1px;margin:-1px;overflow:hidden;padding:0;position:absolute;width:1px;word-break:normal!important}.screen-reader-text:focus{background-color:#ddd;clip-path:none;color:#444;display:block;font-size:1em;height:auto;left:5px;line-height:normal;padding:15px 23px 14px;text-decoration:none;top:5px;width:auto;z-index:100000}html :where(.has-border-color){border-style:solid}html :where([style^=border-color],[style*=";border-color"],[style*="; border-color"]){border-style:solid}html :where([style^=border-top-color],[style*=";border-top-color"],[style*="; border-top-color"]){border-top-style:solid}html :where([style^=border-right-color],[style*=";border-right-color"],[style*="; border-right-color"]){border-right-style:solid}html :where([style^=border-bottom-color],[style*=";border-bottom-color"],[style*="; border-bottom-color"]){border-bottom-style:solid}html :where([style^=border-left-color],[style*=";border-left-color"],[style*="; border-left-color"]){border-left-style:solid}html :where([style^=border-width],[style*=";border-width"],[style*="; border-width"]){border-style:solid}html :where([style^=border-top-width],[style*=";border-top-width"],[style*="; border-top-width"]){border-top-style:solid}html :where([style^=border-right-width],[style*=";border-right-width"],[style*="; border-right-width"]){border-right-style:solid}html :where([style^=border-bottom-width],[style*=";border-bottom-width"],[style*="; border-bottom-width"]){border-bottom-style:solid}html :where([style^=border-left-width],[style*=";border-left-width"],[style*="; border-left-width"]){border-left-style:solid}html :where(img[class*=wp-image-]){height:auto;max-width:100%}:where(figure){margin:0 0 1em}html :where(.is-position-sticky){--wp-admin--admin-bar--position-offset:var(--wp-admin--admin-bar--height,0px)}@media screen and (max-width:600px){html :where(.is-position-sticky){--wp-admin--admin-bar--position-offset:0px}}
+
+/*# sourceURL=/wp-includes/css/dist/block-library/common.min.css */
+</style>
+<style id="classic-theme-styles-inline-css">
+/*! This file is auto-generated */
+.wp-block-button__link{color:#fff;background-color:#32373c;border-radius:9999px;box-shadow:none;text-decoration:none;padding:calc(.667em + 2px) calc(1.333em + 2px);font-size:1.125em}.wp-block-file__button{background:#32373c;color:#fff;text-decoration:none}
+/*# sourceURL=/wp-includes/css/classic-themes.min.css */
+</style>
+<style id="global-styles-inline-css">
+:root{--wp--preset--aspect-ratio--square: 1;--wp--preset--aspect-ratio--4-3: 4/3;--wp--preset--aspect-ratio--3-4: 3/4;--wp--preset--aspect-ratio--3-2: 3/2;--wp--preset--aspect-ratio--2-3: 2/3;--wp--preset--aspect-ratio--16-9: 16/9;--wp--preset--aspect-ratio--9-16: 9/16;--wp--preset--color--black: #000000;--wp--preset--color--cyan-bluish-gray: #abb8c3;--wp--preset--color--white: #ffffff;--wp--preset--color--pale-pink: #f78da7;--wp--preset--color--vivid-red: #cf2e2e;--wp--preset--color--luminous-vivid-orange: #ff6900;--wp--preset--color--luminous-vivid-amber: #fcb900;--wp--preset--color--light-green-cyan: #7bdcb5;--wp--preset--color--vivid-green-cyan: #00d084;--wp--preset--color--pale-cyan-blue: #8ed1fc;--wp--preset--color--vivid-cyan-blue: #0693e3;--wp--preset--color--vivid-purple: #9b51e0;--wp--preset--gradient--vivid-cyan-blue-to-vivid-purple: linear-gradient(135deg,rgb(6,147,227) 0%,rgb(155,81,224) 100%);--wp--preset--gradient--light-green-cyan-to-vivid-green-cyan: linear-gradient(135deg,rgb(122,220,180) 0%,rgb(0,208,130) 100%);--wp--preset--gradient--luminous-vivid-amber-to-luminous-vivid-orange: linear-gradient(135deg,rgb(252,185,0) 0%,rgb(255,105,0) 100%);--wp--preset--gradient--luminous-vivid-orange-to-vivid-red: linear-gradient(135deg,rgb(255,105,0) 0%,rgb(207,46,46) 100%);--wp--preset--gradient--very-light-gray-to-cyan-bluish-gray: linear-gradient(135deg,rgb(238,238,238) 0%,rgb(169,184,195) 100%);--wp--preset--gradient--cool-to-warm-spectrum: linear-gradient(135deg,rgb(74,234,220) 0%,rgb(151,120,209) 20%,rgb(207,42,186) 40%,rgb(238,44,130) 60%,rgb(251,105,98) 80%,rgb(254,248,76) 100%);--wp--preset--gradient--blush-light-purple: linear-gradient(135deg,rgb(255,206,236) 0%,rgb(152,150,240) 100%);--wp--preset--gradient--blush-bordeaux: linear-gradient(135deg,rgb(254,205,165) 0%,rgb(254,45,45) 50%,rgb(107,0,62) 100%);--wp--preset--gradient--luminous-dusk: linear-gradient(135deg,rgb(255,203,112) 0%,rgb(199,81,192) 50%,rgb(65,88,208) 100%);--wp--preset--gradient--pale-ocean: linear-gradient(135deg,rgb(255,245,203) 0%,rgb(182,227,212) 50%,rgb(51,167,181) 100%);--wp--preset--gradient--electric-grass: linear-gradient(135deg,rgb(202,248,128) 0%,rgb(113,206,126) 100%);--wp--preset--gradient--midnight: linear-gradient(135deg,rgb(2,3,129) 0%,rgb(40,116,252) 100%);--wp--preset--font-size--small: 13px;--wp--preset--font-size--medium: 20px;--wp--preset--font-size--large: 36px;--wp--preset--font-size--x-large: 42px;--wp--preset--spacing--20: 0.44rem;--wp--preset--spacing--30: 0.67rem;--wp--preset--spacing--40: 1rem;--wp--preset--spacing--50: 1.5rem;--wp--preset--spacing--60: 2.25rem;--wp--preset--spacing--70: 3.38rem;--wp--preset--spacing--80: 5.06rem;--wp--preset--shadow--natural: 6px 6px 9px rgba(0, 0, 0, 0.2);--wp--preset--shadow--deep: 12px 12px 50px rgba(0, 0, 0, 0.4);--wp--preset--shadow--sharp: 6px 6px 0px rgba(0, 0, 0, 0.2);--wp--preset--shadow--outlined: 6px 6px 0px -3px rgb(255, 255, 255), 6px 6px rgb(0, 0, 0);--wp--preset--shadow--crisp: 6px 6px 0px rgb(0, 0, 0);}.wp-block-button{--wp--preset--dimension--25: 25%;--wp--preset--dimension--50: 50%;--wp--preset--dimension--75: 75%;--wp--preset--dimension--100: 100%;}:where(body) { margin: 0; }:where(.is-layout-flex){gap: 0.5em;}:where(.is-layout-grid){gap: 0.5em;}body .is-layout-flex{display: flex;}.is-layout-flex{flex-wrap: wrap;align-items: center;}.is-layout-flex > :is(*, div){margin: 0;}body .is-layout-grid{display: grid;}.is-layout-grid > :is(*, div){margin: 0;}body{padding-top: 0px;padding-right: 0px;padding-bottom: 0px;padding-left: 0px;}:root :where(.wp-element-button, .wp-block-button__link){background-color: #32373c;border-width: 0;color: #fff;font-family: inherit;font-size: inherit;font-style: inherit;font-weight: inherit;letter-spacing: inherit;line-height: inherit;padding-top: calc(0.667em + 2px);padding-right: calc(1.333em + 2px);padding-bottom: calc(0.667em + 2px);padding-left: calc(1.333em + 2px);text-decoration: none;text-transform: inherit;}.has-black-color{color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-color{color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-color{color: var(--wp--preset--color--white) !important;}.has-pale-pink-color{color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-color{color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-color{color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-color{color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-color{color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-color{color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-color{color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-color{color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-color{color: var(--wp--preset--color--vivid-purple) !important;}.has-black-background-color{background-color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-background-color{background-color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-background-color{background-color: var(--wp--preset--color--white) !important;}.has-pale-pink-background-color{background-color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-background-color{background-color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-background-color{background-color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-background-color{background-color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-background-color{background-color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-background-color{background-color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-background-color{background-color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-background-color{background-color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-background-color{background-color: var(--wp--preset--color--vivid-purple) !important;}.has-black-border-color{border-color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-border-color{border-color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-border-color{border-color: var(--wp--preset--color--white) !important;}.has-pale-pink-border-color{border-color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-border-color{border-color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-border-color{border-color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-border-color{border-color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-border-color{border-color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-border-color{border-color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-border-color{border-color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-border-color{border-color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-border-color{border-color: var(--wp--preset--color--vivid-purple) !important;}.has-vivid-cyan-blue-to-vivid-purple-gradient-background{background: var(--wp--preset--gradient--vivid-cyan-blue-to-vivid-purple) !important;}.has-light-green-cyan-to-vivid-green-cyan-gradient-background{background: var(--wp--preset--gradient--light-green-cyan-to-vivid-green-cyan) !important;}.has-luminous-vivid-amber-to-luminous-vivid-orange-gradient-background{background: var(--wp--preset--gradient--luminous-vivid-amber-to-luminous-vivid-orange) !important;}.has-luminous-vivid-orange-to-vivid-red-gradient-background{background: var(--wp--preset--gradient--luminous-vivid-orange-to-vivid-red) !important;}.has-very-light-gray-to-cyan-bluish-gray-gradient-background{background: var(--wp--preset--gradient--very-light-gray-to-cyan-bluish-gray) !important;}.has-cool-to-warm-spectrum-gradient-background{background: var(--wp--preset--gradient--cool-to-warm-spectrum) !important;}.has-blush-light-purple-gradient-background{background: var(--wp--preset--gradient--blush-light-purple) !important;}.has-blush-bordeaux-gradient-background{background: var(--wp--preset--gradient--blush-bordeaux) !important;}.has-luminous-dusk-gradient-background{background: var(--wp--preset--gradient--luminous-dusk) !important;}.has-pale-ocean-gradient-background{background: var(--wp--preset--gradient--pale-ocean) !important;}.has-electric-grass-gradient-background{background: var(--wp--preset--gradient--electric-grass) !important;}.has-midnight-gradient-background{background: var(--wp--preset--gradient--midnight) !important;}.has-small-font-size{font-size: var(--wp--preset--font-size--small) !important;}.has-medium-font-size{font-size: var(--wp--preset--font-size--medium) !important;}.has-large-font-size{font-size: var(--wp--preset--font-size--large) !important;}.has-x-large-font-size{font-size: var(--wp--preset--font-size--x-large) !important;}
+/*# sourceURL=global-styles-inline-css */
+</style>
+
+
+<!-- Google タグ (gtag.js) スニペット (Site Kit が追加) -->
+<!-- Google アナリティクス スニペット (Site Kit が追加) -->
+
+
+
+
+
+
+<link href="../wp-content/themes/the-thor/style.min.css" rel="stylesheet"/>
+
+
+
+<meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
+<style>
+.widget.widget_nav_menu ul.menu{border-color: rgba(65,166,222,0.15);}.widget.widget_nav_menu ul.menu li{border-color: rgba(65,166,222,0.75);}.widget.widget_nav_menu ul.menu .sub-menu li{border-color: rgba(65,166,222,0.15);}.widget.widget_nav_menu ul.menu .sub-menu li .sub-menu li:first-child{border-color: rgba(65,166,222,0.15);}.widget.widget_nav_menu ul.menu li a:hover{background-color: rgba(65,166,222,0.75);}.widget.widget_nav_menu ul.menu .current-menu-item > a{background-color: rgba(65,166,222,0.75);}.widget.widget_nav_menu ul.menu li .sub-menu li a:before {color:#41a6de;}.widget.widget_nav_menu ul.menu li a{background-color:#41a6de;}.widget.widget_nav_menu ul.menu .sub-menu a:hover{color:#41a6de;}.widget.widget_nav_menu ul.menu .sub-menu .current-menu-item a{color:#41a6de;}.widget.widget_categories ul{border-color: rgba(65,166,222,0.15);}.widget.widget_categories ul li{border-color: rgba(65,166,222,0.75);}.widget.widget_categories ul .children li{border-color: rgba(65,166,222,0.15);}.widget.widget_categories ul .children li .children li:first-child{border-color: rgba(65,166,222,0.15);}.widget.widget_categories ul li a:hover{background-color: rgba(65,166,222,0.75);}.widget.widget_categories ul .current-menu-item > a{background-color: rgba(65,166,222,0.75);}.widget.widget_categories ul li .children li a:before {color:#41a6de;}.widget.widget_categories ul li a{background-color:#41a6de;}.widget.widget_categories ul .children a:hover{color:#41a6de;}.widget.widget_categories ul .children .current-menu-item a{color:#41a6de;}.widgetSearch__input:hover{border-color:#41a6de;}.widgetCatTitle{background-color:#41a6de;}.widgetCatTitle__inner{background-color:#41a6de;}.widgetSearch__submit:hover{background-color:#41a6de;}.widgetProfile__sns{background-color:#41a6de;}.widget.widget_calendar .calendar_wrap tbody a:hover{background-color:#41a6de;}.widget ul li a:hover{color:#41a6de;}.widget.widget_rss .rsswidget:hover{color:#41a6de;}.widget.widget_tag_cloud a:hover{background-color:#41a6de;}.widget select:hover{border-color:#41a6de;}.widgetSearch__checkLabel:hover:after{border-color:#41a6de;}.widgetSearch__check:checked .widgetSearch__checkLabel:before, .widgetSearch__check:checked + .widgetSearch__checkLabel:before{border-color:#41a6de;}.widgetTab__item.current{border-top-color:#41a6de;}.widgetTab__item:hover{border-top-color:#41a6de;}.searchHead__title{background-color:#41a6de;}.searchHead__submit:hover{color:#41a6de;}.menuBtn__close:hover{color:#41a6de;}.menuBtn__link:hover{color:#41a6de;}@media only screen and (min-width: 992px){.menuBtn__link {background-color:#41a6de;}}.t-headerCenter .menuBtn__link:hover{color:#41a6de;}.searchBtn__close:hover{color:#41a6de;}.searchBtn__link:hover{color:#41a6de;}.breadcrumb__item a:hover{color:#41a6de;}.pager__item{color:#41a6de;}.pager__item:hover, .pager__item-current{background-color:#41a6de; color:#fff;}.page-numbers{color:#41a6de;}.page-numbers:hover, .page-numbers.current{background-color:#41a6de; color:#fff;}.pagePager__item{color:#41a6de;}.pagePager__item:hover, .pagePager__item-current{background-color:#41a6de; color:#fff;}.heading a:hover{color:#41a6de;}.eyecatch__cat{background-color:#41a6de;}.the__category{background-color:#41a6de;}.dateList__item a:hover{color:#41a6de;}.controllerFooter__item:last-child{background-color:#41a6de;}.controllerFooter__close{background-color:#41a6de;}.bottomFooter__topBtn{background-color:#41a6de;}.mask-color{background-color:#41a6de;}.mask-colorgray{background-color:#41a6de;}.pickup3__item{background-color:#41a6de;}.categoryBox__title{color:#41a6de;}.comments__list .comment-meta{background-color:#41a6de;}.comment-respond .submit{background-color:#41a6de;}.prevNext__pop{background-color:#41a6de;}.swiper-pagination-bullet-active{background-color:#41a6de;}.swiper-slider .swiper-button-next, .swiper-slider .swiper-container-rtl .swiper-button-prev, .swiper-slider .swiper-button-prev, .swiper-slider .swiper-container-rtl .swiper-button-next	{background-color:#41a6de;}body{background:#ffffff;}.l-header{background-color:#ffffff;}.globalNavi::before{background: -webkit-gradient(linear,left top,right top,color-stop(0%,rgba(255,255,255,0)),color-stop(100%,#ffffff));}.snsFooter{background-color:#41a6de}.widget-main .heading.heading-widget{background-color:#41a6de}.widget-main .heading.heading-widgetsimple{background-color:#41a6de}.widget-main .heading.heading-widgetsimplewide{background-color:#41a6de}.widget-main .heading.heading-widgetwide{background-color:#41a6de}.widget-main .heading.heading-widgetbottom:before{border-color:#41a6de}.widget-main .heading.heading-widgetborder{border-color:#41a6de}.widget-main .heading.heading-widgetborder::before,.widget-main .heading.heading-widgetborder::after{background-color:#41a6de}.widget-side .heading.heading-widget{background-color:#7c9ac1}.widget-side .heading.heading-widgetsimple{background-color:#7c9ac1}.widget-side .heading.heading-widgetsimplewide{background-color:#7c9ac1}.widget-side .heading.heading-widgetwide{background-color:#7c9ac1}.widget-side .heading.heading-widgetbottom:before{border-color:#7c9ac1}.widget-side .heading.heading-widgetborder{border-color:#7c9ac1}.widget-side .heading.heading-widgetborder::before,.widget-side .heading.heading-widgetborder::after{background-color:#7c9ac1}.widget-foot .heading.heading-widget{background-color:#41a6de}.widget-foot .heading.heading-widgetsimple{background-color:#41a6de}.widget-foot .heading.heading-widgetsimplewide{background-color:#41a6de}.widget-foot .heading.heading-widgetwide{background-color:#41a6de}.widget-foot .heading.heading-widgetbottom:before{border-color:#41a6de}.widget-foot .heading.heading-widgetborder{border-color:#41a6de}.widget-foot .heading.heading-widgetborder::before,.widget-foot .heading.heading-widgetborder::after{background-color:#41a6de}.widget-menu .heading.heading-widget{background-color:#005bac}.widget-menu .heading.heading-widgetsimple{background-color:#005bac}.widget-menu .heading.heading-widgetsimplewide{background-color:#005bac}.widget-menu .heading.heading-widgetwide{background-color:#005bac}.widget-menu .heading.heading-widgetbottom:before{border-color:#005bac}.widget-menu .heading.heading-widgetborder{border-color:#005bac}.widget-menu .heading.heading-widgetborder::before,.widget-menu .heading.heading-widgetborder::after{background-color:#005bac}.still{height: 150px;}@media only screen and (min-width: 768px){.still {height: 500px;}}.still__bg.mask.mask-color{background-color:#efe4da}.rankingBox__bg{background-color:#41a6de}.the__ribbon{background-color:#bc3531}.the__ribbon:after{border-left-color:#bc3531; border-right-color:#bc3531}.eyecatch__link.eyecatch__link-mask:hover::after {background-color: rgba(255,255,255,0.5);}.eyecatch__link.eyecatch__link-maskzoom:hover::after {background-color: rgba(255,255,255,0.5);}.eyecatch__link.eyecatch__link-maskzoomrotate:hover::after {background-color: rgba(255,255,255,0.5);}.postcta-bg{background-color:#3970a2}.content .afTagBox__btnDetail{background-color:#005bac;}.widget .widgetAfTag__btnDetail{background-color:#005bac;}.content .afTagBox__btnAf{background-color:#005bac;}.widget .widgetAfTag__btnAf{background-color:#005bac;}.content a{color:#005bac;}.phrase a{color:#005bac;}.content .sitemap li a:hover{color:#005bac;}.content h2 a:hover,.content h3 a:hover,.content h4 a:hover,.content h5 a:hover{color:#005bac;}.content ul.menu li a:hover{color:#005bac;}.content .es-LiconBox:before{background-color:#a83f3f;}.content .es-LiconCircle:before{background-color:#a83f3f;}.content .es-BTiconBox:before{background-color:#a83f3f;}.content .es-BTiconCircle:before{background-color:#a83f3f;}.content .es-BiconObi{border-color:#a83f3f;}.content .es-BiconCorner:before{background-color:#a83f3f;}.content .es-BiconCircle:before{background-color:#a83f3f;}.content .es-BmarkHatena::before{background-color:#005293;}.content .es-BmarkExcl::before{background-color:#b60105;}.content .es-BmarkQ::before{background-color:#005293;}.content .es-BmarkQ::after{border-top-color:#005293;}.content .es-BmarkA::before{color:#b60105;}.content .es-BsubTradi::before{color:#ffffff;background-color:#b60105;border-color:#b60105;}.btn__link-primary{color:#ffffff; background-color:#b2384e;}.content .btn__link-primary{color:#ffffff; background-color:#b2384e;}.searchBtn__contentInner .btn__link-search{color:#ffffff; background-color:#b2384e;}.btn__link-secondary{color:#ffffff; background-color:#b2384e;}.content .btn__link-secondary{color:#ffffff; background-color:#b2384e;}.btn__link-search{color:#ffffff; background-color:#b2384e;}.btn__link-normal{color:#b2384e;}.content .btn__link-normal{color:#b2384e;}.btn__link-normal:hover{background-color:#b2384e;}.content .btn__link-normal:hover{background-color:#b2384e;}.comments__list .comment-reply-link{color:#b2384e;}.comments__list .comment-reply-link:hover{background-color:#b2384e;}@media only screen and (min-width: 992px){.subNavi__link-pickup{color:#b2384e;}}@media only screen and (min-width: 992px){.subNavi__link-pickup:hover{background-color:#b2384e;}}.partsH2-4 h2{color:#191919;}.partsH2-4 h2::before{border-color:#b2384e;}.partsH2-4 h2::after{border-color:#d8d8d8;}.partsH3-61 h3{color:#191919;}.partsH3-61 h3::after{background-color:#b2384e;}.content h4{color:#191919}.content h5{color:#191919}.content ul > li::before{color:#a83f3f;}.content ul{color:#191919;}.content ol > li::before{color:#a83f3f; border-color:#a83f3f;}.content ol > li > ol > li::before{background-color:#a83f3f; border-color:#a83f3f;}.content ol > li > ol > li > ol > li::before{color:#a83f3f; border-color:#a83f3f;}.content ol{color:#191919;}.content .balloon .balloon__text{color:#191919; background-color:#f2f2f2;}.content .balloon .balloon__text-left:before{border-left-color:#f2f2f2;}.content .balloon .balloon__text-right:before{border-right-color:#f2f2f2;}.content .balloon-boder .balloon__text{color:#191919; background-color:#ffffff;  border-color:#d8d8d8;}.content .balloon-boder .balloon__text-left:before{border-left-color:#d8d8d8;}.content .balloon-boder .balloon__text-left:after{border-left-color:#ffffff;}.content .balloon-boder .balloon__text-right:before{border-right-color:#d8d8d8;}.content .balloon-boder .balloon__text-right:after{border-right-color:#ffffff;}.content blockquote{color:#191919; background-color:#f2f2f2;}.content blockquote::before{color:#d8d8d8;}.content table{color:#191919; border-top-color:#E5E5E5; border-left-color:#E5E5E5;}.content table th{background:#7f7f7f; color:#ffffff; ;border-right-color:#E5E5E5; border-bottom-color:#E5E5E5;}.content table td{background:#ffffff; ;border-right-color:#E5E5E5; border-bottom-color:#E5E5E5;}.content table tr:nth-child(odd) td{background-color:#f2f2f2;}
+</style>
+<link href="../wp-content/uploads/2020/10/cropped-ico_otb-32x32.png" rel="icon" sizes="32x32"/>
+<link href="../wp-content/uploads/2020/10/cropped-ico_otb-192x192.png" rel="icon" sizes="192x192"/>
+<link href="../wp-content/uploads/2020/10/cropped-ico_otb-180x180.png" rel="apple-touch-icon"/>
+
+<style id="wp-custom-css">
+.eyecatch .eyecatch__link img{transition:.8s;}
+.bottomFooter{background:#ebeef2;}
+.bottomFooter__copyright, .bottomFooter__producer{color:#888;}
+.searchHead__keywordItem{color:rgba(0,0,0,.5);}
+.searchHead__keywordItem a:hover{color:#41a6de;}
+.breadcrumb{background:#fff;border-bottom:none;}
+.searchHead{border-top:1px solid #ddd;border-bottom:1px solid #ddd;}
+.searchHead__input{border:1px solid #ddd}
+.searchHead__submit{background:#41a6de;color:#fff;}
+.searchHead__title{background:#ebeef2;color:#888;}
+.partsH2-4 h2::before, .partsH3-4 h3::before, .partsH4-4 h4::before, .partsH5-4 h5::before{border-color:#41a6de;}
+.partsH3-61 h3::after{background-color:#41a6de;}
+.content ol>li:before, .content ul>li:before{color:#41a6de;border-color:#41a6de;}
+.postcta-bg{background-color:#fff;}
+
+.t-logoPc70 .siteTitle__logo{height:80px!important;}
+.footer{
+    display: flex;
+    justify-content: space-between;
+    width: 90%;
+    max-width: 1200px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* 画像がダウンロードできないようにする */
+/* 
+img {
+pointer-events: none;
+}
+*/
+
+/* サイトシール */
+#ss_gmo_globalsign_secured_site_seal {
+    display: inline-block;
+}
+#ss_gmo_globalsign_img{
+	  pointer-events: auto;
+}
+#csi_siteseal_image{
+	  pointer-events: auto;
+}
+
+/* Security Footer */
+.gmo-security-footer {
+	padding-bottom: 20px;
+	line-height: 1;
+}
+
+.gmo-security-footer__inner,
+.sns-icons ul {
+	display: flex;
+}
+
+.gmo-security-footer__inner {
+	width: 100%;
+	max-width: 1040px;
+	box-sizing: border-box;
+	margin: 0 auto;
+	padding: 20px 10px;
+	gap: 20px;
+
+	@media screen and (max-width: 768px) {
+		flex-direction: column;
+		align-items: center;
+
+	}
+}
+
+.sns-icons ul {
+	align-items: center;
+	gap: 10px;
+}
+
+/**
+ * WP Editor.mdが廃止になったので、CSSだけコピー
+ * prism.js default theme for JavaScript, CSS and HTML
+ * Based on dabblet (http://dabblet.com)
+ * @author Lea Verou
+ */
+
+code[class*="language-"],
+pre[class*="language-"] {
+	color: black;
+	background: none;
+	text-shadow: 0 1px white;
+	font-family: Consolas, Monaco, 'Andale Mono', 'Ubuntu Mono', monospace;
+	font-size: 1em;
+	text-align: left;
+	white-space: pre;
+	word-spacing: normal;
+	word-break: normal;
+	word-wrap: normal;
+	line-height: 1.5;
+
+	-moz-tab-size: 4;
+	-o-tab-size: 4;
+	tab-size: 4;
+
+	-webkit-hyphens: none;
+	-moz-hyphens: none;
+	-ms-hyphens: none;
+	hyphens: none;
+}
+
+pre[class*="language-"]::-moz-selection, pre[class*="language-"] ::-moz-selection,
+code[class*="language-"]::-moz-selection, code[class*="language-"] ::-moz-selection {
+	text-shadow: none;
+	background: #b3d4fc;
+}
+
+pre[class*="language-"]::selection, pre[class*="language-"] ::selection,
+code[class*="language-"]::selection, code[class*="language-"] ::selection {
+	text-shadow: none;
+	background: #b3d4fc;
+}
+
+@media print {
+	code[class*="language-"],
+	pre[class*="language-"] {
+		text-shadow: none;
+	}
+}
+
+/* Code blocks */
+pre[class*="language-"] {
+	padding: 1em;
+	margin: .5em 0;
+	overflow: auto;
+}
+
+:not(pre) > code[class*="language-"],
+pre[class*="language-"] {
+	background: #f5f2f0;
+}
+
+/* Inline code */
+:not(pre) > code[class*="language-"] {
+	padding: .1em;
+	border-radius: .3em;
+	white-space: normal;
+}
+
+.token.comment,
+.token.prolog,
+.token.doctype,
+.token.cdata {
+	color: slategray;
+}
+
+.token.punctuation {
+	color: #999;
+}
+
+.token.namespace {
+	opacity: .7;
+}
+
+.token.property,
+.token.tag,
+.token.boolean,
+.token.number,
+.token.constant,
+.token.symbol,
+.token.deleted {
+	color: #905;
+}
+
+.token.selector,
+.token.attr-name,
+.token.string,
+.token.char,
+.token.builtin,
+.token.inserted {
+	color: #690;
+}
+
+.token.operator,
+.token.entity,
+.token.url,
+.language-css .token.string,
+.style .token.string {
+	color: #9a6e3a;
+	background: hsla(0, 0%, 100%, .5);
+}
+
+.token.atrule,
+.token.attr-value,
+.token.keyword {
+	color: #07a;
+}
+
+.token.function,
+.token.class-name {
+	color: #DD4A68;
+}
+
+.token.regex,
+.token.important,
+.token.variable {
+	color: #e90;
+}
+
+.token.important,
+.token.bold {
+	font-weight: bold;
+}
+.token.italic {
+	font-style: italic;
+}
+
+.token.entity {
+	cursor: help;
+}
+</style>
+
+
+
+
+
+
+
+
+
+<meta content="noindex, nofollow" name="robots"/></head>
+<body class="t-noto t-logoSp40 t-logoPc70 t-naviNoneSp t-naviNonePc t-headerCenter" id="top"><aside style="padding:.4rem 1rem;text-align:center;background:#f1f3f5;color:#30343b;font:14px sans-serif">配信検証用のコピーです。元サイトは tech.gmogshd.com です。</aside>
+<!--l-header-->
+<header class="l-header l-header-border">
+<div class="container container-header">
+<!--logo-->
+<p class="siteTitle">
+<a class="siteTitle__link" href="../">
+<img alt="One Tech Blog" class="siteTitle__logo" height="320" src="../wp-content/uploads/2024/07/logo.png" width="510"/>
+</a>
+</p> <!--/logo-->
+<!--searchBtn-->
+<div class="searchBtn searchBtn-right">
+<input class="searchBtn__checkbox" id="searchBtn-checkbox" type="checkbox"/>
+<label class="searchBtn__link searchBtn__link-text icon-search" for="searchBtn-checkbox"></label>
+<label class="searchBtn__unshown" for="searchBtn-checkbox"></label>
+<div class="searchBtn__content">
+<div class="searchBtn__scroll">
+<label class="searchBtn__close" for="searchBtn-checkbox"><i class="icon-close"></i>CLOSE</label>
+<div class="searchBtn__contentInner">
+<aside class="widget">
+<div class="widgetSearch">
+
+</div>
+</aside>
+</div>
+</div>
+</div>
+</div>
+<!--/searchBtn-->
+<!--menuBtn-->
+<div class="menuBtn">
+<input class="menuBtn__checkbox" id="menuBtn-checkbox" type="checkbox"/>
+<label class="menuBtn__link menuBtn__link-text icon-menu" for="menuBtn-checkbox"></label>
+<label class="menuBtn__unshown" for="menuBtn-checkbox"></label>
+<div class="menuBtn__content">
+<div class="menuBtn__scroll">
+<label class="menuBtn__close" for="menuBtn-checkbox"><i class="icon-close"></i>CLOSE</label>
+<div class="menuBtn__contentInner">
+<aside class="widget widget-menu widget_categories"><h2 class="heading heading-widget">カテゴリー一覧</h2>
+<ul>
+<li class="cat-item cat-item-84"><a href="../category/3dcg/">3DCG</a>
+</li>
+<li class="cat-item cat-item-13"><a href="../category/ai/">AI</a>
+</li>
+<li class="cat-item cat-item-43"><a href="../category/backend/">Backend</a>
+</li>
+<li class="cat-item cat-item-29"><a href="../category/blockchain/">Blockchain</a>
+</li>
+<li class="cat-item cat-item-3"><a href="../category/decentralized-identity/">Decentralized Identity</a>
+</li>
+<li class="cat-item cat-item-103"><a href="../category/decision-model/">Decision model</a>
+</li>
+<li class="cat-item cat-item-60"><a href="../category/drone/">Drone</a>
+</li>
+<li class="cat-item cat-item-61"><a href="../category/evtol/">eVTOL</a>
+</li>
+<li class="cat-item cat-item-16"><a href="../category/frontend/">Frontend</a>
+</li>
+<li class="cat-item cat-item-15"><a href="../category/general/">General</a>
+</li>
+<li class="cat-item cat-item-83"><a href="../category/infra/">Infra</a>
+</li>
+<li class="cat-item cat-item-8"><a href="../category/iot/">IoT</a>
+</li>
+<li class="cat-item cat-item-49"><a href="../category/mobile/">Mobile</a>
+</li>
+<li class="cat-item cat-item-30"><a href="../category/nft/">NFT</a>
+</li>
+<li class="cat-item cat-item-56"><a href="../category/playcanvas/">PlayCanvas</a>
+</li>
+<li class="cat-item cat-item-23"><a href="../category/programming/">Programming</a>
+</li>
+<li class="cat-item cat-item-2"><a href="../category/security/">Security</a>
+</li>
+<li class="cat-item cat-item-101"><a href="../category/voice/">voice</a>
+</li>
+<li class="cat-item cat-item-57"><a href="../category/xr/">XR</a>
+</li>
+</ul>
+</aside><aside class="widget widget-menu widget_tag_cloud"><h2 class="heading heading-widget">タグ一覧</h2><div class="tagcloud"><a aria-label="3DCG (2個の項目)" class="tag-cloud-link tag-link-0 tag-link-position-1" href="https://tech.gmogshd.com/tag/3dcg/" style="font-size: 10.172413793103pt;">3DCG</a>
+<a aria-label="3DGS (2個の項目)" class="tag-cloud-link tag-link-1 tag-link-position-2" href="https://tech.gmogshd.com/tag/3dgs/" style="font-size: 10.172413793103pt;">3DGS</a>
+<a aria-label="A2A (1個の項目)" class="tag-cloud-link tag-link-2 tag-link-position-3" href="https://tech.gmogshd.com/tag/a2a/" style="font-size: 8pt;">A2A</a>
+<a aria-label="Actcast (1個の項目)" class="tag-cloud-link tag-link-3 tag-link-position-4" href="https://tech.gmogshd.com/tag/actcast/" style="font-size: 8pt;">Actcast</a>
+<a aria-label="AI (4個の項目)" class="tag-cloud-link tag-link-4 tag-link-position-5" href="https://tech.gmogshd.com/tag/ai/" style="font-size: 12.827586206897pt;">AI</a>
+<a aria-label="ALTUS (3個の項目)" class="tag-cloud-link tag-link-5 tag-link-position-6" href="https://tech.gmogshd.com/tag/altus/" style="font-size: 11.620689655172pt;">ALTUS</a>
+<a aria-label="Amplify (2個の項目)" class="tag-cloud-link tag-link-6 tag-link-position-7" href="https://tech.gmogshd.com/tag/amplify/" style="font-size: 10.172413793103pt;">Amplify</a>
+<a aria-label="Antigravity (1個の項目)" class="tag-cloud-link tag-link-7 tag-link-position-8" href="https://tech.gmogshd.com/tag/antigravity/" style="font-size: 8pt;">Antigravity</a>
+<a aria-label="AP2 (1個の項目)" class="tag-cloud-link tag-link-8 tag-link-position-9" href="https://tech.gmogshd.com/tag/ap2/" style="font-size: 8pt;">AP2</a>
+<a aria-label="AWS (5個の項目)" class="tag-cloud-link tag-link-9 tag-link-position-10" href="https://tech.gmogshd.com/tag/aws/" style="font-size: 13.793103448276pt;">AWS</a>
+<a aria-label="Azure (1個の項目)" class="tag-cloud-link tag-link-10 tag-link-position-11" href="https://tech.gmogshd.com/tag/azure/" style="font-size: 8pt;">Azure</a>
+<a aria-label="Blockchain (1個の項目)" class="tag-cloud-link tag-link-11 tag-link-position-12" href="https://tech.gmogshd.com/tag/blockchain/" style="font-size: 8pt;">Blockchain</a>
+<a aria-label="C2PA (3個の項目)" class="tag-cloud-link tag-link-12 tag-link-position-13" href="https://tech.gmogshd.com/tag/c2pa/" style="font-size: 11.620689655172pt;">C2PA</a>
+<a aria-label="ChatGPT (1個の項目)" class="tag-cloud-link tag-link-13 tag-link-position-14" href="https://tech.gmogshd.com/tag/chatgpt/" style="font-size: 8pt;">ChatGPT</a>
+<a aria-label="CI/CD (2個の項目)" class="tag-cloud-link tag-link-14 tag-link-position-15" href="https://tech.gmogshd.com/tag/ci-cd/" style="font-size: 10.172413793103pt;">CI/CD</a>
+<a aria-label="cloud (1個の項目)" class="tag-cloud-link tag-link-15 tag-link-position-16" href="https://tech.gmogshd.com/tag/cloud/" style="font-size: 8pt;">cloud</a>
+<a aria-label="Cloudstack (1個の項目)" class="tag-cloud-link tag-link-16 tag-link-position-17" href="https://tech.gmogshd.com/tag/cloudstack/" style="font-size: 8pt;">Cloudstack</a>
+<a aria-label="Docker (3個の項目)" class="tag-cloud-link tag-link-17 tag-link-position-18" href="https://tech.gmogshd.com/tag/docker/" style="font-size: 11.620689655172pt;">Docker</a>
+<a aria-label="Drone (2個の項目)" class="tag-cloud-link tag-link-18 tag-link-position-19" href="https://tech.gmogshd.com/tag/drone/" style="font-size: 10.172413793103pt;">Drone</a>
+<a aria-label="ECS (1個の項目)" class="tag-cloud-link tag-link-19 tag-link-position-20" href="https://tech.gmogshd.com/tag/ecs/" style="font-size: 8pt;">ECS</a>
+<a aria-label="Ethereum (1個の項目)" class="tag-cloud-link tag-link-20 tag-link-position-21" href="https://tech.gmogshd.com/tag/ethereum/" style="font-size: 8pt;">Ethereum</a>
+<a aria-label="eVTOL (1個の項目)" class="tag-cloud-link tag-link-21 tag-link-position-22" href="https://tech.gmogshd.com/tag/evtol/" style="font-size: 8pt;">eVTOL</a>
+<a aria-label="Fargate (1個の項目)" class="tag-cloud-link tag-link-22 tag-link-position-23" href="https://tech.gmogshd.com/tag/fargate/" style="font-size: 8pt;">Fargate</a>
+<a aria-label="Flask (1個の項目)" class="tag-cloud-link tag-link-23 tag-link-position-24" href="https://tech.gmogshd.com/tag/flask/" style="font-size: 8pt;">Flask</a>
+<a aria-label="Gaussian Splatting (1個の項目)" class="tag-cloud-link tag-link-24 tag-link-position-25" href="https://tech.gmogshd.com/tag/gaussian-splatting/" style="font-size: 8pt;">Gaussian Splatting</a>
+<a aria-label="Hypeledger (1個の項目)" class="tag-cloud-link tag-link-25 tag-link-position-26" href="https://tech.gmogshd.com/tag/hypeledger/" style="font-size: 8pt;">Hypeledger</a>
+<a aria-label="Hyperledger (20個の項目)" class="tag-cloud-link tag-link-26 tag-link-position-27" href="https://tech.gmogshd.com/tag/hyperledger/" style="font-size: 20.310344827586pt;">Hyperledger</a>
+<a aria-label="Iac (1個の項目)" class="tag-cloud-link tag-link-27 tag-link-position-28" href="https://tech.gmogshd.com/tag/iac/" style="font-size: 8pt;">Iac</a>
+<a aria-label="Identity (1個の項目)" class="tag-cloud-link tag-link-28 tag-link-position-29" href="https://tech.gmogshd.com/tag/identity/" style="font-size: 8pt;">Identity</a>
+<a aria-label="Identity Wallet (1個の項目)" class="tag-cloud-link tag-link-29 tag-link-position-30" href="https://tech.gmogshd.com/tag/identity-wallet/" style="font-size: 8pt;">Identity Wallet</a>
+<a aria-label="iOS (1個の項目)" class="tag-cloud-link tag-link-30 tag-link-position-31" href="https://tech.gmogshd.com/tag/ios/" style="font-size: 8pt;">iOS</a>
+<a aria-label="IoT (1個の項目)" class="tag-cloud-link tag-link-31 tag-link-position-32" href="https://tech.gmogshd.com/tag/iot/" style="font-size: 8pt;">IoT</a>
+<a aria-label="JAMStack (1個の項目)" class="tag-cloud-link tag-link-32 tag-link-position-33" href="https://tech.gmogshd.com/tag/jamstack/" style="font-size: 8pt;">JAMStack</a>
+<a aria-label="Java (1個の項目)" class="tag-cloud-link tag-link-33 tag-link-position-34" href="https://tech.gmogshd.com/tag/java/" style="font-size: 8pt;">Java</a>
+<a aria-label="JOSE (1個の項目)" class="tag-cloud-link tag-link-34 tag-link-position-35" href="https://tech.gmogshd.com/tag/jose/" style="font-size: 8pt;">JOSE</a>
+<a aria-label="JWT (2個の項目)" class="tag-cloud-link tag-link-35 tag-link-position-36" href="https://tech.gmogshd.com/tag/jwt/" style="font-size: 10.172413793103pt;">JWT</a>
+<a aria-label="KERI (2個の項目)" class="tag-cloud-link tag-link-36 tag-link-position-37" href="https://tech.gmogshd.com/tag/keri/" style="font-size: 10.172413793103pt;">KERI</a>
+<a aria-label="Node.js (1個の項目)" class="tag-cloud-link tag-link-37 tag-link-position-38" href="https://tech.gmogshd.com/tag/node-js/" style="font-size: 8pt;">Node.js</a>
+<a aria-label="OID4VC (1個の項目)" class="tag-cloud-link tag-link-38 tag-link-position-39" href="https://tech.gmogshd.com/tag/oid4vc/" style="font-size: 8pt;">OID4VC</a>
+<a aria-label="Open Wallet Foundation (1個の項目)" class="tag-cloud-link tag-link-39 tag-link-position-40" href="https://tech.gmogshd.com/tag/open-wallet-foundation/" style="font-size: 8pt;">Open Wallet Foundation</a>
+<a aria-label="PlayCanvas (1個の項目)" class="tag-cloud-link tag-link-40 tag-link-position-41" href="https://tech.gmogshd.com/tag/playcanvas/" style="font-size: 8pt;">PlayCanvas</a>
+<a aria-label="Plesk (2個の項目)" class="tag-cloud-link tag-link-41 tag-link-position-42" href="https://tech.gmogshd.com/tag/plesk/" style="font-size: 10.172413793103pt;">Plesk</a>
+<a aria-label="Python (1個の項目)" class="tag-cloud-link tag-link-42 tag-link-position-43" href="https://tech.gmogshd.com/tag/python/" style="font-size: 8pt;">Python</a>
+<a aria-label="RaspberryPi (4個の項目)" class="tag-cloud-link tag-link-43 tag-link-position-44" href="https://tech.gmogshd.com/tag/raspberrypi/" style="font-size: 12.827586206897pt;">RaspberryPi</a>
+<a aria-label="Serverless (2個の項目)" class="tag-cloud-link tag-link-44 tag-link-position-45" href="https://tech.gmogshd.com/tag/serverless/" style="font-size: 10.172413793103pt;">Serverless</a>
+<a aria-label="Shap-E (1個の項目)" class="tag-cloud-link tag-link-45 tag-link-position-46" href="https://tech.gmogshd.com/tag/shap-e/" style="font-size: 8pt;">Shap-E</a>
+<a aria-label="SSI (4個の項目)" class="tag-cloud-link tag-link-46 tag-link-position-47" href="https://tech.gmogshd.com/tag/ssi/" style="font-size: 12.827586206897pt;">SSI</a>
+<a aria-label="Stablecoin (1個の項目)" class="tag-cloud-link tag-link-47 tag-link-position-48" href="https://tech.gmogshd.com/tag/stablecoin/" style="font-size: 8pt;">Stablecoin</a>
+<a aria-label="Swift (1個の項目)" class="tag-cloud-link tag-link-48 tag-link-position-49" href="https://tech.gmogshd.com/tag/swift/" style="font-size: 8pt;">Swift</a>
+<a aria-label="SwiftUI (1個の項目)" class="tag-cloud-link tag-link-49 tag-link-position-50" href="https://tech.gmogshd.com/tag/swiftui/" style="font-size: 8pt;">SwiftUI</a>
+<a aria-label="Terraform (1個の項目)" class="tag-cloud-link tag-link-50 tag-link-position-51" href="https://tech.gmogshd.com/tag/terraform/" style="font-size: 8pt;">Terraform</a>
+<a aria-label="UIKit (1個の項目)" class="tag-cloud-link tag-link-51 tag-link-position-52" href="https://tech.gmogshd.com/tag/uikit/" style="font-size: 8pt;">UIKit</a>
+<a aria-label="Verifiable Credentials (28個の項目)" class="tag-cloud-link tag-link-52 tag-link-position-53" href="https://tech.gmogshd.com/tag/verifiable-credentials/" style="font-size: 22pt;">Verifiable Credentials</a>
+<a aria-label="Vue.js (2個の項目)" class="tag-cloud-link tag-link-53 tag-link-position-54" href="https://tech.gmogshd.com/tag/vue-js/" style="font-size: 10.172413793103pt;">Vue.js</a>
+<a aria-label="W3C DIDs (26個の項目)" class="tag-cloud-link tag-link-54 tag-link-position-55" href="https://tech.gmogshd.com/tag/w3c-dids/" style="font-size: 21.637931034483pt;">W3C DIDs</a>
+<a aria-label="Web5 (2個の項目)" class="tag-cloud-link tag-link-55 tag-link-position-56" href="https://tech.gmogshd.com/tag/web5/" style="font-size: 10.172413793103pt;">Web5</a>
+<a aria-label="WebXR (1個の項目)" class="tag-cloud-link tag-link-56 tag-link-position-57" href="https://tech.gmogshd.com/tag/webxr/" style="font-size: 8pt;">WebXR</a>
+<a aria-label="x.509 (2個の項目)" class="tag-cloud-link tag-link-57 tag-link-position-58" href="https://tech.gmogshd.com/tag/x-509/" style="font-size: 10.172413793103pt;">x.509</a>
+<a aria-label="ZKP (1個の項目)" class="tag-cloud-link tag-link-58 tag-link-position-59" href="https://tech.gmogshd.com/tag/zkp/" style="font-size: 8pt;">ZKP</a>
+<a aria-label="ホラクラシー (1個の項目)" class="tag-cloud-link tag-link-59 tag-link-position-60" href="https://tech.gmogshd.com/tag/%e3%83%9b%e3%83%a9%e3%82%af%e3%83%a9%e3%82%b7%e3%83%bc/" style="font-size: 8pt;">ホラクラシー</a>
+<a aria-label="技術書典 (1個の項目)" class="tag-cloud-link tag-link-60 tag-link-position-61" href="https://tech.gmogshd.com/tag/%e6%8a%80%e8%a1%93%e6%9b%b8%e5%85%b8/" style="font-size: 8pt;">技術書典</a>
+<a aria-label="画像処理 (1個の項目)" class="tag-cloud-link tag-link-61 tag-link-position-62" href="https://tech.gmogshd.com/tag/%e7%94%bb%e5%83%8f%e5%87%a6%e7%90%86/" style="font-size: 8pt;">画像処理</a>
+<a aria-label="空飛ぶクルマ (2個の項目)" class="tag-cloud-link tag-link-62 tag-link-position-63" href="https://tech.gmogshd.com/tag/%e7%a9%ba%e9%a3%9b%e3%81%b6%e3%82%af%e3%83%ab%e3%83%9e/" style="font-size: 10.172413793103pt;">空飛ぶクルマ</a></div>
+</aside> </div>
+</div>
+</div>
+</div>
+<!--/menuBtn-->
+</div>
+</header>
+<!--/l-header-->
+<!--l-headerBottom-->
+<div class="l-headerBottom">
+</div>
+<!--l-headerBottom-->
+<div class="wider">
+<div class="breadcrumb"><ul class="breadcrumb__list container"><li class="breadcrumb__item icon-home"><a href="../">HOME</a></li><li class="breadcrumb__item"><a href="../category/decentralized-identity/">Decentralized Identity</a></li><li class="breadcrumb__item breadcrumb__item-current"><a href="./">【Hyperledger Aries】ACA-Py/AFJでAIP2.0でのIndy AnonCreds発行とコネクションレス検証を試す</a></li></ul></div> </div>
+<!--l-wrapper-->
+<div class="l-wrapper">
+<!--l-main-->
+<main class="l-main l-main-wide700">
+<div class="dividerBottom">
+<h1 class="heading heading-primary">【Hyperledger Aries】ACA-Py/AFJでAIP2.0でのIndy AnonCreds発行とコネクションレス検証を試す</h1>
+<ul class="dateList dateList-main">
+<li class="dateList__item icon-clock">2023-06-12</li>
+<li class="dateList__item icon-update">2024-11-21</li>
+<li class="dateList__item icon-folder"><a href="../category/decentralized-identity/" rel="category tag">Decentralized Identity</a></li>
+<li class="dateList__item icon-tag"><a href="https://tech.gmogshd.com/tag/hyperledger/" rel="tag">Hyperledger</a>, <a href="https://tech.gmogshd.com/tag/verifiable-credentials/" rel="tag">Verifiable Credentials</a>, <a href="https://tech.gmogshd.com/tag/w3c-dids/" rel="tag">W3C DIDs</a></li>
+<li class="dateList__item icon-eye">1192回</li>
+<li class="dateList__item icon-bubble2" title="コメント数">0件</li>
+</ul>
+<div class="eyecatch eyecatch-main">
+<span class="eyecatch__cat eyecatch__cat-big cc-bg3"><a href="../category/decentralized-identity/">Decentralized Identity</a></span> <span class="eyecatch__link">
+<img alt="" class="attachment-icatch768 size-icatch768 wp-post-image" decoding="async" height="432" src="../wp-content/uploads/2023/05/eyecatch-dec-id-2-768x432.jpg" width="768"/> </span>
+</div>
+<!--postContents-->
+<div class="postContents">
+<aside class="social-top"><ul class="socialList socialList-type02">
+<li class="socialList__item"><a class="socialList__link icon-facebook" href="http://www.facebook.com/sharer.php?u=https%3A%2F%2Ftech.gmogshd.com%2Ftry-aip2-anoncreds%2F&amp;t=%E3%80%90Hyperledger+Aries%E3%80%91ACA-Py%2FAFJ%E3%81%A7AIP2.0%E3%81%A7%E3%81%AEIndy+AnonCreds%E7%99%BA%E8%A1%8C%E3%81%A8%E3%82%B3%E3%83%8D%E3%82%AF%E3%82%B7%E3%83%A7%E3%83%B3%E3%83%AC%E3%82%B9%E6%A4%9C%E8%A8%BC%E3%82%92%E8%A9%A6%E3%81%99" target="_blank" title="Facebook"></a></li><li class="socialList__item"><a class="socialList__link icon-twitter" href="http://twitter.com/intent/tweet?text=%E3%80%90Hyperledger+Aries%E3%80%91ACA-Py%2FAFJ%E3%81%A7AIP2.0%E3%81%A7%E3%81%AEIndy+AnonCreds%E7%99%BA%E8%A1%8C%E3%81%A8%E3%82%B3%E3%83%8D%E3%82%AF%E3%82%B7%E3%83%A7%E3%83%B3%E3%83%AC%E3%82%B9%E6%A4%9C%E8%A8%BC%E3%82%92%E8%A9%A6%E3%81%99&amp;https%3A%2F%2Ftech.gmogshd.com%2Ftry-aip2-anoncreds%2F&amp;url=https%3A%2F%2Ftech.gmogshd.com%2Ftry-aip2-anoncreds%2F" target="_blank" title="Twitter"></a></li></ul>
+</aside>
+<section class="content partsH2-4 partsH3-61">
+<p>こんにちは。GMOグローバルサイン・ホールディングスCTO室で分散型IDの研究をしている開発者の神沼<a class="wp-editor-md-post-content-link" href="https://twitter.com/t_kanuma">@t_kanuma</a>です。</p>
+<p>以下の拙著に記載した通り、 Ariesは最新のAIP2.0からはDIF持ちの仕様群をインポートしており、相互運用性を高めています。</p>
+<p><a class="wp-editor-md-post-content-link" href="../ssi-tech-trends-22-23/">Hyperledger Ariesを中心にSSIの技術的な動向について(2022年後半~2023年前半)</a></p>
+<p>AIP2.0ではJSON-LD Credentialを扱えるのが大きな特徴ですが、この記事ではそこに行く前に、ACA-Py/AFJを使いAIP2.0上でのIndy AnonCredsの発行と検証を試してみます。</p>
+<div class="outline">
+<span class="outline__title">目次</span>
+<input class="outline__toggle" id="outline__toggle" type="checkbox"/>
+<label class="outline__switch" for="outline__toggle"></label>
+<ul class="outline__list outline__list-2"><li class="outline__item"><a class="outline__link" href="#outline_1__1"><span class="outline__number">1</span> 仕様セット</a></li><li class="outline__item"><a class="outline__link" href="#outline_1__2"><span class="outline__number">2</span> Issue Credential/Present Proof Protocolにおけるv1とv2の違い</a></li><li class="outline__item"><a class="outline__link" href="#outline_1__3"><span class="outline__number">3</span> コネクションレスなProof提示と検証</a></li><li class="outline__item"><a class="outline__link" href="#outline_1__4"><span class="outline__number">4</span> 環境</a></li><li class="outline__item"><a class="outline__link" href="#outline_1__5"><span class="outline__number">5</span> OSSバージョン</a></li><li class="outline__item"><a class="outline__link" href="#outline_1__6"><span class="outline__number">6</span> 実装</a><ul class="outline__list outline__list-3"><li class="outline__item"><a class="outline__link" href="#outline_1__6_1"><span class="outline__number">6.1</span> Issuer</a></li><li class="outline__item"><a class="outline__link" href="#outline_1__6_2"><span class="outline__number">6.2</span> Verifier</a></li><li class="outline__item"><a class="outline__link" href="#outline_1__6_3"><span class="outline__number">6.3</span> Mediator</a></li><li class="outline__item"><a class="outline__link" href="#outline_1__6_4"><span class="outline__number">6.4</span> Holder Controller</a></li></ul></li><li class="outline__item"><a class="outline__link" href="#outline_1__7"><span class="outline__number">7</span> 動作確認</a><ul class="outline__list outline__list-3"><li class="outline__item"><a class="outline__link" href="#outline_1__7_1"><span class="outline__number">7.1</span> VC発行</a></li><li class="outline__item"><a class="outline__link" href="#outline_1__7_2"><span class="outline__number">7.2</span> Proof検証(コネクション有りバージョン)</a></li><li class="outline__item"><a class="outline__link" href="#outline_1__7_3"><span class="outline__number">7.3</span> Proof検証(コネクション無しバージョン)</a><ul class="outline__list outline__list-4"><li class="outline__item"><a class="outline__link" href="#outline_1__7_3_1"><span class="outline__number">7.3.1</span> 1. Verfier側: Proof要求の作成</a></li><li class="outline__item"><a class="outline__link" href="#outline_1__7_3_2"><span class="outline__number">7.3.2</span> 2. Verifier側: Proofリクエストを含むInvitationの作成</a></li><li class="outline__item"><a class="outline__link" href="#outline_1__7_3_3"><span class="outline__number">7.3.3</span> 3. Holder側: Invitationの受け付けとProofの提示</a></li></ul></li></ul></li><li class="outline__item"><a class="outline__link" href="#outline_1__8"><span class="outline__number">8</span> おわりに</a></li></ul>
+</div><h2 id="outline_1__1">仕様セット</h2>
+<p>ToIP Technical Stackのレイヤーごとに、今回使っている仕様について、これまでの拙著群で使っていた仕様セットと比較します。</p>
+<table>
+<thead>
+<tr>
+<th>ToIP Tech Stack</th>
+<th>これまで (AIP1.0主体)</th>
+<th>今回 (Layer3はAIP2.0主体)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Layer 1</td>
+<td>did:sov</td>
+<td>左記と同様</td>
+</tr>
+<tr>
+<td>Layer 2</td>
+<td>DIDComm v1, Connection Protocol, OOB Protocol, Aries独自のdid:peer相当のPairwise DID</td>
+<td>左記と同様</td>
+</tr>
+<tr>
+<td>Layer 3</td>
+<td>Indy AnonCreds, Issue Credential Protocol 1.0, Present Proof Protocol 1.0</td>
+<td>Indy AnonCreds, <strong><a class="wp-editor-md-post-content-link" href="https://github.com/hyperledger/aries-rfcs/blob/main/features/0453-issue-credential-v2/README.md">Issue Credential Proof 2.0</a>, <a class="wp-editor-md-post-content-link" href="https://github.com/hyperledger/aries-rfcs/blob/main/features/0454-present-proof-v2/README.md">Present Proof Protocol 2.0</a></strong></td>
+</tr>
+</tbody>
+</table>
+<p>以下、ポイントです。</p>
+<ul>
+<li>Layer 3の太文字にした部分が今回の試行における重要な仕様です。</li>
+<li>Layer 2の理想は、メッセージ交換にDIDComm v2、Pairwise DIDにdid:peer、コネクション生成にDID Exchange Protocol in Out-of-Band Protocolを使うのが理想と思いますが、ACA-PyがAIP2.0のフル実装に向けた途中であるためまだ叶いません。AIP1.0のままになっています。</li>
+</ul>
+<h2 id="outline_1__2">Issue Credential/Present Proof Protocolにおけるv1とv2の違い</h2>
+<p>AnonCredsに限定すると、大きな違いは無いように思えます。</p>
+<p>1つ違いとしては、Proof Present Protocolにてv1ではVerifierによる検証結果をHolderに伝えることはプロトコルの対象外であったのに対し、v2ではそこも対象になっています。<br/>
+（詳細はv1、v2双方の上記RFC内の状態遷移図をご参照ください。）</p>
+<h2 id="outline_1__3">コネクションレスなProof提示と検証</h2>
+<p>コネクションを生成するとは、Agent間にてDID Documentの交換から互いにDIDCommメッセージを送れる状況にすることだと考えます。コネクションを作った上で、Agent同士がVC発行とProof検証の双方向のやり取りを行うわけです。（ご参考までにコネクションとDIDCommについて以下の拙著をご紹介します。）</p>
+<ul>
+<li><a class="wp-editor-md-post-content-link" href="../ssi-jose/">【Hyperledger Aries】DIDCommとJSON Object Signing and Encryption</a></li>
+<li><a class="wp-editor-md-post-content-link" href="../aca-py-connection/">【Hyperledger Aries】ACA-Pyと3つのコネクション生成プロトコル</a></li>
+</ul>
+<p><a class="wp-editor-md-post-content-link" href="https://github.com/hyperledger/aries-rfcs/blob/main/concepts/0302-aries-interop-profile/README.md">Aries RFC 0302: Aries Interop Profile</a>によれば、AIP2.0からHolder-Verifier間でのProof提示検証、つまりはPresent Proof Protocol v2においては、コネクションを事前に作成しなくても、それを執り行うことができる旨が書かれています。</p>
+<blockquote><p>
+  Aries Agents must be able to establish connections, exchange credentials and complete a <strong>connection-less proof-request/proof transaction.</strong>
+</p></blockquote>
+<p>その手法について平たく述べると、VerifierがHolderにQRコードやメール内リンクの形式としてOut-Of-BandでHolderに送るInvitation情報（Verifierの公開鍵とDIDCommエンドポイントを持つ）に、Holderに要求するProofの情報も合わせて載せます。コネクション有りの場合は段階的に行うところを一度に済ませるイメージです。</p>
+<p>Holderはエンドポイントに向けて、要求されたProofをDIDCommメッセージとして送ります。両者は後腐れなくそこで関係が終了するわけです。</p>
+<p>以下のRFCより、コネクションを生成するシーケンス（状態遷移図）を確認すると、双方向で複数回のメッセージ送受信が行われるわけで、ここを省くことができ、時間を短縮できるのがメリットだと考えます。</p>
+<ul>
+<li><a class="wp-editor-md-post-content-link" href="https://github.com/hyperledger/aries-rfcs/blob/main/features/0023-did-exchange/README.md#state-machine-tables">Aries RFC 0023: DID Exchange Protocol 1.0 – State Machine Table</a></li>
+<li><a class="wp-editor-md-post-content-link" href="https://github.com/hyperledger/aries-rfcs/blob/main/features/0160-connection-protocol/README.md#states">Aries RFC 0160: Connection Protocol – State Machine Table</a></li>
+</ul>
+<p>ここで、コネクション有り無しそれぞれにおいて、有用になるケースを考えます。<br/>
+コネクションレスを使った方が良いケースについて結論から先に述べると、それはコネクションを再利用しないケースだと考えます。言い換えると、常にOut-Of-Bandでプロトコルを開始するケースです。コネクションレスということはセッションが無く、その場限りである検証と言えると思います。例えば、コンビニやスーパーにおける支払いのように、あるHolderが複数回のProof提示を行うとしてもそれぞれの回においてHolderは同一人物として認識されないケースです。結果としてHolder-Verifier間のUX形式が、例えばQRコード読み取りをトリガーになるなど対面になる場合が多いのではないかと考えます。</p>
+<p>コネクション有りのメリットは、コネクションを再利用することができることです。Holderの同一性を認識し、Proof提示を何度も要求するケースで有用だと考えます。例えば、<a class="wp-editor-md-post-content-link" href="../medical-chekup-prototype/">拙著:SSI向きのユースケースを想定したプロトタイプ開発</a>でご紹介したプロトタイプシステムでは、（機能としては未実装ですが）コネクションを再利用し、VerifierはOut-Of-BandではなくDIDCommで特定のHolderに再度のProof提示を要求することができます。</p>
+<p>今回は有り無し両方のパターンを試してみます。</p>
+<p>なお、IssuerにコネクションレスなVC発行の機能がないのは、プライバシーが理由だと考えます。この機能の存在を仮定すると、IssuerからHolderに送るInvitationの中にVC発行オファーの内容も載ることになります。オファーの内容にはVCのClaimの値を含むわけですが、この情報がQRコードやメール内のリンクなどOut-Of-Bandで、すなわちDIDCommの外を行き交うのは危険だということだと思います。</p>
+<h2 id="outline_1__4">環境</h2>
+<p>拙著<a class="wp-editor-md-post-content-link" href="../afj-rn-holder-1st/">【Hyperledger Indy/Aries】AFJでReact Native製Holder Agentを作りVCモデルを回す(前編)</a>と同様に、ローカルPCのDocker上に各要素をコンテナとして環境を構築します。</p>
+<p>また同様に、Issuer/Verifierについては、私がControllerの代わりにSwagger UIからAdmin APIをコールします。HolderについてはControllerとしてNode.js上で動作するTypeScriptコードを実装します。</p>
+<p><a class="wp-editor-md-post-content-link" href="../wp-content/uploads/2023/06/acapy-anoncreds-v2-2.png"><img alt="" decoding="async" src="../wp-content/uploads/2023/06/acapy-anoncreds-v2-2-921x1024.png"/></a></p>
+<h2 id="outline_1__5">OSSバージョン</h2>
+<ul>
+<li>von-network: 1.7.2</li>
+<li>ACA-Py: 0.8.1</li>
+<li>AFJ
+<ul>
+<li>@aries-framework/core: 0.3.3</li>
+<li>@aries-framework/node: 0.3.3</li>
+</ul>
+</li>
+</ul>
+<h2 id="outline_1__6">実装</h2>
+<p>各Agentが属するNetworkを作成しておきます。</p>
+<pre><code class="language-bash line-numbers">docker network create -d bridge --subnet=172.19.0.0/16 agent_nw
+</code></pre>
+<p>aries-cloudagent-python/docker配下にIssuer、Mediator、Verifier各々のディレクトリを作り、その中にdocker-compose.ymlと.envを作成します。</p>
+<h3 id="outline_1__6_1">Issuer</h3>
+<pre><code class="language-yaml line-numbers">version: '1.0'
+services:
+  acapy:
+    build:
+      context: ../..
+      dockerfile: ./docker/Dockerfile.run
+    ports:
+      - "${DIDCOMM_PORT}:${DIDCOMM_PORT}"
+      - "${ADMIN_API_PORT}:${ADMIN_API_PORT}"
+    volumes:
+        - type: bind
+          source: /Users/takahiro-kanuma/VSCodeProjects/sandbox/ssi-sandbox/oss/aca-py-${ACAPY_VERSION}/docker/issuer
+          target: /home/indy/logs
+    entrypoint: /bin/bash
+    command: [
+      "-c",
+      "aca-py \
+      start \
+      --label ${LABEL} \
+      --inbound-transport http '0.0.0.0' ${DIDCOMM_PORT} \
+      --endpoint http://${IP}:${DIDCOMM_PORT} \
+      --outbound-transport http \
+      --admin '0.0.0.0' ${ADMIN_API_PORT} \
+      --admin-insecure-mode \
+      --auto-ping-connection \
+      --auto-respond-messages \
+      --auto-accept-invites \
+      --auto-accept-requests \
+      --preserve-exchange-records \
+      --wallet-type indy \
+      --wallet-name ${WALLET_NAME} \
+      --wallet-key ${WALLET_KEY} \
+      --auto-provision \
+      --genesis-url ${LEDGER_URL}/genesis \
+      --seed ${WALLET_SEED} \
+      --log-file /home/indy/logs/acapy.log \
+      --log-level ${LOG_LEVEL} "
+    ]
+    networks:
+      agent_agent:
+        ipv4_address: ${IP}
+      von_von:
+networks:
+  von_von:
+    external: true
+  agent_nw:
+    external: true
+</code></pre>
+<pre><code class="language-bash line-numbers"># .env
+COMPOSE_PROJECT_NAME=issuer
+
+LABEL=issuer
+IP=172.19.0.3
+DIDCOMM_PORT=8030
+ADMIN_API_PORT=8031
+WALLET_NAME=issuer-wallet
+WALLET_KEY=thisissecret
+LEDGER_URL=http://172.20.0.1:9000
+LOG_LEVEL=info
+WALLET_SEED=gmogshd0000000000000000000000000
+ACAPY_VERSION=0.8.1
+</code></pre>
+<h3 id="outline_1__6_2">Verifier</h3>
+<pre><code class="language-yaml line-numbers">version: '1.0'
+services:
+  acapy:
+    build:
+      context: ../..
+      dockerfile: ./docker/Dockerfile.run
+    ports:
+      - "${DIDCOMM_PORT}:${DIDCOMM_PORT}"
+      - "${ADMIN_API_PORT}:${ADMIN_API_PORT}"
+    volumes:
+        - type: bind
+          source: /Users/takahiro-kanuma/VSCodeProjects/sandbox/ssi-sandbox/oss/aca-py-${ACAPY_VERSION}/docker/verifier
+          target: /home/indy/logs
+    entrypoint: /bin/bash
+    command: [
+      "-c",
+      "aca-py \
+      start \
+      --label ${LABEL} \
+      --inbound-transport http '0.0.0.0' ${DIDCOMM_PORT} \
+      --endpoint http://${IP}:${DIDCOMM_PORT} \
+      --outbound-transport http \
+      --admin '0.0.0.0' ${ADMIN_API_PORT} \
+      --admin-insecure-mode \
+      --auto-ping-connection \
+      --auto-respond-messages \
+      --auto-accept-invites \
+      --auto-accept-requests \
+      --preserve-exchange-records \
+      --wallet-type indy \
+      --wallet-name ${WALLET_NAME} \
+      --wallet-key ${WALLET_KEY} \
+      --auto-provision \
+      --genesis-url ${LEDGER_URL}/genesis \
+      --wallet-local-did \
+      --log-file /home/indy/logs/acapy.log \
+      --log-level ${LOG_LEVEL} "
+    ]
+    networks:
+      agent:
+        ipv4_address: ${IP}
+      von_von:
+networks:
+  von_von:
+    external: true
+  agent_nw:
+    external: true
+</code></pre>
+<pre><code class="language-bash line-numbers"># .env
+COMPOSE_PROJECT_NAME=verifier
+
+LABEL=verifier
+IP=172.19.0.2
+DIDCOMM_PORT=8020
+ADMIN_API_PORT=8021
+WALLET_NAME=verifier-wallet
+WALLET_KEY=thisissecret
+LEDGER_URL=http://172.20.0.1:9000
+LOG_LEVEL=info
+ACAPY_VERSION=0.8.1
+</code></pre>
+<h3 id="outline_1__6_3">Mediator</h3>
+<pre><code class="language-yaml line-numbers">version: '1.0'
+services:
+  acapy:
+    build:
+      context: ../..
+      dockerfile: ./docker/Dockerfile.run
+    ports:
+      - "${DIDCOMM_HTTP_PORT}:${DIDCOMM_HTTP_PORT}"
+      - "${DIDCOMM_WS_PORT}:${DIDCOMM_WS_PORT}"
+      - "${ADMIN_API_PORT}:${ADMIN_API_PORT}"
+    volumes:
+        - type: bind
+          source: /Users/takahiro-kanuma/VSCodeProjects/sandbox/ssi-sandbox/oss/aca-py-${ACAPY_VERSION}/docker/mediator
+          target: /home/indy/logs
+    entrypoint: /bin/bash
+    command: [
+      "-c",
+      "aca-py \
+      start \
+      --label ${LABEL} \
+      --inbound-transport http '0.0.0.0' ${DIDCOMM_HTTP_PORT} \
+      --inbound-transport ws '0.0.0.0' ${DIDCOMM_WS_PORT} \
+      --endpoint http://${IP}:${DIDCOMM_HTTP_PORT} ws://${IP}:${DIDCOMM_WS_PORT} \
+      --outbound-transport http \
+      --outbound-transport ws \
+      --admin '0.0.0.0' ${ADMIN_API_PORT} \
+      --admin-insecure-mode \
+      --auto-ping-connection \
+      --auto-respond-messages \
+      --auto-accept-invites \
+      --auto-accept-requests \
+      --preserve-exchange-records \
+      --wallet-type indy \
+      --wallet-name ${WALLET_NAME} \
+      --wallet-key ${WALLET_KEY} \
+      --wallet-local-did \
+      --auto-provision \
+      --genesis-url ${LEDGER_URL}/genesis \
+      --open-mediation \
+      --log-file /home/indy/logs/acapy.log \
+      --log-level ${LOG_LEVEL}"
+    ]
+    networks:
+      agent_agent:
+        ipv4_address: ${IP}
+      von_von:
+networks:
+  von_von:
+    external: true
+  agent_nw:
+    external: true
+</code></pre>
+<pre><code class="language-bash line-numbers"># .env
+COMPOSE_PROJECT_NAME=mediator
+
+LABEL=mediator
+IP=172.19.0.4
+DIDCOMM_HTTP_PORT=8040
+DIDCOMM_WS_PORT=8042
+ADMIN_API_PORT=8041
+WALLET_NAME=mediator-wallet
+WALLET_KEY=thisissecret
+LEDGER_URL=http://172.20.0.1:9000
+LOG_LEVEL=info
+ACAPY_VERSION=0.8.1
+</code></pre>
+<h3 id="outline_1__6_4">Holder Controller</h3>
+<p>前述の<a class="wp-editor-md-post-content-link" href="../afj-rn-holder-1st/">拙著</a>内のコードと同じであるため、割愛します。</p>
+<h2 id="outline_1__7">動作確認</h2>
+<p>Indy LedgerへのIssuerのPublic DIDの登録、及びSchemaとCredential Definitionの登録は割愛します。また、HolderとMediator、及びHolderとIssuer/Verifierのコネクション生成部分も割愛します。</p>
+<h3 id="outline_1__7_1">VC発行</h3>
+<p>以下、Issuer ACA-PyのAdmin APIにおいて、Issue Credential Protocol 2.0でVCを発行するEndpointの呼び出しです。（正確にはプロトコルの開始点となるHolderへのオファー送信です。オプションとしてauto_issue=trueにしているため、HolderからのVC発行リクエスト受付後、Endpointを叩かなくてもAgent(ACA-Py)が自動でVC発行まで執り行います。）</p>
+<p>ポイントはリクエストボディのfilterプロパティです。この中にAnonCreds発行の場合はindyプロパティを、JSON-LD Credentials発行の場合はld_proofプロパティを記述します。</p>
+<pre><code class="language-bash line-numbers">curl -X 'POST' \
+  'http://localhost:8031/issue-credential-2.0/send-offer' \
+  -H 'accept: application/json' \
+  -H 'Content-Type: application/json' \
+  -d '{
+  "connection_id": "a3d763cd-0e5c-4e14-80ea-32c34f588c5d",
+  "credential_preview": {
+    "@type": "issue-credential/2.0/credential-preview",
+    "attributes": [
+      {
+        "mime-type": "text/plain",
+        "name": "age",
+        "value": "40"
+      }
+    ]
+  },
+  "filter": {
+    "indy": {
+      "cred_def_id": "Vtw2qgmuMVy3rk2ipw7Vxt:3:CL:8:2.0"
+    }
+  },
+  "trace": true,
+  "auto_issue": true,
+  "auto_remove": false,
+  "comment": "try v2"
+}'
+</code></pre>
+<p>以下、Holder側でのログです。VCが発行されたことを確認できました。<br/>
+<a class="wp-editor-md-post-content-link" href="../wp-content/uploads/2023/06/aip2-anoncreds-afj-log.png"><img alt="" decoding="async" src="../wp-content/uploads/2023/06/aip2-anoncreds-afj-log-1024x146.png"/></a></p>
+<h3 id="outline_1__7_2">Proof検証(コネクション有りバージョン)</h3>
+<p>以下、Verifier ACA-PyのAdmin APIにおいて、Present Proof Protocol 2.0でProofを提示するEndpointの呼び出しです。（正確にはプロトコルの開始点となるHolderへのProof要求の送信です。オプションとしてauto_verify=trueにしているため、HolderからのProof提示後、Endpointを叩かなくてもAgent(ACA-Py)が自動で検証まで執り行います。）</p>
+<p>ポイントはリクエストボディのpresentation_requestプロパティです。この中にAnonCreds発行の場合はindyプロパティを、JSON-LD Credentials発行の場合はdifプロパティを記述します。</p>
+<pre><code class="language-bash line-numbers">curl -X 'POST' \
+  'http://localhost:8021/present-proof-2.0/send-request' \
+  -H 'accept: application/json' \
+  -H 'Content-Type: application/json' \
+  -d '{
+  "connection_id": "159acb80-22ce-4c96-9709-b3686a797970",
+  "presentation_request": {
+    "indy": {
+      "name": "Proof request",
+      "requested_attributes": {
+      },
+      "requested_predicates": {
+        "0_name_uuid": {
+          "name": "age",
+          "p_type": "&gt;=",
+          "p_value": 30,
+          "restrictions": [
+            {
+              "cred_def_id": "Vtw2qgmuMVy3rk2ipw7Vxt:3:CL:8:2.0"
+            }
+          ]
+        }
+      },
+      "version": "1.0"
+    }
+  },
+  "auto_verify": true,
+  "comment": "try v2",
+  "trace": true
+}'
+</code></pre>
+<p>Verifier側でも検証が完了したことを確認できました。Present Proof Protocol v2ではHolder側からもそれを確認できます。（ただし、Holderが知れるのは検証が完了したことで、Proofの妥当性に対する成否までは知ることができません。）<br/>
+以下、Holder側でのログです。</p>
+<p><a class="wp-editor-md-post-content-link" href="../wp-content/uploads/2023/06/aip2-anoncreds-afj-log-2.png"><img alt="" decoding="async" src="../wp-content/uploads/2023/06/aip2-anoncreds-afj-log-2-1024x198.png"/></a></p>
+<h3 id="outline_1__7_3">Proof検証(コネクション無しバージョン)</h3>
+<p>以下に手順を示します。</p>
+<h4 id="outline_1__7_3_1">1. Verfier側: Proof要求の作成</h4>
+<p>まずInvitationに載せるProofの要求内容を作成します。<br/>
+（以下のAdmin API Endpointを呼び出した時点ではHolderに情報は送られません。）</p>
+<pre><code class="language-bash line-numbers">curl -X 'POST' \
+  'http://localhost:8021/present-proof-2.0/create-request' \
+  -H 'accept: application/json' \
+  -H 'Content-Type: application/json' \
+  -d '{
+  "presentation_request": {
+    "indy": {
+      "name": "Proof request",
+      "requested_attributes": {
+      },
+      "requested_predicates": {
+        "0_name_uuid": {
+          "name": "age",
+          "p_type": "&gt;=",
+          "p_value": 30,
+          "restrictions": [
+            {
+              "cred_def_id": "Vtw2qgmuMVy3rk2ipw7Vxt:3:CL:8:2.0"
+            }
+          ]
+        }
+      },
+      "version": "1.0"
+    }
+  },
+  "auto_verify": true,
+  "comment": "try v2",
+  "trace": true
+}'
+</code></pre>
+<h4 id="outline_1__7_3_2">2. Verifier側: Proofリクエストを含むInvitationの作成</h4>
+<p>上記No.1で要求を作ると、それに対しIDが振られます（Admin API呼び出しのレスポンスとして取得します）。それをInvitation作成のAPI Endpointのリクエストボディに渡します。以下のattachments配列プロパティ内のidプロパティです。</p>
+<pre><code class="language-bash line-numbers">curl -X 'POST' \
+  'http://localhost:8021/out-of-band/create-invitation' \
+  -H 'accept: application/json' \
+  -H 'Content-Type: application/json' \
+  -d '{
+  "accept": [
+    "didcomm/aip1",
+    "didcomm/aip2;env=rfc19"
+  ],
+  "alias": "Verifier",
+  "attachments": [
+    {
+      "id": "602e4828-5f47-4658-8a94-428df713a09a",
+      "type": "present-proof"
+    }
+  ],
+  "my_label": "verifier"
+}'
+</code></pre>
+<p>上記のAdmin APIリクエストのレスポンスとして、Invitationが作成されます。</p>
+<pre><code class="language-bash line-numbers">  "invitation": {
+    "@type": "did:sov:BzCbsNYhMrjHiqZDTUASHg;spec/out-of-band/1.1/invitation",
+    "@id": "e14023e2-3ce0-41e2-a7c7-9685e6aa0eb1",
+    "label": "verifier",
+    "services": [
+      {
+        "id": "#inline",
+        "type": "did-communication",
+        "recipientKeys": [
+          "did:key:z6MkuwtZ3DgYMc2JJshTXL8K6EuBSkQ9YiRX54VbT8zkXxkt"
+        ],
+        "serviceEndpoint": "http://172.19.0.2:8020"
+      }
+    ],
+    "accept": [
+      "didcomm/aip1",
+      "didcomm/aip2;env=rfc19"
+    ],
+    "requests~attach": [
+      {
+        "@id": "request-0",
+        "mime-type": "application/json",
+        "data": {
+          "json": {
+            "@type": "did:sov:BzCbsNYhMrjHiqZDTUASHg;spec/present-proof/2.0/request-presentation",
+            "@id": "0f6a3db5-d768-4425-88a6-b65a100828bb",
+            "~trace": {
+              "target": "log",
+              "full_thread": true,
+              "trace_reports": []
+            },
+            "comment": "try v2",
+            "formats": [
+              {
+                "attach_id": "indy",
+                "format": "hlindy/proof-req@v2.0"
+              }
+            ],
+            "will_confirm": true,
+            "request_presentations~attach": [
+              {
+                "@id": "indy",
+                "mime-type": "application/json",
+                "data": {
+                  "base64": "eyJuYW1lIjogIlByb29mIHJlcXVlc3QiLCAicmVxdWVzdGVkX2F0dHJpYnV0ZXMiOiB7fSwgInJlcXVlc3RlZF9wcmVkaWNhdGVzIjogeyIwX25hbWVfdXVpZCI6IHsibmFtZSI6ICJhZ2UiLCAicF90eXBlIjogIj49IiwgInBfdmFsdWUiOiAzMCwgInJlc3RyaWN0aW9ucyI6IFt7ImNyZWRfZGVmX2lkIjogIlZ0dzJxZ211TVZ5M3JrMmlwdzdWeHQ6MzpDTDo4OjIuMCJ9XX19LCAidmVyc2lvbiI6ICIxLjAiLCAibm9uY2UiOiAiMTE4NjQ0MDA4NDE5NDE2NDEzMTAzNjAwNyJ9"
+                }
+              }
+            ],
+            "~thread": {
+              "pthid": "e14023e2-3ce0-41e2-a7c7-9685e6aa0eb1"
+            }
+          }
+        }
+      }
+    ]
+  }
+</code></pre>
+<h4 id="outline_1__7_3_3">3. Holder側: Invitationの受け付けとProofの提示</h4>
+<p>実運用では、このInvitationをQRコードやメール内のリンクとしてHolderに渡すわけですが、今回は直接Holder Controller内のコードに埋め込みます。</p>
+<p>前述のHolderのコードの中のVC発行リスナーを修正します。VCを受け取った直後に、エンコードされたURL形式のInvitationを受け付けるようにします。(以下に示すコードの11~16行目)</p>
+<p>HolderはInvitationを読み込むと、VerifierにProofを提示します。</p>
+<pre><code class="language-ts line-numbers">  case CredentialState.Done: {
+    // Credentialを受理した後に動く。
+    logger.info(`a credential has been accepted.`);
+    const storedCredentialRecord = await holder.credentials.findById(
+      credentialRecord.id
+    );
+    logger.info(
+      `stored credential: ${JSON.stringify(storedCredentialRecord)}`
+    );
+
+    logger.info("connectionless present proof");
+    await holder.oob.receiveInvitationFromUrl(
+      "http://172.19.0.2:8020?oob=eyJAdHlwZSI6ICJkaWQ6c292OkJ6Q2JzTlloTXJqSGlxWkRUVUFTSGc7c3BlYy9vdXQtb2YtYmFuZC8xLjEvaW52aXRhdGlvbiIsICJAaWQiOiAiZTE0MDIzZTItM2NlMC00MWUyLWE3YzctOTY4NWU2YWEwZWIxIiwgImxhYmVsIjogInZlcmlmaWVyIiwgInNlcnZpY2VzIjogW3siaWQiOiAiI2lubGluZSIsICJ0eXBlIjogImRpZC1jb21tdW5pY2F0aW9uIiwgInJlY2lwaWVudEtleXMiOiBbImRpZDprZXk6ejZNa3V3dFozRGdZTWMySkpzaFRYTDhLNkV1QlNrUTlZaVJYNTRWYlQ4emtYeGt0Il0sICJzZXJ2aWNlRW5kcG9pbnQiOiAiaHR0cDovLzE3Mi4xOS4wLjI6ODAyMCJ9XSwgImFjY2VwdCI6IFsiZGlkY29tbS9haXAxIiwgImRpZGNvbW0vYWlwMjtlbnY9cmZjMTkiXSwgInJlcXVlc3RzfmF0dGFjaCI6IFt7IkBpZCI6ICJyZXF1ZXN0LTAiLCAibWltZS10eXBlIjogImFwcGxpY2F0aW9uL2pzb24iLCAiZGF0YSI6IHsianNvbiI6IHsiQHR5cGUiOiAiZGlkOnNvdjpCekNic05ZaE1yakhpcVpEVFVBU0hnO3NwZWMvcHJlc2VudC1wcm9vZi8yLjAvcmVxdWVzdC1wcmVzZW50YXRpb24iLCAiQGlkIjogIjBmNmEzZGI1LWQ3NjgtNDQyNS04OGE2LWI2NWExMDA4MjhiYiIsICJ-dHJhY2UiOiB7InRhcmdldCI6ICJsb2ciLCAiZnVsbF90aHJlYWQiOiB0cnVlLCAidHJhY2VfcmVwb3J0cyI6IFtdfSwgImNvbW1lbnQiOiAidHJ5IHYyIiwgImZvcm1hdHMiOiBbeyJhdHRhY2hfaWQiOiAiaW5keSIsICJmb3JtYXQiOiAiaGxpbmR5L3Byb29mLXJlcUB2Mi4wIn1dLCAid2lsbF9jb25maXJtIjogdHJ1ZSwgInJlcXVlc3RfcHJlc2VudGF0aW9uc35hdHRhY2giOiBbeyJAaWQiOiAiaW5keSIsICJtaW1lLXR5cGUiOiAiYXBwbGljYXRpb24vanNvbiIsICJkYXRhIjogeyJiYXNlNjQiOiAiZXlKdVlXMWxJam9nSWxCeWIyOW1JSEpsY1hWbGMzUWlMQ0FpY21WeGRXVnpkR1ZrWDJGMGRISnBZblYwWlhNaU9pQjdmU3dnSW5KbGNYVmxjM1JsWkY5d2NtVmthV05oZEdWeklqb2dleUl3WDI1aGJXVmZkWFZwWkNJNklIc2libUZ0WlNJNklDSmhaMlVpTENBaWNGOTBlWEJsSWpvZ0lqNDlJaXdnSW5CZmRtRnNkV1VpT2lBek1Dd2dJbkpsYzNSeWFXTjBhVzl1Y3lJNklGdDdJbU55WldSZlpHVm1YMmxrSWpvZ0lsWjBkekp4WjIxMVRWWjVNM0pyTW1sd2R6ZFdlSFE2TXpwRFREbzRPakl1TUNKOVhYMTlMQ0FpZG1WeWMybHZiaUk2SUNJeExqQWlMQ0FpYm05dVkyVWlPaUFpTVRFNE5qUTBNREE0TkRFNU5ERTJOREV6TVRBek5qQXdOeUo5In19XSwgIn50aHJlYWQiOiB7InB0aGlkIjogImUxNDAyM2UyLTNjZTAtNDFlMi1hN2M3LTk2ODVlNmFhMGViMSJ9fX19XX0="
+    );
+    break;
+  }
+</code></pre>
+<p>コネクション有りの時と同様、Verifierにて検証が完了し、その結果がHolderに送信されたことを確認できました。（ただし、Holderが知れるのは検証が完了したことで、Proofの妥当性に対する成否までは知ることができません。）<br/>
+以下、Holder側のログです。</p>
+<p><a class="wp-editor-md-post-content-link" href="../wp-content/uploads/2023/06/aip2-anoncreds-afj-log-3.png"><img alt="" decoding="async" src="../wp-content/uploads/2023/06/aip2-anoncreds-afj-log-3-1024x626.png"/></a></p>
+<h2 id="outline_1__8">おわりに</h2>
+<p>（Layer2が未完全なものの）AIP2.0上でのIndy AnonCredsの発行とコネクションレスなProof検証を遂行できました。次回は同様の環境でJSON-LD Credentialsの発行と検証を試した記事を上げたいと思います。</p>
+<p>以上でこの記事を終わります。<br/>
+どなたかのお役に立てたならば幸いです。</p>
+</section>
+<aside class="social-bottom"><ul class="socialList socialList-type02">
+<li class="socialList__item"><a class="socialList__link icon-facebook" href="http://www.facebook.com/sharer.php?u=https%3A%2F%2Ftech.gmogshd.com%2Ftry-aip2-anoncreds%2F&amp;t=%E3%80%90Hyperledger+Aries%E3%80%91ACA-Py%2FAFJ%E3%81%A7AIP2.0%E3%81%A7%E3%81%AEIndy+AnonCreds%E7%99%BA%E8%A1%8C%E3%81%A8%E3%82%B3%E3%83%8D%E3%82%AF%E3%82%B7%E3%83%A7%E3%83%B3%E3%83%AC%E3%82%B9%E6%A4%9C%E8%A8%BC%E3%82%92%E8%A9%A6%E3%81%99" target="_blank" title="Facebook"></a></li><li class="socialList__item"><a class="socialList__link icon-twitter" href="http://twitter.com/intent/tweet?text=%E3%80%90Hyperledger+Aries%E3%80%91ACA-Py%2FAFJ%E3%81%A7AIP2.0%E3%81%A7%E3%81%AEIndy+AnonCreds%E7%99%BA%E8%A1%8C%E3%81%A8%E3%82%B3%E3%83%8D%E3%82%AF%E3%82%B7%E3%83%A7%E3%83%B3%E3%83%AC%E3%82%B9%E6%A4%9C%E8%A8%BC%E3%82%92%E8%A9%A6%E3%81%99&amp;https%3A%2F%2Ftech.gmogshd.com%2Ftry-aip2-anoncreds%2F&amp;url=https%3A%2F%2Ftech.gmogshd.com%2Ftry-aip2-anoncreds%2F" target="_blank" title="Twitter"></a></li></ul>
+</aside>
+</div>
+<!--/postContents-->
+<!-- 記事下CTA -->
+<div class="content postCta postcta-bg">
+</div>
+<!-- /記事下CTA -->
+<!-- Prev Next記事 -->
+<ul class="prevNext">
+<li class="prevNext__item prevNext__item-prev">
+<div class="eyecatch">
+<div class="prevNext__pop">前の記事</div>
+<a class="eyecatch__link" href="../holder-afj-wallet-bkups/">
+<img alt="【Hyperledger Aries】Holder Agent(Wallet)のマスターキー管理とバックアップ&amp;リストアを実装する" height="211" src="../wp-content/uploads/2023/05/eyecatch-dec-id-2-375x211.jpg" width="375"/>
+<div class="prevNext__title">
+<span class="icon-clock">2023-05-24</span>
+<h3 class="heading heading-secondary">【Hyperledger Aries】Holder Agent(Wallet)のマスターキー管理とバックアップ&amp;リストアを実装する</h3>
+</div>
+</a>
+</div>
+</li>
+<li class="prevNext__item prevNext__item-next">
+<div class="eyecatch">
+<div class="prevNext__pop">次の記事</div>
+<a class="eyecatch__link" href="../drone2023/">
+<img alt="ドローンと空飛ぶクルマのこの1年-セキュリティを中心に" height="189" src="../wp-content/uploads/2023/06/istock-drone2-375x189.jpg" width="375"/>
+<div class="prevNext__title">
+<span class="icon-clock">2023-06-22</span>
+<h3 class="heading heading-secondary">ドローンと空飛ぶクルマのこの1年-セキュリティを中心に</h3>
+</div>
+</a>
+</div>
+</li>
+</ul>
+<!-- /Prev Next記事 -->
+<aside class="related"><h2 class="heading heading-sub">関連する記事</h2><ul class="related__list">
+<!-- 関連記事 -->
+<li class="related__item">
+<div class="eyecatch">
+<span class="eyecatch__cat cc-bg3"><a href="../category/decentralized-identity/">Decentralized Identity</a></span> <a class="eyecatch__link" href="../try-json-ld-vc-bbs/">
+<img alt="【Hyperledger Aries】ACA-PyでW3C準拠のLDP-VCの発行と検証を試す(BBS+ Signature編)" height="211" src="../wp-content/uploads/2023/10/eyecatch-dec-id-1-375x211.jpg" width="375"/>
+</a>
+</div>
+<div class="archive__contents">
+<h3 class="heading heading-secondary">
+<a href="../try-json-ld-vc-bbs/">【Hyperledger Aries】ACA-PyでW3C準拠のLDP-VCの発行と検証を試す(BBS+ Signature編)</a>
+</h3>
+</div>
+</li>
+<!-- /関連記事 -->
+<!-- 関連記事 -->
+<li class="related__item">
+<div class="eyecatch">
+<span class="eyecatch__cat cc-bg3"><a href="../category/decentralized-identity/">Decentralized Identity</a></span> <a class="eyecatch__link" href="../zkp1/">
+<img alt="ゼロ知識証明/アリババの洞窟" height="211" src="../wp-content/uploads/2021/02/zkp-eyecatch-375x211.png" width="375"/>
+</a>
+</div>
+<div class="archive__contents">
+<h3 class="heading heading-secondary">
+<a href="../zkp1/">ゼロ知識証明/アリババの洞窟</a>
+</h3>
+</div>
+</li>
+<!-- /関連記事 -->
+<!-- 関連記事 -->
+<li class="related__item">
+<div class="eyecatch">
+<span class="eyecatch__cat cc-bg3"><a href="../category/decentralized-identity/">Decentralized Identity</a></span> <a class="eyecatch__link" href="../digitalidwallet/">
+<img alt="デジタルIDウォレット ~概要と各国の開発状況~" height="211" src="../wp-content/uploads/2024/11/top_4954-375x211.png" width="375"/>
+</a>
+</div>
+<div class="archive__contents">
+<h3 class="heading heading-secondary">
+<a href="../digitalidwallet/">デジタルIDウォレット ~概要と各国の開発状況~</a>
+</h3>
+</div>
+</li>
+<!-- /関連記事 -->
+</ul></aside>
+<!-- コメント -->
+
+<!-- /コメント -->
+<!-- PVカウンター -->
+<!-- /PVカウンター -->
+</div>
+</main>
+<!--/l-main-->
+</div>
+<!--/l-wrapper-->
+<!-- schema -->
+
+<!-- /schema -->
+<!--l-footerTop-->
+<div class="l-footerTop">
+</div>
+<!--/l-footerTop-->
+<!--l-footer-->
+<footer class="l-footer">
+<div class="wider">
+<!--bottomFooter-->
+<div class="bottomFooter">
+<div class="container">
+<div class="bottomFooter__copyright">
+<div class="gmo-security-footer">
+<div class="gmo-security-footer__inner">
+<div class="logo-gmogshd">
+<a href="https://www.gmogshd.com/" rel="noopener noreferrer" target="_blank" title="GMOグローバルサイン・ホールディングス株式会社ウェブサイト">
+<img alt="GSHD Logo" src="../wp-content/uploads/2025/03/gshd_logo.png" width="287"/>
+</a>
+</div>
+<div class="sns-icons">
+<ul></ul>
+</div>
+</div>
+<div id="gmosecuritytag_parent"></div>
+</div>
+<div class="footer" style="justify-content: space-between;align-items: center;width: 100%;padding: 10px">
+<div style="flex: 1;justify-content: flex-end">
+<div id="ss_gmo_globalsign_secured_site_seal" style="width:100px;height:50px">
+
+</div>
+<span id="csi_siteseal_tag" style="margin: 0px 10px">
+<a id="csi_siteseal_profile_link">
+
+</a>
+</span>
+</div>
+</div>
+</div>
+</div>
+<a class="bottomFooter__topBtn" href="#top" id="bottomFooter__topBtn"></a>
+</div>
+<!--/bottomFooter-->
+</div>
+</footer>
+<!-- /l-footer -->
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- Global site tag (gtag.js) - Google Analytics -->
+
+
+<!--- GlobalSign SiteSeal --->
+
+<!--- gmo-cybersecurity SiteSeal --->
+
+<!-- GMOグループヘッダー -->
+
+<!-- GMOグループフッター -->
+
+<!-- Security Footer -->
+
+
+</body>
+</html>

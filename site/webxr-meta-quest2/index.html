@@ -1,0 +1,923 @@
+
+<!DOCTYPE html>
+
+<html class="t-html t-middle" lang="ja" prefix="og: http://ogp.me/ns#">
+<head prefix="og: http://ogp.me/ns# fb: http://ogp.me/ns/fb# article: http://ogp.me/ns/article#">
+<meta charset="utf-8"/>
+<title>【WebXR】WebXR Device APIを使ってMeta Questのブラウザで動く空間を作ってみよう！【PlayCanvas】</title>
+
+
+
+
+
+<style id="wp-img-auto-sizes-contain-inline-css">
+img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
+/*# sourceURL=wp-img-auto-sizes-contain-inline-css */
+</style>
+<link href="../wp-includes/css/dashicons.min.css" id="dashicons-css" media="all" rel="stylesheet"/>
+<link href="../wp-includes/js/thickbox/thickbox.css" id="thickbox-css" media="all" rel="stylesheet"/>
+<style id="wp-block-library-inline-css">
+:root{--wp-block-synced-color:#7a00df;--wp-block-synced-color--rgb:122,0,223;--wp-bound-block-color:var(--wp-block-synced-color);--wp-editor-canvas-background:#ddd;--wp-admin-theme-color:#007cba;--wp-admin-theme-color--rgb:0,124,186;--wp-admin-theme-color-darker-10:#006ba1;--wp-admin-theme-color-darker-10--rgb:0,107,160.5;--wp-admin-theme-color-darker-20:#005a87;--wp-admin-theme-color-darker-20--rgb:0,90,135;--wp-admin-border-width-focus:2px}@media (min-resolution:192dpi){:root{--wp-admin-border-width-focus:1.5px}}.wp-element-button{cursor:pointer}:root .has-very-light-gray-background-color{background-color:#eee}:root .has-very-dark-gray-background-color{background-color:#313131}:root .has-very-light-gray-color{color:#eee}:root .has-very-dark-gray-color{color:#313131}:root .has-vivid-green-cyan-to-vivid-cyan-blue-gradient-background{background:linear-gradient(135deg,#00d084,#0693e3)}:root .has-purple-crush-gradient-background{background:linear-gradient(135deg,#34e2e4,#4721fb 50%,#ab1dfe)}:root .has-hazy-dawn-gradient-background{background:linear-gradient(135deg,#faaca8,#dad0ec)}:root .has-subdued-olive-gradient-background{background:linear-gradient(135deg,#fafae1,#67a671)}:root .has-atomic-cream-gradient-background{background:linear-gradient(135deg,#fdd79a,#004a59)}:root .has-nightshade-gradient-background{background:linear-gradient(135deg,#330968,#31cdcf)}:root .has-midnight-gradient-background{background:linear-gradient(135deg,#020381,#2874fc)}:root{--wp--preset--font-size--normal:16px;--wp--preset--font-size--huge:42px}.has-regular-font-size{font-size:1em}.has-larger-font-size{font-size:2.625em}.has-normal-font-size{font-size:var(--wp--preset--font-size--normal)}.has-huge-font-size{font-size:var(--wp--preset--font-size--huge)}:root .has-text-align-center{text-align:center}:root .has-text-align-left{text-align:left}:root .has-text-align-right{text-align:right}.has-fit-text{white-space:nowrap!important}#end-resizable-editor-section{display:none}.aligncenter{clear:both}.items-justified-left{justify-content:flex-start}.items-justified-center{justify-content:center}.items-justified-right{justify-content:flex-end}.items-justified-space-between{justify-content:space-between}.screen-reader-text{word-wrap:normal!important;border:0;clip-path:inset(50%);height:1px;margin:-1px;overflow:hidden;padding:0;position:absolute;width:1px;word-break:normal!important}.screen-reader-text:focus{background-color:#ddd;clip-path:none;color:#444;display:block;font-size:1em;height:auto;left:5px;line-height:normal;padding:15px 23px 14px;text-decoration:none;top:5px;width:auto;z-index:100000}html :where(.has-border-color){border-style:solid}html :where([style^=border-color],[style*=";border-color"],[style*="; border-color"]){border-style:solid}html :where([style^=border-top-color],[style*=";border-top-color"],[style*="; border-top-color"]){border-top-style:solid}html :where([style^=border-right-color],[style*=";border-right-color"],[style*="; border-right-color"]){border-right-style:solid}html :where([style^=border-bottom-color],[style*=";border-bottom-color"],[style*="; border-bottom-color"]){border-bottom-style:solid}html :where([style^=border-left-color],[style*=";border-left-color"],[style*="; border-left-color"]){border-left-style:solid}html :where([style^=border-width],[style*=";border-width"],[style*="; border-width"]){border-style:solid}html :where([style^=border-top-width],[style*=";border-top-width"],[style*="; border-top-width"]){border-top-style:solid}html :where([style^=border-right-width],[style*=";border-right-width"],[style*="; border-right-width"]){border-right-style:solid}html :where([style^=border-bottom-width],[style*=";border-bottom-width"],[style*="; border-bottom-width"]){border-bottom-style:solid}html :where([style^=border-left-width],[style*=";border-left-width"],[style*="; border-left-width"]){border-left-style:solid}html :where(img[class*=wp-image-]){height:auto;max-width:100%}:where(figure){margin:0 0 1em}html :where(.is-position-sticky){--wp-admin--admin-bar--position-offset:var(--wp-admin--admin-bar--height,0px)}@media screen and (max-width:600px){html :where(.is-position-sticky){--wp-admin--admin-bar--position-offset:0px}}
+
+/*# sourceURL=/wp-includes/css/dist/block-library/common.min.css */
+</style>
+<style id="classic-theme-styles-inline-css">
+/*! This file is auto-generated */
+.wp-block-button__link{color:#fff;background-color:#32373c;border-radius:9999px;box-shadow:none;text-decoration:none;padding:calc(.667em + 2px) calc(1.333em + 2px);font-size:1.125em}.wp-block-file__button{background:#32373c;color:#fff;text-decoration:none}
+/*# sourceURL=/wp-includes/css/classic-themes.min.css */
+</style>
+<style id="global-styles-inline-css">
+:root{--wp--preset--aspect-ratio--square: 1;--wp--preset--aspect-ratio--4-3: 4/3;--wp--preset--aspect-ratio--3-4: 3/4;--wp--preset--aspect-ratio--3-2: 3/2;--wp--preset--aspect-ratio--2-3: 2/3;--wp--preset--aspect-ratio--16-9: 16/9;--wp--preset--aspect-ratio--9-16: 9/16;--wp--preset--color--black: #000000;--wp--preset--color--cyan-bluish-gray: #abb8c3;--wp--preset--color--white: #ffffff;--wp--preset--color--pale-pink: #f78da7;--wp--preset--color--vivid-red: #cf2e2e;--wp--preset--color--luminous-vivid-orange: #ff6900;--wp--preset--color--luminous-vivid-amber: #fcb900;--wp--preset--color--light-green-cyan: #7bdcb5;--wp--preset--color--vivid-green-cyan: #00d084;--wp--preset--color--pale-cyan-blue: #8ed1fc;--wp--preset--color--vivid-cyan-blue: #0693e3;--wp--preset--color--vivid-purple: #9b51e0;--wp--preset--gradient--vivid-cyan-blue-to-vivid-purple: linear-gradient(135deg,rgb(6,147,227) 0%,rgb(155,81,224) 100%);--wp--preset--gradient--light-green-cyan-to-vivid-green-cyan: linear-gradient(135deg,rgb(122,220,180) 0%,rgb(0,208,130) 100%);--wp--preset--gradient--luminous-vivid-amber-to-luminous-vivid-orange: linear-gradient(135deg,rgb(252,185,0) 0%,rgb(255,105,0) 100%);--wp--preset--gradient--luminous-vivid-orange-to-vivid-red: linear-gradient(135deg,rgb(255,105,0) 0%,rgb(207,46,46) 100%);--wp--preset--gradient--very-light-gray-to-cyan-bluish-gray: linear-gradient(135deg,rgb(238,238,238) 0%,rgb(169,184,195) 100%);--wp--preset--gradient--cool-to-warm-spectrum: linear-gradient(135deg,rgb(74,234,220) 0%,rgb(151,120,209) 20%,rgb(207,42,186) 40%,rgb(238,44,130) 60%,rgb(251,105,98) 80%,rgb(254,248,76) 100%);--wp--preset--gradient--blush-light-purple: linear-gradient(135deg,rgb(255,206,236) 0%,rgb(152,150,240) 100%);--wp--preset--gradient--blush-bordeaux: linear-gradient(135deg,rgb(254,205,165) 0%,rgb(254,45,45) 50%,rgb(107,0,62) 100%);--wp--preset--gradient--luminous-dusk: linear-gradient(135deg,rgb(255,203,112) 0%,rgb(199,81,192) 50%,rgb(65,88,208) 100%);--wp--preset--gradient--pale-ocean: linear-gradient(135deg,rgb(255,245,203) 0%,rgb(182,227,212) 50%,rgb(51,167,181) 100%);--wp--preset--gradient--electric-grass: linear-gradient(135deg,rgb(202,248,128) 0%,rgb(113,206,126) 100%);--wp--preset--gradient--midnight: linear-gradient(135deg,rgb(2,3,129) 0%,rgb(40,116,252) 100%);--wp--preset--font-size--small: 13px;--wp--preset--font-size--medium: 20px;--wp--preset--font-size--large: 36px;--wp--preset--font-size--x-large: 42px;--wp--preset--spacing--20: 0.44rem;--wp--preset--spacing--30: 0.67rem;--wp--preset--spacing--40: 1rem;--wp--preset--spacing--50: 1.5rem;--wp--preset--spacing--60: 2.25rem;--wp--preset--spacing--70: 3.38rem;--wp--preset--spacing--80: 5.06rem;--wp--preset--shadow--natural: 6px 6px 9px rgba(0, 0, 0, 0.2);--wp--preset--shadow--deep: 12px 12px 50px rgba(0, 0, 0, 0.4);--wp--preset--shadow--sharp: 6px 6px 0px rgba(0, 0, 0, 0.2);--wp--preset--shadow--outlined: 6px 6px 0px -3px rgb(255, 255, 255), 6px 6px rgb(0, 0, 0);--wp--preset--shadow--crisp: 6px 6px 0px rgb(0, 0, 0);}.wp-block-button{--wp--preset--dimension--25: 25%;--wp--preset--dimension--50: 50%;--wp--preset--dimension--75: 75%;--wp--preset--dimension--100: 100%;}:where(body) { margin: 0; }:where(.is-layout-flex){gap: 0.5em;}:where(.is-layout-grid){gap: 0.5em;}body .is-layout-flex{display: flex;}.is-layout-flex{flex-wrap: wrap;align-items: center;}.is-layout-flex > :is(*, div){margin: 0;}body .is-layout-grid{display: grid;}.is-layout-grid > :is(*, div){margin: 0;}body{padding-top: 0px;padding-right: 0px;padding-bottom: 0px;padding-left: 0px;}:root :where(.wp-element-button, .wp-block-button__link){background-color: #32373c;border-width: 0;color: #fff;font-family: inherit;font-size: inherit;font-style: inherit;font-weight: inherit;letter-spacing: inherit;line-height: inherit;padding-top: calc(0.667em + 2px);padding-right: calc(1.333em + 2px);padding-bottom: calc(0.667em + 2px);padding-left: calc(1.333em + 2px);text-decoration: none;text-transform: inherit;}.has-black-color{color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-color{color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-color{color: var(--wp--preset--color--white) !important;}.has-pale-pink-color{color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-color{color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-color{color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-color{color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-color{color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-color{color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-color{color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-color{color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-color{color: var(--wp--preset--color--vivid-purple) !important;}.has-black-background-color{background-color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-background-color{background-color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-background-color{background-color: var(--wp--preset--color--white) !important;}.has-pale-pink-background-color{background-color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-background-color{background-color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-background-color{background-color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-background-color{background-color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-background-color{background-color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-background-color{background-color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-background-color{background-color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-background-color{background-color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-background-color{background-color: var(--wp--preset--color--vivid-purple) !important;}.has-black-border-color{border-color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-border-color{border-color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-border-color{border-color: var(--wp--preset--color--white) !important;}.has-pale-pink-border-color{border-color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-border-color{border-color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-border-color{border-color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-border-color{border-color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-border-color{border-color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-border-color{border-color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-border-color{border-color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-border-color{border-color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-border-color{border-color: var(--wp--preset--color--vivid-purple) !important;}.has-vivid-cyan-blue-to-vivid-purple-gradient-background{background: var(--wp--preset--gradient--vivid-cyan-blue-to-vivid-purple) !important;}.has-light-green-cyan-to-vivid-green-cyan-gradient-background{background: var(--wp--preset--gradient--light-green-cyan-to-vivid-green-cyan) !important;}.has-luminous-vivid-amber-to-luminous-vivid-orange-gradient-background{background: var(--wp--preset--gradient--luminous-vivid-amber-to-luminous-vivid-orange) !important;}.has-luminous-vivid-orange-to-vivid-red-gradient-background{background: var(--wp--preset--gradient--luminous-vivid-orange-to-vivid-red) !important;}.has-very-light-gray-to-cyan-bluish-gray-gradient-background{background: var(--wp--preset--gradient--very-light-gray-to-cyan-bluish-gray) !important;}.has-cool-to-warm-spectrum-gradient-background{background: var(--wp--preset--gradient--cool-to-warm-spectrum) !important;}.has-blush-light-purple-gradient-background{background: var(--wp--preset--gradient--blush-light-purple) !important;}.has-blush-bordeaux-gradient-background{background: var(--wp--preset--gradient--blush-bordeaux) !important;}.has-luminous-dusk-gradient-background{background: var(--wp--preset--gradient--luminous-dusk) !important;}.has-pale-ocean-gradient-background{background: var(--wp--preset--gradient--pale-ocean) !important;}.has-electric-grass-gradient-background{background: var(--wp--preset--gradient--electric-grass) !important;}.has-midnight-gradient-background{background: var(--wp--preset--gradient--midnight) !important;}.has-small-font-size{font-size: var(--wp--preset--font-size--small) !important;}.has-medium-font-size{font-size: var(--wp--preset--font-size--medium) !important;}.has-large-font-size{font-size: var(--wp--preset--font-size--large) !important;}.has-x-large-font-size{font-size: var(--wp--preset--font-size--x-large) !important;}
+/*# sourceURL=global-styles-inline-css */
+</style>
+
+
+<!-- Google タグ (gtag.js) スニペット (Site Kit が追加) -->
+<!-- Google アナリティクス スニペット (Site Kit が追加) -->
+
+
+
+
+
+
+<link href="../wp-content/themes/the-thor/style.min.css" rel="stylesheet"/>
+
+
+
+<meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
+<style>
+.widget.widget_nav_menu ul.menu{border-color: rgba(65,166,222,0.15);}.widget.widget_nav_menu ul.menu li{border-color: rgba(65,166,222,0.75);}.widget.widget_nav_menu ul.menu .sub-menu li{border-color: rgba(65,166,222,0.15);}.widget.widget_nav_menu ul.menu .sub-menu li .sub-menu li:first-child{border-color: rgba(65,166,222,0.15);}.widget.widget_nav_menu ul.menu li a:hover{background-color: rgba(65,166,222,0.75);}.widget.widget_nav_menu ul.menu .current-menu-item > a{background-color: rgba(65,166,222,0.75);}.widget.widget_nav_menu ul.menu li .sub-menu li a:before {color:#41a6de;}.widget.widget_nav_menu ul.menu li a{background-color:#41a6de;}.widget.widget_nav_menu ul.menu .sub-menu a:hover{color:#41a6de;}.widget.widget_nav_menu ul.menu .sub-menu .current-menu-item a{color:#41a6de;}.widget.widget_categories ul{border-color: rgba(65,166,222,0.15);}.widget.widget_categories ul li{border-color: rgba(65,166,222,0.75);}.widget.widget_categories ul .children li{border-color: rgba(65,166,222,0.15);}.widget.widget_categories ul .children li .children li:first-child{border-color: rgba(65,166,222,0.15);}.widget.widget_categories ul li a:hover{background-color: rgba(65,166,222,0.75);}.widget.widget_categories ul .current-menu-item > a{background-color: rgba(65,166,222,0.75);}.widget.widget_categories ul li .children li a:before {color:#41a6de;}.widget.widget_categories ul li a{background-color:#41a6de;}.widget.widget_categories ul .children a:hover{color:#41a6de;}.widget.widget_categories ul .children .current-menu-item a{color:#41a6de;}.widgetSearch__input:hover{border-color:#41a6de;}.widgetCatTitle{background-color:#41a6de;}.widgetCatTitle__inner{background-color:#41a6de;}.widgetSearch__submit:hover{background-color:#41a6de;}.widgetProfile__sns{background-color:#41a6de;}.widget.widget_calendar .calendar_wrap tbody a:hover{background-color:#41a6de;}.widget ul li a:hover{color:#41a6de;}.widget.widget_rss .rsswidget:hover{color:#41a6de;}.widget.widget_tag_cloud a:hover{background-color:#41a6de;}.widget select:hover{border-color:#41a6de;}.widgetSearch__checkLabel:hover:after{border-color:#41a6de;}.widgetSearch__check:checked .widgetSearch__checkLabel:before, .widgetSearch__check:checked + .widgetSearch__checkLabel:before{border-color:#41a6de;}.widgetTab__item.current{border-top-color:#41a6de;}.widgetTab__item:hover{border-top-color:#41a6de;}.searchHead__title{background-color:#41a6de;}.searchHead__submit:hover{color:#41a6de;}.menuBtn__close:hover{color:#41a6de;}.menuBtn__link:hover{color:#41a6de;}@media only screen and (min-width: 992px){.menuBtn__link {background-color:#41a6de;}}.t-headerCenter .menuBtn__link:hover{color:#41a6de;}.searchBtn__close:hover{color:#41a6de;}.searchBtn__link:hover{color:#41a6de;}.breadcrumb__item a:hover{color:#41a6de;}.pager__item{color:#41a6de;}.pager__item:hover, .pager__item-current{background-color:#41a6de; color:#fff;}.page-numbers{color:#41a6de;}.page-numbers:hover, .page-numbers.current{background-color:#41a6de; color:#fff;}.pagePager__item{color:#41a6de;}.pagePager__item:hover, .pagePager__item-current{background-color:#41a6de; color:#fff;}.heading a:hover{color:#41a6de;}.eyecatch__cat{background-color:#41a6de;}.the__category{background-color:#41a6de;}.dateList__item a:hover{color:#41a6de;}.controllerFooter__item:last-child{background-color:#41a6de;}.controllerFooter__close{background-color:#41a6de;}.bottomFooter__topBtn{background-color:#41a6de;}.mask-color{background-color:#41a6de;}.mask-colorgray{background-color:#41a6de;}.pickup3__item{background-color:#41a6de;}.categoryBox__title{color:#41a6de;}.comments__list .comment-meta{background-color:#41a6de;}.comment-respond .submit{background-color:#41a6de;}.prevNext__pop{background-color:#41a6de;}.swiper-pagination-bullet-active{background-color:#41a6de;}.swiper-slider .swiper-button-next, .swiper-slider .swiper-container-rtl .swiper-button-prev, .swiper-slider .swiper-button-prev, .swiper-slider .swiper-container-rtl .swiper-button-next	{background-color:#41a6de;}body{background:#ffffff;}.l-header{background-color:#ffffff;}.globalNavi::before{background: -webkit-gradient(linear,left top,right top,color-stop(0%,rgba(255,255,255,0)),color-stop(100%,#ffffff));}.snsFooter{background-color:#41a6de}.widget-main .heading.heading-widget{background-color:#41a6de}.widget-main .heading.heading-widgetsimple{background-color:#41a6de}.widget-main .heading.heading-widgetsimplewide{background-color:#41a6de}.widget-main .heading.heading-widgetwide{background-color:#41a6de}.widget-main .heading.heading-widgetbottom:before{border-color:#41a6de}.widget-main .heading.heading-widgetborder{border-color:#41a6de}.widget-main .heading.heading-widgetborder::before,.widget-main .heading.heading-widgetborder::after{background-color:#41a6de}.widget-side .heading.heading-widget{background-color:#7c9ac1}.widget-side .heading.heading-widgetsimple{background-color:#7c9ac1}.widget-side .heading.heading-widgetsimplewide{background-color:#7c9ac1}.widget-side .heading.heading-widgetwide{background-color:#7c9ac1}.widget-side .heading.heading-widgetbottom:before{border-color:#7c9ac1}.widget-side .heading.heading-widgetborder{border-color:#7c9ac1}.widget-side .heading.heading-widgetborder::before,.widget-side .heading.heading-widgetborder::after{background-color:#7c9ac1}.widget-foot .heading.heading-widget{background-color:#41a6de}.widget-foot .heading.heading-widgetsimple{background-color:#41a6de}.widget-foot .heading.heading-widgetsimplewide{background-color:#41a6de}.widget-foot .heading.heading-widgetwide{background-color:#41a6de}.widget-foot .heading.heading-widgetbottom:before{border-color:#41a6de}.widget-foot .heading.heading-widgetborder{border-color:#41a6de}.widget-foot .heading.heading-widgetborder::before,.widget-foot .heading.heading-widgetborder::after{background-color:#41a6de}.widget-menu .heading.heading-widget{background-color:#005bac}.widget-menu .heading.heading-widgetsimple{background-color:#005bac}.widget-menu .heading.heading-widgetsimplewide{background-color:#005bac}.widget-menu .heading.heading-widgetwide{background-color:#005bac}.widget-menu .heading.heading-widgetbottom:before{border-color:#005bac}.widget-menu .heading.heading-widgetborder{border-color:#005bac}.widget-menu .heading.heading-widgetborder::before,.widget-menu .heading.heading-widgetborder::after{background-color:#005bac}.still{height: 150px;}@media only screen and (min-width: 768px){.still {height: 500px;}}.still__bg.mask.mask-color{background-color:#efe4da}.rankingBox__bg{background-color:#41a6de}.the__ribbon{background-color:#bc3531}.the__ribbon:after{border-left-color:#bc3531; border-right-color:#bc3531}.eyecatch__link.eyecatch__link-mask:hover::after {background-color: rgba(255,255,255,0.5);}.eyecatch__link.eyecatch__link-maskzoom:hover::after {background-color: rgba(255,255,255,0.5);}.eyecatch__link.eyecatch__link-maskzoomrotate:hover::after {background-color: rgba(255,255,255,0.5);}.postcta-bg{background-color:#3970a2}.content .afTagBox__btnDetail{background-color:#005bac;}.widget .widgetAfTag__btnDetail{background-color:#005bac;}.content .afTagBox__btnAf{background-color:#005bac;}.widget .widgetAfTag__btnAf{background-color:#005bac;}.content a{color:#005bac;}.phrase a{color:#005bac;}.content .sitemap li a:hover{color:#005bac;}.content h2 a:hover,.content h3 a:hover,.content h4 a:hover,.content h5 a:hover{color:#005bac;}.content ul.menu li a:hover{color:#005bac;}.content .es-LiconBox:before{background-color:#a83f3f;}.content .es-LiconCircle:before{background-color:#a83f3f;}.content .es-BTiconBox:before{background-color:#a83f3f;}.content .es-BTiconCircle:before{background-color:#a83f3f;}.content .es-BiconObi{border-color:#a83f3f;}.content .es-BiconCorner:before{background-color:#a83f3f;}.content .es-BiconCircle:before{background-color:#a83f3f;}.content .es-BmarkHatena::before{background-color:#005293;}.content .es-BmarkExcl::before{background-color:#b60105;}.content .es-BmarkQ::before{background-color:#005293;}.content .es-BmarkQ::after{border-top-color:#005293;}.content .es-BmarkA::before{color:#b60105;}.content .es-BsubTradi::before{color:#ffffff;background-color:#b60105;border-color:#b60105;}.btn__link-primary{color:#ffffff; background-color:#b2384e;}.content .btn__link-primary{color:#ffffff; background-color:#b2384e;}.searchBtn__contentInner .btn__link-search{color:#ffffff; background-color:#b2384e;}.btn__link-secondary{color:#ffffff; background-color:#b2384e;}.content .btn__link-secondary{color:#ffffff; background-color:#b2384e;}.btn__link-search{color:#ffffff; background-color:#b2384e;}.btn__link-normal{color:#b2384e;}.content .btn__link-normal{color:#b2384e;}.btn__link-normal:hover{background-color:#b2384e;}.content .btn__link-normal:hover{background-color:#b2384e;}.comments__list .comment-reply-link{color:#b2384e;}.comments__list .comment-reply-link:hover{background-color:#b2384e;}@media only screen and (min-width: 992px){.subNavi__link-pickup{color:#b2384e;}}@media only screen and (min-width: 992px){.subNavi__link-pickup:hover{background-color:#b2384e;}}.partsH2-4 h2{color:#191919;}.partsH2-4 h2::before{border-color:#b2384e;}.partsH2-4 h2::after{border-color:#d8d8d8;}.partsH3-61 h3{color:#191919;}.partsH3-61 h3::after{background-color:#b2384e;}.content h4{color:#191919}.content h5{color:#191919}.content ul > li::before{color:#a83f3f;}.content ul{color:#191919;}.content ol > li::before{color:#a83f3f; border-color:#a83f3f;}.content ol > li > ol > li::before{background-color:#a83f3f; border-color:#a83f3f;}.content ol > li > ol > li > ol > li::before{color:#a83f3f; border-color:#a83f3f;}.content ol{color:#191919;}.content .balloon .balloon__text{color:#191919; background-color:#f2f2f2;}.content .balloon .balloon__text-left:before{border-left-color:#f2f2f2;}.content .balloon .balloon__text-right:before{border-right-color:#f2f2f2;}.content .balloon-boder .balloon__text{color:#191919; background-color:#ffffff;  border-color:#d8d8d8;}.content .balloon-boder .balloon__text-left:before{border-left-color:#d8d8d8;}.content .balloon-boder .balloon__text-left:after{border-left-color:#ffffff;}.content .balloon-boder .balloon__text-right:before{border-right-color:#d8d8d8;}.content .balloon-boder .balloon__text-right:after{border-right-color:#ffffff;}.content blockquote{color:#191919; background-color:#f2f2f2;}.content blockquote::before{color:#d8d8d8;}.content table{color:#191919; border-top-color:#E5E5E5; border-left-color:#E5E5E5;}.content table th{background:#7f7f7f; color:#ffffff; ;border-right-color:#E5E5E5; border-bottom-color:#E5E5E5;}.content table td{background:#ffffff; ;border-right-color:#E5E5E5; border-bottom-color:#E5E5E5;}.content table tr:nth-child(odd) td{background-color:#f2f2f2;}
+</style>
+<link href="../wp-content/uploads/2020/10/cropped-ico_otb-32x32.png" rel="icon" sizes="32x32"/>
+<link href="../wp-content/uploads/2020/10/cropped-ico_otb-192x192.png" rel="icon" sizes="192x192"/>
+<link href="../wp-content/uploads/2020/10/cropped-ico_otb-180x180.png" rel="apple-touch-icon"/>
+
+<style id="wp-custom-css">
+.eyecatch .eyecatch__link img{transition:.8s;}
+.bottomFooter{background:#ebeef2;}
+.bottomFooter__copyright, .bottomFooter__producer{color:#888;}
+.searchHead__keywordItem{color:rgba(0,0,0,.5);}
+.searchHead__keywordItem a:hover{color:#41a6de;}
+.breadcrumb{background:#fff;border-bottom:none;}
+.searchHead{border-top:1px solid #ddd;border-bottom:1px solid #ddd;}
+.searchHead__input{border:1px solid #ddd}
+.searchHead__submit{background:#41a6de;color:#fff;}
+.searchHead__title{background:#ebeef2;color:#888;}
+.partsH2-4 h2::before, .partsH3-4 h3::before, .partsH4-4 h4::before, .partsH5-4 h5::before{border-color:#41a6de;}
+.partsH3-61 h3::after{background-color:#41a6de;}
+.content ol>li:before, .content ul>li:before{color:#41a6de;border-color:#41a6de;}
+.postcta-bg{background-color:#fff;}
+
+.t-logoPc70 .siteTitle__logo{height:80px!important;}
+.footer{
+    display: flex;
+    justify-content: space-between;
+    width: 90%;
+    max-width: 1200px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* 画像がダウンロードできないようにする */
+/* 
+img {
+pointer-events: none;
+}
+*/
+
+/* サイトシール */
+#ss_gmo_globalsign_secured_site_seal {
+    display: inline-block;
+}
+#ss_gmo_globalsign_img{
+	  pointer-events: auto;
+}
+#csi_siteseal_image{
+	  pointer-events: auto;
+}
+
+/* Security Footer */
+.gmo-security-footer {
+	padding-bottom: 20px;
+	line-height: 1;
+}
+
+.gmo-security-footer__inner,
+.sns-icons ul {
+	display: flex;
+}
+
+.gmo-security-footer__inner {
+	width: 100%;
+	max-width: 1040px;
+	box-sizing: border-box;
+	margin: 0 auto;
+	padding: 20px 10px;
+	gap: 20px;
+
+	@media screen and (max-width: 768px) {
+		flex-direction: column;
+		align-items: center;
+
+	}
+}
+
+.sns-icons ul {
+	align-items: center;
+	gap: 10px;
+}
+
+/**
+ * WP Editor.mdが廃止になったので、CSSだけコピー
+ * prism.js default theme for JavaScript, CSS and HTML
+ * Based on dabblet (http://dabblet.com)
+ * @author Lea Verou
+ */
+
+code[class*="language-"],
+pre[class*="language-"] {
+	color: black;
+	background: none;
+	text-shadow: 0 1px white;
+	font-family: Consolas, Monaco, 'Andale Mono', 'Ubuntu Mono', monospace;
+	font-size: 1em;
+	text-align: left;
+	white-space: pre;
+	word-spacing: normal;
+	word-break: normal;
+	word-wrap: normal;
+	line-height: 1.5;
+
+	-moz-tab-size: 4;
+	-o-tab-size: 4;
+	tab-size: 4;
+
+	-webkit-hyphens: none;
+	-moz-hyphens: none;
+	-ms-hyphens: none;
+	hyphens: none;
+}
+
+pre[class*="language-"]::-moz-selection, pre[class*="language-"] ::-moz-selection,
+code[class*="language-"]::-moz-selection, code[class*="language-"] ::-moz-selection {
+	text-shadow: none;
+	background: #b3d4fc;
+}
+
+pre[class*="language-"]::selection, pre[class*="language-"] ::selection,
+code[class*="language-"]::selection, code[class*="language-"] ::selection {
+	text-shadow: none;
+	background: #b3d4fc;
+}
+
+@media print {
+	code[class*="language-"],
+	pre[class*="language-"] {
+		text-shadow: none;
+	}
+}
+
+/* Code blocks */
+pre[class*="language-"] {
+	padding: 1em;
+	margin: .5em 0;
+	overflow: auto;
+}
+
+:not(pre) > code[class*="language-"],
+pre[class*="language-"] {
+	background: #f5f2f0;
+}
+
+/* Inline code */
+:not(pre) > code[class*="language-"] {
+	padding: .1em;
+	border-radius: .3em;
+	white-space: normal;
+}
+
+.token.comment,
+.token.prolog,
+.token.doctype,
+.token.cdata {
+	color: slategray;
+}
+
+.token.punctuation {
+	color: #999;
+}
+
+.token.namespace {
+	opacity: .7;
+}
+
+.token.property,
+.token.tag,
+.token.boolean,
+.token.number,
+.token.constant,
+.token.symbol,
+.token.deleted {
+	color: #905;
+}
+
+.token.selector,
+.token.attr-name,
+.token.string,
+.token.char,
+.token.builtin,
+.token.inserted {
+	color: #690;
+}
+
+.token.operator,
+.token.entity,
+.token.url,
+.language-css .token.string,
+.style .token.string {
+	color: #9a6e3a;
+	background: hsla(0, 0%, 100%, .5);
+}
+
+.token.atrule,
+.token.attr-value,
+.token.keyword {
+	color: #07a;
+}
+
+.token.function,
+.token.class-name {
+	color: #DD4A68;
+}
+
+.token.regex,
+.token.important,
+.token.variable {
+	color: #e90;
+}
+
+.token.important,
+.token.bold {
+	font-weight: bold;
+}
+.token.italic {
+	font-style: italic;
+}
+
+.token.entity {
+	cursor: help;
+}
+</style>
+
+
+
+
+
+
+
+
+
+
+<meta content="noindex, nofollow" name="robots"/></head>
+<body class="t-noto t-logoSp40 t-logoPc70 t-naviNoneSp t-naviNonePc t-headerCenter" id="top"><aside style="padding:.4rem 1rem;text-align:center;background:#f1f3f5;color:#30343b;font:14px sans-serif">配信検証用のコピーです。元サイトは tech.gmogshd.com です。</aside>
+<!--l-header-->
+<header class="l-header l-header-border">
+<div class="container container-header">
+<!--logo-->
+<p class="siteTitle">
+<a class="siteTitle__link" href="../">
+<img alt="One Tech Blog" class="siteTitle__logo" height="320" src="../wp-content/uploads/2024/07/logo.png" width="510"/>
+</a>
+</p> <!--/logo-->
+<!--searchBtn-->
+<div class="searchBtn searchBtn-right">
+<input class="searchBtn__checkbox" id="searchBtn-checkbox" type="checkbox"/>
+<label class="searchBtn__link searchBtn__link-text icon-search" for="searchBtn-checkbox"></label>
+<label class="searchBtn__unshown" for="searchBtn-checkbox"></label>
+<div class="searchBtn__content">
+<div class="searchBtn__scroll">
+<label class="searchBtn__close" for="searchBtn-checkbox"><i class="icon-close"></i>CLOSE</label>
+<div class="searchBtn__contentInner">
+<aside class="widget">
+<div class="widgetSearch">
+
+</div>
+</aside>
+</div>
+</div>
+</div>
+</div>
+<!--/searchBtn-->
+<!--menuBtn-->
+<div class="menuBtn">
+<input class="menuBtn__checkbox" id="menuBtn-checkbox" type="checkbox"/>
+<label class="menuBtn__link menuBtn__link-text icon-menu" for="menuBtn-checkbox"></label>
+<label class="menuBtn__unshown" for="menuBtn-checkbox"></label>
+<div class="menuBtn__content">
+<div class="menuBtn__scroll">
+<label class="menuBtn__close" for="menuBtn-checkbox"><i class="icon-close"></i>CLOSE</label>
+<div class="menuBtn__contentInner">
+<aside class="widget widget-menu widget_categories"><h2 class="heading heading-widget">カテゴリー一覧</h2>
+<ul>
+<li class="cat-item cat-item-84"><a href="../category/3dcg/">3DCG</a>
+</li>
+<li class="cat-item cat-item-13"><a href="../category/ai/">AI</a>
+</li>
+<li class="cat-item cat-item-43"><a href="../category/backend/">Backend</a>
+</li>
+<li class="cat-item cat-item-29"><a href="../category/blockchain/">Blockchain</a>
+</li>
+<li class="cat-item cat-item-3"><a href="../category/decentralized-identity/">Decentralized Identity</a>
+</li>
+<li class="cat-item cat-item-103"><a href="../category/decision-model/">Decision model</a>
+</li>
+<li class="cat-item cat-item-60"><a href="../category/drone/">Drone</a>
+</li>
+<li class="cat-item cat-item-61"><a href="../category/evtol/">eVTOL</a>
+</li>
+<li class="cat-item cat-item-16"><a href="../category/frontend/">Frontend</a>
+</li>
+<li class="cat-item cat-item-15"><a href="../category/general/">General</a>
+</li>
+<li class="cat-item cat-item-83"><a href="../category/infra/">Infra</a>
+</li>
+<li class="cat-item cat-item-8"><a href="../category/iot/">IoT</a>
+</li>
+<li class="cat-item cat-item-49"><a href="../category/mobile/">Mobile</a>
+</li>
+<li class="cat-item cat-item-30"><a href="../category/nft/">NFT</a>
+</li>
+<li class="cat-item cat-item-56"><a href="../category/playcanvas/">PlayCanvas</a>
+</li>
+<li class="cat-item cat-item-23"><a href="../category/programming/">Programming</a>
+</li>
+<li class="cat-item cat-item-2"><a href="../category/security/">Security</a>
+</li>
+<li class="cat-item cat-item-101"><a href="../category/voice/">voice</a>
+</li>
+<li class="cat-item cat-item-57"><a href="../category/xr/">XR</a>
+</li>
+</ul>
+</aside><aside class="widget widget-menu widget_tag_cloud"><h2 class="heading heading-widget">タグ一覧</h2><div class="tagcloud"><a aria-label="3DCG (2個の項目)" class="tag-cloud-link tag-link-0 tag-link-position-1" href="https://tech.gmogshd.com/tag/3dcg/" style="font-size: 10.172413793103pt;">3DCG</a>
+<a aria-label="3DGS (2個の項目)" class="tag-cloud-link tag-link-1 tag-link-position-2" href="https://tech.gmogshd.com/tag/3dgs/" style="font-size: 10.172413793103pt;">3DGS</a>
+<a aria-label="A2A (1個の項目)" class="tag-cloud-link tag-link-2 tag-link-position-3" href="https://tech.gmogshd.com/tag/a2a/" style="font-size: 8pt;">A2A</a>
+<a aria-label="Actcast (1個の項目)" class="tag-cloud-link tag-link-3 tag-link-position-4" href="https://tech.gmogshd.com/tag/actcast/" style="font-size: 8pt;">Actcast</a>
+<a aria-label="AI (4個の項目)" class="tag-cloud-link tag-link-4 tag-link-position-5" href="https://tech.gmogshd.com/tag/ai/" style="font-size: 12.827586206897pt;">AI</a>
+<a aria-label="ALTUS (3個の項目)" class="tag-cloud-link tag-link-5 tag-link-position-6" href="https://tech.gmogshd.com/tag/altus/" style="font-size: 11.620689655172pt;">ALTUS</a>
+<a aria-label="Amplify (2個の項目)" class="tag-cloud-link tag-link-6 tag-link-position-7" href="https://tech.gmogshd.com/tag/amplify/" style="font-size: 10.172413793103pt;">Amplify</a>
+<a aria-label="Antigravity (1個の項目)" class="tag-cloud-link tag-link-7 tag-link-position-8" href="https://tech.gmogshd.com/tag/antigravity/" style="font-size: 8pt;">Antigravity</a>
+<a aria-label="AP2 (1個の項目)" class="tag-cloud-link tag-link-8 tag-link-position-9" href="https://tech.gmogshd.com/tag/ap2/" style="font-size: 8pt;">AP2</a>
+<a aria-label="AWS (5個の項目)" class="tag-cloud-link tag-link-9 tag-link-position-10" href="https://tech.gmogshd.com/tag/aws/" style="font-size: 13.793103448276pt;">AWS</a>
+<a aria-label="Azure (1個の項目)" class="tag-cloud-link tag-link-10 tag-link-position-11" href="https://tech.gmogshd.com/tag/azure/" style="font-size: 8pt;">Azure</a>
+<a aria-label="Blockchain (1個の項目)" class="tag-cloud-link tag-link-11 tag-link-position-12" href="https://tech.gmogshd.com/tag/blockchain/" style="font-size: 8pt;">Blockchain</a>
+<a aria-label="C2PA (3個の項目)" class="tag-cloud-link tag-link-12 tag-link-position-13" href="https://tech.gmogshd.com/tag/c2pa/" style="font-size: 11.620689655172pt;">C2PA</a>
+<a aria-label="ChatGPT (1個の項目)" class="tag-cloud-link tag-link-13 tag-link-position-14" href="https://tech.gmogshd.com/tag/chatgpt/" style="font-size: 8pt;">ChatGPT</a>
+<a aria-label="CI/CD (2個の項目)" class="tag-cloud-link tag-link-14 tag-link-position-15" href="https://tech.gmogshd.com/tag/ci-cd/" style="font-size: 10.172413793103pt;">CI/CD</a>
+<a aria-label="cloud (1個の項目)" class="tag-cloud-link tag-link-15 tag-link-position-16" href="https://tech.gmogshd.com/tag/cloud/" style="font-size: 8pt;">cloud</a>
+<a aria-label="Cloudstack (1個の項目)" class="tag-cloud-link tag-link-16 tag-link-position-17" href="https://tech.gmogshd.com/tag/cloudstack/" style="font-size: 8pt;">Cloudstack</a>
+<a aria-label="Docker (3個の項目)" class="tag-cloud-link tag-link-17 tag-link-position-18" href="https://tech.gmogshd.com/tag/docker/" style="font-size: 11.620689655172pt;">Docker</a>
+<a aria-label="Drone (2個の項目)" class="tag-cloud-link tag-link-18 tag-link-position-19" href="https://tech.gmogshd.com/tag/drone/" style="font-size: 10.172413793103pt;">Drone</a>
+<a aria-label="ECS (1個の項目)" class="tag-cloud-link tag-link-19 tag-link-position-20" href="https://tech.gmogshd.com/tag/ecs/" style="font-size: 8pt;">ECS</a>
+<a aria-label="Ethereum (1個の項目)" class="tag-cloud-link tag-link-20 tag-link-position-21" href="https://tech.gmogshd.com/tag/ethereum/" style="font-size: 8pt;">Ethereum</a>
+<a aria-label="eVTOL (1個の項目)" class="tag-cloud-link tag-link-21 tag-link-position-22" href="https://tech.gmogshd.com/tag/evtol/" style="font-size: 8pt;">eVTOL</a>
+<a aria-label="Fargate (1個の項目)" class="tag-cloud-link tag-link-22 tag-link-position-23" href="https://tech.gmogshd.com/tag/fargate/" style="font-size: 8pt;">Fargate</a>
+<a aria-label="Flask (1個の項目)" class="tag-cloud-link tag-link-23 tag-link-position-24" href="https://tech.gmogshd.com/tag/flask/" style="font-size: 8pt;">Flask</a>
+<a aria-label="Gaussian Splatting (1個の項目)" class="tag-cloud-link tag-link-24 tag-link-position-25" href="https://tech.gmogshd.com/tag/gaussian-splatting/" style="font-size: 8pt;">Gaussian Splatting</a>
+<a aria-label="Hypeledger (1個の項目)" class="tag-cloud-link tag-link-25 tag-link-position-26" href="https://tech.gmogshd.com/tag/hypeledger/" style="font-size: 8pt;">Hypeledger</a>
+<a aria-label="Hyperledger (20個の項目)" class="tag-cloud-link tag-link-26 tag-link-position-27" href="https://tech.gmogshd.com/tag/hyperledger/" style="font-size: 20.310344827586pt;">Hyperledger</a>
+<a aria-label="Iac (1個の項目)" class="tag-cloud-link tag-link-27 tag-link-position-28" href="https://tech.gmogshd.com/tag/iac/" style="font-size: 8pt;">Iac</a>
+<a aria-label="Identity (1個の項目)" class="tag-cloud-link tag-link-28 tag-link-position-29" href="https://tech.gmogshd.com/tag/identity/" style="font-size: 8pt;">Identity</a>
+<a aria-label="Identity Wallet (1個の項目)" class="tag-cloud-link tag-link-29 tag-link-position-30" href="https://tech.gmogshd.com/tag/identity-wallet/" style="font-size: 8pt;">Identity Wallet</a>
+<a aria-label="iOS (1個の項目)" class="tag-cloud-link tag-link-30 tag-link-position-31" href="https://tech.gmogshd.com/tag/ios/" style="font-size: 8pt;">iOS</a>
+<a aria-label="IoT (1個の項目)" class="tag-cloud-link tag-link-31 tag-link-position-32" href="https://tech.gmogshd.com/tag/iot/" style="font-size: 8pt;">IoT</a>
+<a aria-label="JAMStack (1個の項目)" class="tag-cloud-link tag-link-32 tag-link-position-33" href="https://tech.gmogshd.com/tag/jamstack/" style="font-size: 8pt;">JAMStack</a>
+<a aria-label="Java (1個の項目)" class="tag-cloud-link tag-link-33 tag-link-position-34" href="https://tech.gmogshd.com/tag/java/" style="font-size: 8pt;">Java</a>
+<a aria-label="JOSE (1個の項目)" class="tag-cloud-link tag-link-34 tag-link-position-35" href="https://tech.gmogshd.com/tag/jose/" style="font-size: 8pt;">JOSE</a>
+<a aria-label="JWT (2個の項目)" class="tag-cloud-link tag-link-35 tag-link-position-36" href="https://tech.gmogshd.com/tag/jwt/" style="font-size: 10.172413793103pt;">JWT</a>
+<a aria-label="KERI (2個の項目)" class="tag-cloud-link tag-link-36 tag-link-position-37" href="https://tech.gmogshd.com/tag/keri/" style="font-size: 10.172413793103pt;">KERI</a>
+<a aria-label="Node.js (1個の項目)" class="tag-cloud-link tag-link-37 tag-link-position-38" href="https://tech.gmogshd.com/tag/node-js/" style="font-size: 8pt;">Node.js</a>
+<a aria-label="OID4VC (1個の項目)" class="tag-cloud-link tag-link-38 tag-link-position-39" href="https://tech.gmogshd.com/tag/oid4vc/" style="font-size: 8pt;">OID4VC</a>
+<a aria-label="Open Wallet Foundation (1個の項目)" class="tag-cloud-link tag-link-39 tag-link-position-40" href="https://tech.gmogshd.com/tag/open-wallet-foundation/" style="font-size: 8pt;">Open Wallet Foundation</a>
+<a aria-label="PlayCanvas (1個の項目)" class="tag-cloud-link tag-link-40 tag-link-position-41" href="https://tech.gmogshd.com/tag/playcanvas/" style="font-size: 8pt;">PlayCanvas</a>
+<a aria-label="Plesk (2個の項目)" class="tag-cloud-link tag-link-41 tag-link-position-42" href="https://tech.gmogshd.com/tag/plesk/" style="font-size: 10.172413793103pt;">Plesk</a>
+<a aria-label="Python (1個の項目)" class="tag-cloud-link tag-link-42 tag-link-position-43" href="https://tech.gmogshd.com/tag/python/" style="font-size: 8pt;">Python</a>
+<a aria-label="RaspberryPi (4個の項目)" class="tag-cloud-link tag-link-43 tag-link-position-44" href="https://tech.gmogshd.com/tag/raspberrypi/" style="font-size: 12.827586206897pt;">RaspberryPi</a>
+<a aria-label="Serverless (2個の項目)" class="tag-cloud-link tag-link-44 tag-link-position-45" href="https://tech.gmogshd.com/tag/serverless/" style="font-size: 10.172413793103pt;">Serverless</a>
+<a aria-label="Shap-E (1個の項目)" class="tag-cloud-link tag-link-45 tag-link-position-46" href="https://tech.gmogshd.com/tag/shap-e/" style="font-size: 8pt;">Shap-E</a>
+<a aria-label="SSI (4個の項目)" class="tag-cloud-link tag-link-46 tag-link-position-47" href="https://tech.gmogshd.com/tag/ssi/" style="font-size: 12.827586206897pt;">SSI</a>
+<a aria-label="Stablecoin (1個の項目)" class="tag-cloud-link tag-link-47 tag-link-position-48" href="https://tech.gmogshd.com/tag/stablecoin/" style="font-size: 8pt;">Stablecoin</a>
+<a aria-label="Swift (1個の項目)" class="tag-cloud-link tag-link-48 tag-link-position-49" href="https://tech.gmogshd.com/tag/swift/" style="font-size: 8pt;">Swift</a>
+<a aria-label="SwiftUI (1個の項目)" class="tag-cloud-link tag-link-49 tag-link-position-50" href="https://tech.gmogshd.com/tag/swiftui/" style="font-size: 8pt;">SwiftUI</a>
+<a aria-label="Terraform (1個の項目)" class="tag-cloud-link tag-link-50 tag-link-position-51" href="https://tech.gmogshd.com/tag/terraform/" style="font-size: 8pt;">Terraform</a>
+<a aria-label="UIKit (1個の項目)" class="tag-cloud-link tag-link-51 tag-link-position-52" href="https://tech.gmogshd.com/tag/uikit/" style="font-size: 8pt;">UIKit</a>
+<a aria-label="Verifiable Credentials (28個の項目)" class="tag-cloud-link tag-link-52 tag-link-position-53" href="https://tech.gmogshd.com/tag/verifiable-credentials/" style="font-size: 22pt;">Verifiable Credentials</a>
+<a aria-label="Vue.js (2個の項目)" class="tag-cloud-link tag-link-53 tag-link-position-54" href="https://tech.gmogshd.com/tag/vue-js/" style="font-size: 10.172413793103pt;">Vue.js</a>
+<a aria-label="W3C DIDs (26個の項目)" class="tag-cloud-link tag-link-54 tag-link-position-55" href="https://tech.gmogshd.com/tag/w3c-dids/" style="font-size: 21.637931034483pt;">W3C DIDs</a>
+<a aria-label="Web5 (2個の項目)" class="tag-cloud-link tag-link-55 tag-link-position-56" href="https://tech.gmogshd.com/tag/web5/" style="font-size: 10.172413793103pt;">Web5</a>
+<a aria-label="WebXR (1個の項目)" class="tag-cloud-link tag-link-56 tag-link-position-57" href="https://tech.gmogshd.com/tag/webxr/" style="font-size: 8pt;">WebXR</a>
+<a aria-label="x.509 (2個の項目)" class="tag-cloud-link tag-link-57 tag-link-position-58" href="https://tech.gmogshd.com/tag/x-509/" style="font-size: 10.172413793103pt;">x.509</a>
+<a aria-label="ZKP (1個の項目)" class="tag-cloud-link tag-link-58 tag-link-position-59" href="https://tech.gmogshd.com/tag/zkp/" style="font-size: 8pt;">ZKP</a>
+<a aria-label="ホラクラシー (1個の項目)" class="tag-cloud-link tag-link-59 tag-link-position-60" href="https://tech.gmogshd.com/tag/%e3%83%9b%e3%83%a9%e3%82%af%e3%83%a9%e3%82%b7%e3%83%bc/" style="font-size: 8pt;">ホラクラシー</a>
+<a aria-label="技術書典 (1個の項目)" class="tag-cloud-link tag-link-60 tag-link-position-61" href="https://tech.gmogshd.com/tag/%e6%8a%80%e8%a1%93%e6%9b%b8%e5%85%b8/" style="font-size: 8pt;">技術書典</a>
+<a aria-label="画像処理 (1個の項目)" class="tag-cloud-link tag-link-61 tag-link-position-62" href="https://tech.gmogshd.com/tag/%e7%94%bb%e5%83%8f%e5%87%a6%e7%90%86/" style="font-size: 8pt;">画像処理</a>
+<a aria-label="空飛ぶクルマ (2個の項目)" class="tag-cloud-link tag-link-62 tag-link-position-63" href="https://tech.gmogshd.com/tag/%e7%a9%ba%e9%a3%9b%e3%81%b6%e3%82%af%e3%83%ab%e3%83%9e/" style="font-size: 10.172413793103pt;">空飛ぶクルマ</a></div>
+</aside> </div>
+</div>
+</div>
+</div>
+<!--/menuBtn-->
+</div>
+</header>
+<!--/l-header-->
+<!--l-headerBottom-->
+<div class="l-headerBottom">
+</div>
+<!--l-headerBottom-->
+<div class="wider">
+<div class="breadcrumb"><ul class="breadcrumb__list container"><li class="breadcrumb__item icon-home"><a href="../">HOME</a></li><li class="breadcrumb__item"><a href="../category/3dcg/">3DCG</a></li><li class="breadcrumb__item breadcrumb__item-current"><a href="./">【WebXR】WebXR Device APIを使ってMeta Questのブラウザで動く空間を作ってみよう！【PlayCanvas】</a></li></ul></div> </div>
+<!--l-wrapper-->
+<div class="l-wrapper">
+<!--l-main-->
+<main class="l-main l-main-wide700">
+<div class="dividerBottom">
+<h1 class="heading heading-primary">【WebXR】WebXR Device APIを使ってMeta Questのブラウザで動く空間を作ってみよう！【PlayCanvas】</h1>
+<ul class="dateList dateList-main">
+<li class="dateList__item icon-clock">2022-04-05</li>
+<li class="dateList__item icon-update">2024-11-27</li>
+<li class="dateList__item icon-folder"><a href="../category/3dcg/" rel="category tag">3DCG</a>, <a href="../category/playcanvas/" rel="category tag">PlayCanvas</a>, <a href="../category/xr/" rel="category tag">XR</a></li>
+<li class="dateList__item icon-eye">3679回</li>
+<li class="dateList__item icon-bubble2" title="コメント数">2件</li>
+</ul>
+<div class="eyecatch eyecatch-main">
+<span class="eyecatch__cat eyecatch__cat-big cc-bg84"><a href="../category/3dcg/">3DCG</a></span> <span class="eyecatch__link">
+<img alt="" class="attachment-icatch768 size-icatch768 wp-post-image" decoding="async" fetchpriority="high" height="432" src="../wp-content/uploads/2022/04/%E3%80%90%E3%82%B5%E3%83%B3%E3%83%97%E3%83%AB%E3%80%91%E8%83%8C%E6%99%AF%E7%94%BB%E5%83%8F%E3%81%8C%E6%9A%97%E3%81%84%E6%99%82-768x432.png" width="768"/> </span>
+</div>
+<!--postContents-->
+<div class="postContents">
+<aside class="social-top"><ul class="socialList socialList-type02">
+<li class="socialList__item"><a class="socialList__link icon-facebook" href="http://www.facebook.com/sharer.php?u=https%3A%2F%2Ftech.gmogshd.com%2Fwebxr-meta-quest2%2F&amp;t=%E3%80%90WebXR%E3%80%91WebXR+Device+API%E3%82%92%E4%BD%BF%E3%81%A3%E3%81%A6Meta+Quest%E3%81%AE%E3%83%96%E3%83%A9%E3%82%A6%E3%82%B6%E3%81%A7%E5%8B%95%E3%81%8F%E7%A9%BA%E9%96%93%E3%82%92%E4%BD%9C%E3%81%A3%E3%81%A6%E3%81%BF%E3%82%88%E3%81%86%EF%BC%81%E3%80%90PlayCanvas%E3%80%91" target="_blank" title="Facebook"></a></li><li class="socialList__item"><a class="socialList__link icon-twitter" href="http://twitter.com/intent/tweet?text=%E3%80%90WebXR%E3%80%91WebXR+Device+API%E3%82%92%E4%BD%BF%E3%81%A3%E3%81%A6Meta+Quest%E3%81%AE%E3%83%96%E3%83%A9%E3%82%A6%E3%82%B6%E3%81%A7%E5%8B%95%E3%81%8F%E7%A9%BA%E9%96%93%E3%82%92%E4%BD%9C%E3%81%A3%E3%81%A6%E3%81%BF%E3%82%88%E3%81%86%EF%BC%81%E3%80%90PlayCanvas%E3%80%91&amp;https%3A%2F%2Ftech.gmogshd.com%2Fwebxr-meta-quest2%2F&amp;url=https%3A%2F%2Ftech.gmogshd.com%2Fwebxr-meta-quest2%2F" target="_blank" title="Twitter"></a></li></ul>
+</aside>
+<section class="content partsH2-4 partsH3-61">
+<div class="outline">
+<span class="outline__title">目次</span>
+<input class="outline__toggle" id="outline__toggle" type="checkbox"/>
+<label class="outline__switch" for="outline__toggle"></label>
+<ul class="outline__list outline__list-2"><li class="outline__item"><a class="outline__link" href="#outline_1__1"><span class="outline__number">1</span> はじめに</a></li><li class="outline__item"><a class="outline__link" href="#outline_1__2"><span class="outline__number">2</span> Meta Questのブラウザで動く空間を作ってみよう！</a><ul class="outline__list outline__list-3"><li class="outline__item"><a class="outline__link" href="#outline_1__2_1"><span class="outline__number">2.1</span> WebXR Device APIについて</a><ul class="outline__list outline__list-4"><li class="outline__item"><a class="outline__link" href="#outline_1__2_1_1"><span class="outline__number">2.1.1</span> WebXR Device APIの各ブラウザの対応状況について</a></li></ul></li><li class="outline__item"><a class="outline__link" href="#outline_1__2_2"><span class="outline__number">2.2</span> PlayCanvasについて</a></li></ul></li><li class="outline__item"><a class="outline__link" href="#outline_1__3"><span class="outline__number">3</span> プロジェクトの作成</a><ul class="outline__list outline__list-3"><li class="outline__item"><ul class="outline__list outline__list-4"><li class="outline__item"><a class="outline__link" href="#outline_1__3_2_1"><span class="outline__number">3.2.1</span> このような手順でシーンを作成します。</a></li><li class="outline__item"><a class="outline__link" href="#outline_1__3_2_2"><span class="outline__number">3.2.2</span> 1. PlayCanvasエディタから新規作成</a></li><li class="outline__item"><a class="outline__link" href="#outline_1__3_2_3"><span class="outline__number">3.2.3</span> 2. 新規作成されたプロジェクト</a></li><li class="outline__item"><a class="outline__link" href="#outline_1__3_2_4"><span class="outline__number">3.2.4</span> 3. 起動</a></li></ul></li></ul></li><li class="outline__item"><a class="outline__link" href="#outline_1__4"><span class="outline__number">4</span> 1. 空のプロジェクトをVRに対応させる</a><ul class="outline__list outline__list-3"><li class="outline__item"><a class="outline__link" href="#outline_1__4_1"><span class="outline__number">4.1</span> PlayCanvasでVRのシーンを作成する手順</a><ul class="outline__list outline__list-4"><li class="outline__item"><a class="outline__link" href="#outline_1__4_1_1"><span class="outline__number">4.1.1</span> 1. カメラを選択</a></li><li class="outline__item"><a class="outline__link" href="#outline_1__4_1_2"><span class="outline__number">4.1.2</span> 2. 「ADD COMPONENT」をクリックしコンポーネントを追加</a></li><li class="outline__item"><a class="outline__link" href="#outline_1__4_1_3"><span class="outline__number">4.1.3</span> 3. スクリプトを追加</a></li><li class="outline__item"><a class="outline__link" href="#outline_1__4_1_4"><span class="outline__number">4.1.4</span> 4. コードエディタを起動</a></li><li class="outline__item"><a class="outline__link" href="#outline_1__4_1_5"><span class="outline__number">4.1.5</span> 5. VRに対応させるコードを追加</a></li></ul></li><li class="outline__item"><a class="outline__link" href="#outline_1__4_2"><span class="outline__number">4.2</span> プロジェクトを確認してみよう</a><ul class="outline__list outline__list-4"><li class="outline__item"><a class="outline__link" href="#outline_1__4_2_1"><span class="outline__number">4.2.1</span> エミュレーター（拡張機能）を利用を利用した確認方法</a></li><li class="outline__item"><a class="outline__link" href="#outline_1__4_2_2"><span class="outline__number">4.2.2</span> Android端末での見え方について</a></li></ul></li></ul></li><li class="outline__item"><a class="outline__link" href="#outline_1__5"><span class="outline__number">5</span> 追加したコードの解説</a><ul class="outline__list outline__list-3"><li class="outline__item"><ul class="outline__list outline__list-4"><li class="outline__item"><a class="outline__link" href="#outline_1__5_2_1"><span class="outline__number">5.2.1</span> ① 端末がVRに対応しているかを確認</a></li><li class="outline__item"><a class="outline__link" href="#outline_1__5_2_2"><span class="outline__number">5.2.2</span> ② カメラのstartXrメソッドを実行してVRのシーンに入る</a></li><li class="outline__item"><a class="outline__link" href="#outline_1__5_2_3"><span class="outline__number">5.2.3</span> startXrメソッドについて</a></li><li class="outline__item"><a class="outline__link" href="#outline_1__5_2_4"><span class="outline__number">5.2.4</span> type</a></li><li class="outline__item"><a class="outline__link" href="#outline_1__5_2_5"><span class="outline__number">5.2.5</span> spaceType</a></li><li class="outline__item"><a class="outline__link" href="#outline_1__5_2_6"><span class="outline__number">5.2.6</span> Optionsについて（コールバックの設定）</a></li><li class="outline__item"><a class="outline__link" href="#outline_1__5_2_7"><span class="outline__number">5.2.7</span> その他、PlayCanvasのスクリプティングについて</a></li></ul></li></ul></li><li class="outline__item"><a class="outline__link" href="#outline_1__6"><span class="outline__number">6</span> 2. Meta Questのコントローラーに対応させる</a><ul class="outline__list outline__list-3"><li class="outline__item"><a class="outline__link" href="#outline_1__6_1"><span class="outline__number">6.1</span> コントローラーへの対応</a><ul class="outline__list outline__list-4"><li class="outline__item"><a class="outline__link" href="#outline_1__6_1_1"><span class="outline__number">6.1.1</span> 1. コードを書き換える</a></li><li class="outline__item"><a class="outline__link" href="#outline_1__6_1_2"><span class="outline__number">6.1.2</span> 2. vr-starter-kit.jsを書き換える</a></li></ul></li><li class="outline__item"><a class="outline__link" href="#outline_1__6_2"><span class="outline__number">6.2</span> 追加したコードの解説</a><ul class="outline__list outline__list-4"><li class="outline__item"><a class="outline__link" href="#outline_1__6_2_1"><span class="outline__number">6.2.1</span> ① コントローラーをVRシーンへ追加</a><ul class="outline__list outline__list-5"><li class="outline__item"><a class="outline__link" href="#outline_1__6_2_1_1"><span class="outline__number">6.2.1.1</span> コントローラーの追加を検知</a></li><li class="outline__item"><a class="outline__link" href="#outline_1__6_2_1_2"><span class="outline__number">6.2.1.2</span> コントローラーをVRシーンに配置</a></li></ul></li><li class="outline__item"><a class="outline__link" href="#outline_1__6_2_2"><span class="outline__number">6.2.2</span> ② コントローラーの位置を同期</a><ul class="outline__list outline__list-5"><li class="outline__item"><a class="outline__link" href="#outline_1__6_2_2_1"><span class="outline__number">6.2.2.1</span> 毎フレーム位置を同期</a></li></ul></li></ul></li><li class="outline__item"><a class="outline__link" href="#outline_1__6_3"><span class="outline__number">6.3</span> 動作の確認（コントローラーへの対応）</a></li></ul></li><li class="outline__item"><a class="outline__link" href="#outline_1__7"><span class="outline__number">7</span> 3. ジョイスティックでの視点移動を追加する</a><ul class="outline__list outline__list-3"><li class="outline__item"><ul class="outline__list outline__list-4"><li class="outline__item"><a class="outline__link" href="#outline_1__7_3_1"><span class="outline__number">7.3.1</span> 1. コードを書き換える</a></li></ul></li><li class="outline__item"><a class="outline__link" href="#outline_1__7_4"><span class="outline__number">7.4</span> 追加したコードの解説</a><ul class="outline__list outline__list-4"><li class="outline__item"><a class="outline__link" href="#outline_1__7_4_1"><span class="outline__number">7.4.1</span> ① ジョイスティック（コントローラー）の入力について</a></li><li class="outline__item"><a class="outline__link" href="#outline_1__7_4_2"><span class="outline__number">7.4.2</span> ② 左手の処理（移動）</a></li><li class="outline__item"><a class="outline__link" href="#outline_1__7_4_3"><span class="outline__number">7.4.3</span> ③ 右手の処理（回転）</a></li></ul></li><li class="outline__item"><a class="outline__link" href="#outline_1__7_5"><span class="outline__number">7.5</span> 動作の確認（ジョイスティックへの対応）</a></li></ul></li><li class="outline__item"><a class="outline__link" href="#outline_1__8"><span class="outline__number">8</span> あとがき</a></li></ul>
+</div><h2 id="outline_1__1">はじめに</h2>
+<p>GMOグローバルサイン・ホールディングス所属の羽賀<a class="wp-editor-md-post-content-link" href="https://twitter.com/mxcn3">@mxcn3</a>です。「<a class="wp-editor-md-post-content-link" href="../playcanvas-web-expo/" title="前回の記事">前回の記事</a>」を書いたあとから、フルボディトラッキングでVRのジムに通い続けていました。結果、半年間で8.3kg程体重を落とすことができました。</p>
+<p>業務では、ゲームエンジンPlayCanvasのコミュニティマネージャーやテクニカルサポートをさせていただいております。JavaScriptを利用してブラウザ上でVRの体験を１から作成する手順を紹介します。</p>
+<h2 id="outline_1__2">Meta Questのブラウザで動く空間を作ってみよう！</h2>
+<p>今回は、WebXR Device APIを利用してコントローラーによる視点移動のできる空間を作成します。VRのシーンの描画部分にはWebGLのライブラリ「<a class="wp-editor-md-post-content-link" href="https://playcanvas.jp/">PlayCanvas</a>」を利用します。</p>
+<h3 id="outline_1__2_1">WebXR Device APIについて</h3>
+<p><a class="wp-editor-md-post-content-link" href="https://developer.mozilla.org/ja/docs/Web/API/WebXR_Device_API" title='WebXR Device API "WebXR Device API'>WebXR Device API</a>は対応しているブラウザにて利用する事ができるJavaScript APIです。このAPIを利用することでVRの他にも、ブラウザ上で動作するARやMRのコンテンツを作成する事ができます。</p>
+<h4 id="outline_1__2_1_1">WebXR Device APIの各ブラウザの対応状況について</h4>
+<ul>
+<li><a class="wp-editor-md-post-content-link" href="https://caniuse.com/?search=WebXR%20Device%20API">各ブラウザの対応状況</a></li>
+<li><a class="wp-editor-md-post-content-link" href="https://developer.oculus.com/documentation/web/browser-release-notes/">Oculus Browser 9.0</a>から、以前までのVRのAPI(WebVR)のAPIが廃止され、WebXR Device APIが利用出来るようになりました。</li>
+<li>iPhone(iOS)では、WebXR Device APIの対応について詳細は、<a class="wp-editor-md-post-content-link" href="https://twitter.com/ikkou">@ikkou</a>さんの<a class="wp-editor-md-post-content-link" href="https://zenn.dev/ikkou/articles/6f546b11ced571">iOS 15.4におけるWebXR Device APIの現状確認</a>が参考になります。</li>
+</ul>
+<h3 id="outline_1__2_2">PlayCanvasについて</h3>
+<p>シーンの構築は、<a class="wp-editor-md-post-content-link" href="http://playcanvas.jp/" title="PlayCanvas">PlayCanvas</a>を利用します。PlayCanvasは、デスクトップとモバイルブラウザ向けに作られたWebGL/HTML5ゲームエンジンです。豊富な機能を揃えた3Dエンジンとクラウドホスティングされた開発環境およびツールセットを備えています。PlayCanvas社は2017年よりSnap.Incに買収されましたが、現在も開発は継続されています</p>
+<h2 id="outline_1__3">プロジェクトの作成</h2>
+<h4 id="outline_1__3_2_1">このような手順でシーンを作成します。</h4>
+<ol>
+<li>空のプロジェクトをVRに対応させる</li>
+<li>Meta Questのコントローラーに対応させる</li>
+<li>ジョイスティックでの視点移動を追加する</li>
+</ol>
+<p>プロジェクトの作成はPlayCanvas エディターの開発環境を利用します。ソフトウェアのインストール等は必要ありませんが、<a class="wp-editor-md-post-content-link" href="https://playcanvas.com/">アカウント</a>が必要となります。無料で利用ができますので興味がある方はご登録をお願いいたします。</p>
+<h4 id="outline_1__3_2_2">1. PlayCanvasエディタから新規作成</h4>
+<p>「<a class="wp-editor-md-post-content-link" href="https://playcanvas.com/">PlayCanvas</a>」を利用してプロジェクトの新規作成をします。プロジェクト名は、お好きなプロジェクト名を入力してください。<br/>
+<a class="wp-editor-md-post-content-link" href="../wp-content/uploads/2022/04/wp_editor_md_0cc454c2dbeb774946db225e00d277c6.jpg"><img alt="" decoding="async" src="../wp-content/uploads/2022/04/wp_editor_md_0cc454c2dbeb774946db225e00d277c6.jpg"/></a></p>
+<h4 id="outline_1__3_2_3">2. 新規作成されたプロジェクト</h4>
+<p>新規作成されたプロジェクトはエディタ上で確認できます。作成した「Blank Project」では、このような空のシーンが構築されています。こちらのビジュアルエディタで開発を進めていきます。</p>
+<p><a class="wp-editor-md-post-content-link" href="../wp-content/uploads/2022/04/wp_editor_md_81ff4c5f983cee471aa35b0d38ff5050.jpg"><img alt="" decoding="async" src="../wp-content/uploads/2022/04/wp_editor_md_81ff4c5f983cee471aa35b0d38ff5050.jpg"/></a></p>
+<h4 id="outline_1__3_2_4">3. 起動</h4>
+<p><a class="wp-editor-md-post-content-link" href="https://playcanv.as/b/iu4UxaqU?overlay=false" title="現在のシーン">現在のシーン</a>はこのような状態です。PlayCanvasエディターから開発中のプロジェクトの起動ができます。初期状態で起動した結果がこちらとなります。初期シーンではこのようなキューブが１つ描画されております。</p>
+<p><a class="wp-editor-md-post-content-link" href="../wp-content/uploads/2022/04/wp_editor_md_85877fba3c3de12f2554adb75221a106.jpg"><img alt="" decoding="async" src="../wp-content/uploads/2022/04/wp_editor_md_85877fba3c3de12f2554adb75221a106.jpg"/></a></p>
+<h2 id="outline_1__4">1. 空のプロジェクトをVRに対応させる</h2>
+<p>空の状態プロジェクト（シーン）をVRに対応したシーンに変更していきます。</p>
+<h3 id="outline_1__4_1">PlayCanvasでVRのシーンを作成する手順</h3>
+<ol>
+<li>端末がVRに対応しているかを確認</li>
+<li>WebXR Device APIのメソッド実行してVRのシーンに入る</li>
+</ol>
+<p>今回は最低限のシーンの状態でVRに入ることのみを行いますが、通常であればこのタイミングで3Dモデルのインポートやマテリアル・テクスチャの設定などを行いシーンの構築を行います。</p>
+<h4 id="outline_1__4_1_1">1. カメラを選択</h4>
+<p>PlayCanvasのエディタからCameraを選択します。</p>
+<p><a class="wp-editor-md-post-content-link" href="../wp-content/uploads/2022/04/wp_editor_md_68a34b08ab12d0ed58c4e63f86a2406f.jpg"><img alt="" decoding="async" src="../wp-content/uploads/2022/04/wp_editor_md_68a34b08ab12d0ed58c4e63f86a2406f.jpg"/></a></p>
+<h4 id="outline_1__4_1_2">2. 「ADD COMPONENT」をクリックしコンポーネントを追加</h4>
+<p>カメラを選択するとエディタに「ADD COMPONENT」というボタンが表示されます。<br/>
+「ADD COMPONENT」をクリックし<code>SCRIPT</code>を追加します。</p>
+<p><a class="wp-editor-md-post-content-link" href="../wp-content/uploads/2022/04/wp_editor_md_809cf67e704ae8e1243c2763aa3a4cd3.jpg"><img alt="" decoding="async" src="../wp-content/uploads/2022/04/wp_editor_md_809cf67e704ae8e1243c2763aa3a4cd3.jpg"/></a></p>
+<h4 id="outline_1__4_1_3">3. スクリプトを追加</h4>
+<p>次に、エディタからスクリプト作成します。画像の入力欄に<code>vr-starter-kit</code>と入力してください。入力後エンターキーを押すことで「vr-starter-kit.js」というファイルが新規作成されます。</p>
+<p><a class="wp-editor-md-post-content-link" href="../wp-content/uploads/2022/04/wp_editor_md_0d66621bfcb6752a628473c111c8dff7.jpg"><img alt="" decoding="async" src="../wp-content/uploads/2022/04/wp_editor_md_0d66621bfcb6752a628473c111c8dff7.jpg"/></a></p>
+<h4 id="outline_1__4_1_4">4. コードエディタを起動</h4>
+<p>「vr-starter-kit.js」をエディター上でクリックしエディタを起動してください。</p>
+<p><a class="wp-editor-md-post-content-link" href="../wp-content/uploads/2022/04/wp_editor_md_4a126993f5b91689ecec9c07eeb159f0.jpg"><img alt="" decoding="async" src="../wp-content/uploads/2022/04/wp_editor_md_4a126993f5b91689ecec9c07eeb159f0.jpg"/></a></p>
+<p>PlayCanvasでWebXRに対応させるためコードエディタからこちらのスクリプトを追加します。</p>
+<h4 id="outline_1__4_1_5">5. VRに対応させるコードを追加</h4>
+<p>下記のコードをPlayCanvasのコードエディタに貼り付け、エディタ上で保存をしてください。</p>
+<pre><code class="language-javascript line-numbers">class VRStarterKit extends pc.ScriptType {
+  initialize() {
+    this.app.isSupported = this.app.xr.supported &amp;&amp; pc.XRTYPE_VR; // ① 起動時XRのサポートをしているか確認
+    if (!this.app.isSupported) return;
+    this.app.mouse.on(pc.EVENT_MOUSEDOWN, this.enterVr, this); // マウスがクリックされた際にenterVr関数を実行
+    if (this.app.touch) {
+      this.app.touch.on(pc.EVENT_TOUCHSTART, this.enterVr, this); // タッチ端末にてがタッチされた際にenterVr関数を実行
+    }
+  }
+  async enterVr() {
+    // ② カメラコンポーネントのstartXr実行しVRのシーンへ切り替える
+    this.entity.camera.startXr(pc.XRTYPE_VR, "local-floor", {
+      callback: (error) =&gt; {
+        if (error !== null) alert(error);
+      },
+    });
+  }
+}
+
+pc.registerScript(VRStarterKit);
+</code></pre>
+<h3 id="outline_1__4_2">プロジェクトを確認してみよう</h3>
+<p><img alt="" decoding="async" src="../wp-content/uploads/2022/04/output5.gif"/></p>
+<p><a class="wp-editor-md-post-content-link" href="https://playcanv.as/b/BGICx8N5/" title="デモ">デモURL</a><br/>
+実機がお手元にある方は実機でアクセスをしてみてください。<br/>
+また、実機がない場合はエミュレーターでも確認できます。</p>
+<h4 id="outline_1__4_2_1">エミュレーター（拡張機能）を利用を利用した確認方法</h4>
+<p>パソコンのChromeを利用している場合には確認の為に<a class="wp-editor-md-post-content-link" href="https://chrome.google.com/webstore/detail/webxr-api-emulator/mjddjgeghkdijejnciaefnkjmkafnnje">WebXR API Emulator</a>の拡張機能を入れる必要があります。拡張機能を入れた状態で確認をするとこのようにシーンが表示されるかと思います。エミュレーター（Oculus)の視点を移動させることでヘッドマウントディスプレイをかぶった際の動きでどのように動作するか確認できます。</p>
+<h4 id="outline_1__4_2_2">Android端末での見え方について</h4>
+<p><a class="wp-editor-md-post-content-link" href="../wp-content/uploads/2022/04/wp_editor_md_93ae2b99c884a28b54d886505bd9b548.jpg"><img alt="" decoding="async" src="../wp-content/uploads/2022/04/wp_editor_md_93ae2b99c884a28b54d886505bd9b548.jpg"/></a><br/>
+Androidで確認をするとこのような形でシーンを閲覧することができます。この状態で、「VRゴーグル」を使用することでVRのシーンを閲覧できます。</p>
+<h2 id="outline_1__5">追加したコードの解説</h2>
+<h4 id="outline_1__5_2_1">① 端末がVRに対応しているかを確認</h4>
+<p>今回のプロジェクトでは、<code>pc.app.xr.supported</code>と<code>pc.XRTYPE_VR</code>に対応しているかどうかを確認しています。<code>this.app.isSupported</code>の場合にその他のVR関係の処理を追加していきます。</p>
+<pre><code class="language-javascript line-numbers">this.app.isSupported = this.app.xr.supported &amp;&amp; pc.XRTYPE_VR; // 起動時XRのサポートをしているか確認
+    // WebXR(VR)のAPIに対応してる場合
+if (this.app.isSupported) {
+}
+</code></pre>
+<h4 id="outline_1__5_2_2">② カメラのstartXrメソッドを実行してVRのシーンに入る</h4>
+<p>カメラエンティティ内の<code>startXr</code>を利用してVRのシーンに入ります。このメソッドを実行するためには、事前にユーザーから入力が必要です。そのため次にUIを作成して、ユーザーがボタンをクリックしたらメソッドを実行するようにします。</p>
+<h4 id="outline_1__5_2_3">startXrメソッドについて</h4>
+<pre><code class="language-javascript line-numbers">startXr(type, spaceType, options) {
+   this.system.app.xr.start(this, type, spaceType, options);
+}
+</code></pre>
+<p>startXrでは実行するとブラウザの<code>navigator.xr.requestSession</code>を実行しており<code>type</code> / <code>spaceType</code> / <code>options</code>の3つの引数を与えることができます。</p>
+<table>
+<thead>
+<tr>
+<th>引数</th>
+<th>説明</th>
+<th>備考</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>type</td>
+<td>実行するXRセッションのタイプを指定します。VRの場合はXRTYPE_VRまたはXRTYPE_INLINEを渡して実行します。</td>
+<td>​<a class="wp-editor-md-post-content-link" href="https://developer.mozilla.org/ja/docs/Web/API/WebXR_Device_API/Startup_and_shutdown">WebXR セッションの起動と停止</a>​</td>
+</tr>
+<tr>
+<td>spaceType</td>
+<td>着席 / ルームスケールの指定をします。</td>
+<td>​<a class="wp-editor-md-post-content-link" href="https://developer.mozilla.org/ja/docs/Web/API/XRSession/requestReferenceSpace">XRReferenceSpaceType</a> / <a class="wp-editor-md-post-content-link" href="https://developer.playcanvas.com/ja/user-manual/xr/types-of-xr/">Types of XR experiences</a>​</td>
+</tr>
+<tr>
+<td>options</td>
+<td>オプション(コールバック等を設定できます)</td>
+<td>​<a class="wp-editor-md-post-content-link" href="https://github.com/playcanvas/engine/blob/d5bef0eed6b3d1f1c8970b6d33e089139d39773e/src/xr/xr-manager.js">xr-manager.js</a></td>
+</tr>
+</tbody>
+</table>
+<h4 id="outline_1__5_2_4">type</h4>
+<p>実行するXRセッションのタイプを指定します。VRの場合はXRTYPE_VRまたはXRTYPE_INLINEを渡して実行します。</p>
+<h4 id="outline_1__5_2_5">spaceType</h4>
+<p>この引数で渡す値によってVRの体験を変えることができます。今回のプロジェクトでは着席時の利用を想定している<code>local-floor</code>を設定しています。</p>
+<h4 id="outline_1__5_2_6">Optionsについて（コールバックの設定）</h4>
+<pre><code class="language-javascript line-numbers">// vr-starter-kit.js
+ {
+    callback: (error) =&gt; {
+      if (error !== null) alert(error);
+    },
+  }
+</code></pre>
+<p>XRのシーンに入るタイミングでオプションで設定しているcallback を呼ばれます。エラーが発生している場合にはerrorの値にnull以外が渡されます。</p>
+<p><img alt="" decoding="async" src="../wp-content/uploads/2022/04/%E3%82%B9%E3%82%AF%E3%83%AA%E3%83%BC%E3%83%B3%E3%82%B7%E3%83%A7%E3%83%83%E3%83%88-2022-02-25-11.07.37-1.png"/></p>
+<p>今回はそのタイミングでエラーがある場合にはアラートを出しています。</p>
+<h4 id="outline_1__5_2_7">その他、PlayCanvasのスクリプティングについて</h4>
+<p>JavaScriptで記述することができます。詳しくは<a class="wp-editor-md-post-content-link" href="https://developer.playcanvas.com/ja/user-manual/scripting/anatomy/">スクリプトの構造</a>をご覧ください。</p>
+<h2 id="outline_1__6">2. Meta Questのコントローラーに対応させる</h2>
+<h3 id="outline_1__6_1">コントローラーへの対応</h3>
+<p>コントローラーを持たないWebXRの端末への対応はできました。Meta Questのコントローラーのへの対応をします。<code>vr-starter-kit.js</code>のコードを書き換えて実装します。</p>
+<h4 id="outline_1__6_1_1">1. コードを書き換える</h4>
+<p>先程と同様にコードエディタを起動して<code>vr-starter-kit.js</code>のコードを書き換えます。<br/>
+<a class="wp-editor-md-post-content-link" href="../wp-content/uploads/2022/04/wp_editor_md_91f5090e4d31b459cbf64c9ccea15137.jpg"><img alt="" decoding="async" src="../wp-content/uploads/2022/04/wp_editor_md_91f5090e4d31b459cbf64c9ccea15137.jpg"/></a></p>
+<h4 id="outline_1__6_1_2">2. vr-starter-kit.jsを書き換える</h4>
+<pre><code class="language-javascript line-numbers">class VRStarterKit extends pc.ScriptType {
+  initialize() {
+    this.app.isSupported = this.app.xr.supported &amp;&amp; pc.XRTYPE_VR;
+    if (!this.app.isSupported) return;
+    this.app.mouse.on(pc.EVENT_MOUSEDOWN, this.enterVr, this); 
+    if (this.app.touch) {
+      this.app.touch.on(pc.EVENT_TOUCHSTART, this.enterVr, this);
+    }
+    this.player = new pc.Entity("player");
+    this.entity.parent.addChild(this.player);
+
+    this.controllers = []; 
+    this.app.xr.input.on("add", this.createController, this);
+  }
+
+  async enterVr() {
+    this.entity.reparent(this.player);
+    this.entity.camera.startXr(pc.XRTYPE_VR, "local-floor", {
+      callback: (error) =&gt; {
+        if (error !== null) alert(error);
+      },
+    });
+  }
+
+  // ① コントローラーをVRシーンに追加
+  createController(inputSource) {
+    // コントローラー用のエンティティを作成
+    const controller = new pc.Entity();
+    controller.addComponent("render", { type: "sphere" });
+    controller.setLocalScale(0.25, 0.25, 0.25);
+    controller.setPosition(0, 0, 0);
+    this.player.addChild(controller);
+
+    // コントローラーの情報を登録
+    controller.inputSource = inputSource;
+    this.controllers.push(controller);
+
+    // コントローラー削除の処理
+    inputSource.on("remove", () =&gt; {
+      // コントローラー削除された際の処理を追加
+      this.controllers.splice(this.controllers.indexOf(controller), 1);
+      controller.destroy();
+    });
+  }
+
+  // ② コントローラーの位置を同期
+  update() {
+    for (let i = 0; i &lt; this.controllers.length; i++) {
+      const inputSource = this.controllers[i].inputSource;
+      if (inputSource.grip) {
+        this.controllers[i].setLocalPosition(inputSource.getLocalPosition()); // コントローラーの位置を合わせる
+      }
+    }
+  }
+}
+
+pc.registerScript(VRStarterKit);
+
+</code></pre>
+<h3 id="outline_1__6_2">追加したコードの解説</h3>
+<ol>
+<li>コントローラーをVRシーンに追加</li>
+<li>コントローラーの位置を同期</li>
+</ol>
+<p>こちらの２つの処理を追加しました。</p>
+<h4 id="outline_1__6_2_1">① コントローラーをVRシーンへ追加</h4>
+<p>コントローラーが追加された場合にVRシーンに配置する処理を追加しています。コントローラーの存在しないAndroid端末などではコントローラーは追加されません。</p>
+<h5 id="outline_1__6_2_1_1">コントローラーの追加を検知</h5>
+<pre><code class="language-javascript line-numbers">this.app.xr.input.on("add", this.createController, this);
+</code></pre>
+<h5 id="outline_1__6_2_1_2">コントローラーをVRシーンに配置</h5>
+<pre><code class="language-javascript line-numbers">const controller = new pc.Entity();
+controller.addComponent("render", { type: "sphere" });
+controller.setLocalScale(0.25, 0.25, 0.25);
+controller.setPosition(0, 0, 0);
+this.player.addChild(controller);
+</code></pre>
+<p>プリミティブな形状の球体(<code>shpere</code>)を追加し、コントローラーと１対１で対応させます。</p>
+<h4 id="outline_1__6_2_2">② コントローラーの位置を同期</h4>
+<h5 id="outline_1__6_2_2_1">毎フレーム位置を同期</h5>
+<pre><code class="language-javascript line-numbers"> this.controllers[i].setLocalPosition(inputSource.getLocalPosition()); // コントローラーの位置を合わせる
+</code></pre>
+<p>PlayCanvasのスクリプトでは<code>update</code>内に記述することで毎フレーム呼び出すことができます。このタイミングで接続されているコントローラーを位置を同期します。</p>
+<h3 id="outline_1__6_3">動作の確認（コントローラーへの対応）</h3>
+<p><img alt="" decoding="async" src="../wp-content/uploads/2022/04/output56.gif"/></p>
+<p><a class="wp-editor-md-post-content-link" href="https://playcanv.as/b/4TUSBTv4/" title="デモURL">デモURL</a></p>
+<p>この状態で動作を確認してみます。エミュレーターでもコントローラーがありますので、そちらを利用してみると、VRのシーン上でコントローラーが同期されていることがわかります。</p>
+<h2 id="outline_1__7">3. ジョイスティックでの視点移動を追加する</h2>
+<p>最後に、コントロールのジョイスティックを使った視点移動を実装します。<br/>
+この章を実装することでヘッドマウントディスプレイを被りながら両手にコントローラーを持った状態でシーンに入ることで自由にVRシーンを内を移動できるようになります。</p>
+<h4 id="outline_1__7_3_1">1. コードを書き換える</h4>
+<p><img alt="" decoding="async" src="../wp-content/uploads/2022/04/ab-1024x321.png"/></p>
+<p><code>vr-starter-kit.js</code>内のコードを<code>update</code>を一部コードに書き換えます。</p>
+<pre><code class="language-javascript line-numbers">update() {
+  for (let i = 0; i &lt; this.controllers.length; i++) {
+    const inputSource = this.controllers[i].inputSource;
+    if (inputSource.grip) {
+      this.controllers[i].setLocalPosition(inputSource.getLocalPosition()); // コントローラーの位置を合わせる
+      // ①追加部分 ここから
+      if (inputSource.handedness === pc.XRHAND_LEFT) {
+        this.player.translateLocal(0, 0, inputSource.gamepad.axes[3] * 0.1);
+      } else if (inputSource.handedness === pc.XRHAND_RIGHT) {
+        this.player.rotateLocal(0, -inputSource.gamepad.axes[2] * 0.75, 0);
+        // 追加部分 ここまで
+      }
+    }
+  }
+}
+
+</code></pre>
+<h3 id="outline_1__7_4">追加したコードの解説</h3>
+<ol>
+<li>ジョイスティック（コントローラー）の入力について</li>
+<li>左のジョイスティックで移動</li>
+<li>右のジョイスティック操作で回転</li>
+</ol>
+<h4 id="outline_1__7_4_1">① ジョイスティック（コントローラー）の入力について</h4>
+<p>左右のコントローラーの判定は<code>inputSource.handedness</code>のプロパティから確認できます。</p>
+<p>ジョイスティックの値は<code>inputSource.gamepad.axes</code>としてアクセスできます。押し込んだ強さによって<code>-1 ~ 1</code>の値が取得できます。</p>
+<p><img alt="" decoding="async" src="../wp-content/uploads/2022/04/Group-4.png"/></p>
+<p>ブラウザ上でコントローラー挙動が確認出来る便利なサイト<a class="wp-editor-md-post-content-link" href="https://immersive-web.github.io/webxr-input-profiles/packages/viewer/dist/index.html" title="WebXR Input Profile Viewer">WebXR Input Profile Viewer</a>もありますのでMeta Quest以外に対応する場合にはこちらを確認してください。</p>
+<h4 id="outline_1__7_4_2">② 左手の処理（移動）</h4>
+<p>左手の処理は移動となります。左のジョイスティックが前に押された場合に、PlayCanvasのエンティティのメソッド(<a class="wp-editor-md-post-content-link" href="https://developer.playcanvas.com/api/pc.Entity.html#translateLocal" title="translateLocal">translateLocal</a>)を利用して前後に移動するようにしています。</p>
+<pre><code class="language-javascript line-numbers">this.player.translateLocal(0, 0, inputSource.gamepad.axes[3] * 0.1);
+</code></pre>
+<h4 id="outline_1__7_4_3">③ 右手の処理（回転）</h4>
+<p>右手の処理は回転となります。(<a class="wp-editor-md-post-content-link" href="https://developer.playcanvas.com/api/pc.Entity.html#rotateLocal" title="rotatelocal">rotatelocal</a>)を実行してキャラクターの視点を変えます。</p>
+<pre><code class="language-javascript line-numbers"> this.player.rotateLocal(0, -inputSource.gamepad.axes[2] * 0.75, 0);
+</code></pre>
+<h3 id="outline_1__7_5">動作の確認（ジョイスティックへの対応）</h3>
+<p><img alt="" decoding="async" src="../wp-content/uploads/2022/04/output-1.gif"/></p>
+<p><a class="wp-editor-md-post-content-link" href='https://playcanv.as/p/v51MjQwp/?overlay=false,"デモURL"'>デモURL</a></p>
+<p>これでMeta Questで動く下VRのシーンを作成する事ができました。このような流れでWebXR Device APIとWebGLのライブラリと組み合わせることでVRのシーンを作ることができました。</p>
+<p>作成したプロジェクトはAndroid、Oculus Browser、PC + ヘッドマウントディスプレイ（Steam VR）で遊ぶことができます。</p>
+<h2 id="outline_1__8">あとがき</h2>
+<p>今回はWebXRのプロジェクトを作成してみました。PlayCanvasなどWebGLのライブラリでは3Dモデルのインポート機能などもありますので、こちらを拡張をしていただくことで自分の好きなVRのシーンが構築できるかと思います。</p>
+<p>なにかありましたら<a class="wp-editor-md-post-content-link" href="https://twitter.com/mxcn3" title="@mxcn3">@mxcn3</a>へお願いします。</p>
+</section>
+<aside class="social-bottom"><ul class="socialList socialList-type02">
+<li class="socialList__item"><a class="socialList__link icon-facebook" href="http://www.facebook.com/sharer.php?u=https%3A%2F%2Ftech.gmogshd.com%2Fwebxr-meta-quest2%2F&amp;t=%E3%80%90WebXR%E3%80%91WebXR+Device+API%E3%82%92%E4%BD%BF%E3%81%A3%E3%81%A6Meta+Quest%E3%81%AE%E3%83%96%E3%83%A9%E3%82%A6%E3%82%B6%E3%81%A7%E5%8B%95%E3%81%8F%E7%A9%BA%E9%96%93%E3%82%92%E4%BD%9C%E3%81%A3%E3%81%A6%E3%81%BF%E3%82%88%E3%81%86%EF%BC%81%E3%80%90PlayCanvas%E3%80%91" target="_blank" title="Facebook"></a></li><li class="socialList__item"><a class="socialList__link icon-twitter" href="http://twitter.com/intent/tweet?text=%E3%80%90WebXR%E3%80%91WebXR+Device+API%E3%82%92%E4%BD%BF%E3%81%A3%E3%81%A6Meta+Quest%E3%81%AE%E3%83%96%E3%83%A9%E3%82%A6%E3%82%B6%E3%81%A7%E5%8B%95%E3%81%8F%E7%A9%BA%E9%96%93%E3%82%92%E4%BD%9C%E3%81%A3%E3%81%A6%E3%81%BF%E3%82%88%E3%81%86%EF%BC%81%E3%80%90PlayCanvas%E3%80%91&amp;https%3A%2F%2Ftech.gmogshd.com%2Fwebxr-meta-quest2%2F&amp;url=https%3A%2F%2Ftech.gmogshd.com%2Fwebxr-meta-quest2%2F" target="_blank" title="Twitter"></a></li></ul>
+</aside>
+</div>
+<!--/postContents-->
+<!-- 記事下CTA -->
+<div class="content postCta postcta-bg">
+</div>
+<!-- /記事下CTA -->
+<!-- Prev Next記事 -->
+<ul class="prevNext">
+<li class="prevNext__item prevNext__item-prev">
+<div class="eyecatch">
+<div class="prevNext__pop">前の記事</div>
+<a class="eyecatch__link" href="../self-sovereign-identity-ssi-uc2/">
+<img alt="Self Sovereign Identity (SSI)のユースケース その２" height="220" src="../wp-content/uploads/2022/03/identity-image-375x220.png" width="375"/>
+<div class="prevNext__title">
+<span class="icon-clock">2022-03-11</span>
+<h3 class="heading heading-secondary">Self Sovereign Identity (SSI)のユースケース その２</h3>
+</div>
+</a>
+</div>
+</li>
+<li class="prevNext__item prevNext__item-next">
+<div class="eyecatch">
+<div class="prevNext__pop">次の記事</div>
+<a class="eyecatch__link" href="../try-aca-py-new-modes/">
+<img alt="【Hyperledger Aries】Aries Cloud Agent – PythonにおけるMultitenant/Endorse機能を試す" height="249" src="../wp-content/uploads/2021/08/Aries2-375x249.jpg" width="375"/>
+<div class="prevNext__title">
+<span class="icon-clock">2022-05-09</span>
+<h3 class="heading heading-secondary">【Hyperledger Aries】Aries Cloud Agent – PythonにおけるMultitenant/Endorse機能を試す</h3>
+</div>
+</a>
+</div>
+</li>
+</ul>
+<!-- /Prev Next記事 -->
+<aside class="related"><h2 class="heading heading-sub">関連する記事</h2><ul class="related__list">
+<!-- 関連記事 -->
+<li class="related__item">
+<div class="eyecatch">
+<span class="eyecatch__cat cc-bg84"><a href="../category/3dcg/">3DCG</a></span> <a class="eyecatch__link" href="../3d%E3%83%97%E3%83%AA%E3%83%B3%E3%82%BF%E3%83%BC%E3%81%A7meta-quest-3%E3%82%B3%E3%83%B3%E3%83%88%E3%83%AD%E3%83%BC%E3%83%A9%E3%83%BC%E3%81%AE%E3%82%AC%E3%82%B8%E3%82%A7%E3%83%83%E3%83%88%E3%82%92/">
+<img alt="3DプリンターでMeta Quest 3コントローラーのガジェットを作ってみた" height="252" src="../wp-content/uploads/2025/02/%E3%82%B5%E3%83%A0%E3%83%8D%E3%82%A4%E3%83%AB01-375x252.png" width="375"/>
+</a>
+</div>
+<div class="archive__contents">
+<h3 class="heading heading-secondary">
+<a href="../3d%E3%83%97%E3%83%AA%E3%83%B3%E3%82%BF%E3%83%BC%E3%81%A7meta-quest-3%E3%82%B3%E3%83%B3%E3%83%88%E3%83%AD%E3%83%BC%E3%83%A9%E3%83%BC%E3%81%AE%E3%82%AC%E3%82%B8%E3%82%A7%E3%83%83%E3%83%88%E3%82%92/">3DプリンターでMeta Quest 3コントローラーのガジェットを作ってみた</a>
+</h3>
+</div>
+</li>
+<!-- /関連記事 -->
+<!-- 関連記事 -->
+<li class="related__item">
+<div class="eyecatch">
+<span class="eyecatch__cat cc-bg84"><a href="../category/3dcg/">3DCG</a></span> <a class="eyecatch__link" href="../%E7%94%BB%E5%83%8F%E7%94%9F%E6%88%90-%E8%83%8C%E6%99%AF%E9%99%A4%E5%8E%BB-3d%E3%83%A1%E3%83%83%E3%82%B7%E3%83%A5%E7%94%9F%E6%88%90%E3%81%BE%E3%81%A7%E3%82%92%E4%B8%80%E6%B0%97%E9%80%9A%E8%B2%AB/">
+<img alt="画像生成/背景除去/3Dメッシュ生成までを一気通貫で行えるツールを作ってみた" height="338" src="../wp-content/uploads/2026/05/%E3%82%B9%E3%82%AF%E3%83%AA%E3%83%BC%E3%83%B3%E3%82%B7%E3%83%A7%E3%83%83%E3%83%88-2026-05-13-231545-375x338.png" width="375"/>
+</a>
+</div>
+<div class="archive__contents">
+<h3 class="heading heading-secondary">
+<a href="../%E7%94%BB%E5%83%8F%E7%94%9F%E6%88%90-%E8%83%8C%E6%99%AF%E9%99%A4%E5%8E%BB-3d%E3%83%A1%E3%83%83%E3%82%B7%E3%83%A5%E7%94%9F%E6%88%90%E3%81%BE%E3%81%A7%E3%82%92%E4%B8%80%E6%B0%97%E9%80%9A%E8%B2%AB/">画像生成/背景除去/3Dメッシュ生成までを一気通貫で行えるツールを作ってみた</a>
+</h3>
+</div>
+</li>
+<!-- /関連記事 -->
+<!-- 関連記事 -->
+<li class="related__item">
+<div class="eyecatch">
+<span class="eyecatch__cat cc-bg84"><a href="../category/3dcg/">3DCG</a></span> <a class="eyecatch__link" href="../playcanvas-lidar-scanner/">
+<img alt="iPhoneのLiDARスキャナとPlayCanvasを使って、手軽に3Dモデルを作ってブラウザで動かしてみた。" height="179" src="../wp-content/uploads/2020/12/%E3%82%B9%E3%82%AF%E3%83%AA%E3%83%BC%E3%83%B3%E3%82%B7%E3%83%A7%E3%83%83%E3%83%88-2020-12-15-18.53.55-375x179.png" width="375"/>
+</a>
+</div>
+<div class="archive__contents">
+<h3 class="heading heading-secondary">
+<a href="../playcanvas-lidar-scanner/">iPhoneのLiDARスキャナとPlayCanvasを使って、手軽に3Dモデルを作ってブラウザで動かしてみた。</a>
+</h3>
+</div>
+</li>
+<!-- /関連記事 -->
+</ul></aside>
+<!-- コメント -->
+
+<!-- /コメント -->
+<!-- PVカウンター -->
+<!-- /PVカウンター -->
+</div>
+</main>
+<!--/l-main-->
+</div>
+<!--/l-wrapper-->
+<!-- schema -->
+
+<!-- /schema -->
+<!--l-footerTop-->
+<div class="l-footerTop">
+</div>
+<!--/l-footerTop-->
+<!--l-footer-->
+<footer class="l-footer">
+<div class="wider">
+<!--bottomFooter-->
+<div class="bottomFooter">
+<div class="container">
+<div class="bottomFooter__copyright">
+<div class="gmo-security-footer">
+<div class="gmo-security-footer__inner">
+<div class="logo-gmogshd">
+<a href="https://www.gmogshd.com/" rel="noopener noreferrer" target="_blank" title="GMOグローバルサイン・ホールディングス株式会社ウェブサイト">
+<img alt="GSHD Logo" src="../wp-content/uploads/2025/03/gshd_logo.png" width="287"/>
+</a>
+</div>
+<div class="sns-icons">
+<ul></ul>
+</div>
+</div>
+<div id="gmosecuritytag_parent"></div>
+</div>
+<div class="footer" style="justify-content: space-between;align-items: center;width: 100%;padding: 10px">
+<div style="flex: 1;justify-content: flex-end">
+<div id="ss_gmo_globalsign_secured_site_seal" style="width:100px;height:50px">
+
+</div>
+<span id="csi_siteseal_tag" style="margin: 0px 10px">
+<a id="csi_siteseal_profile_link">
+
+</a>
+</span>
+</div>
+</div>
+</div>
+</div>
+<a class="bottomFooter__topBtn" href="#top" id="bottomFooter__topBtn"></a>
+</div>
+<!--/bottomFooter-->
+</div>
+</footer>
+<!-- /l-footer -->
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- Global site tag (gtag.js) - Google Analytics -->
+
+
+<!--- GlobalSign SiteSeal --->
+
+<!--- gmo-cybersecurity SiteSeal --->
+
+<!-- GMOグループヘッダー -->
+
+<!-- GMOグループフッター -->
+
+<!-- Security Footer -->
+
+
+</body>
+</html>

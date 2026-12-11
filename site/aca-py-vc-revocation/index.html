@@ -1,0 +1,1723 @@
+
+<!DOCTYPE html>
+
+<html class="t-html t-middle" lang="ja" prefix="og: http://ogp.me/ns#">
+<head prefix="og: http://ogp.me/ns# fb: http://ogp.me/ns/fb# article: http://ogp.me/ns/article#">
+<meta charset="utf-8"/>
+<title>【Hyperledger Indy/Aries】ACA-PyでVerifiable Credentialを失効させる | One Tech Blog</title>
+
+
+
+
+
+<style id="wp-img-auto-sizes-contain-inline-css">
+img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
+/*# sourceURL=wp-img-auto-sizes-contain-inline-css */
+</style>
+<link href="../wp-includes/css/dashicons.min.css" id="dashicons-css" media="all" rel="stylesheet"/>
+<link href="../wp-includes/js/thickbox/thickbox.css" id="thickbox-css" media="all" rel="stylesheet"/>
+<style id="wp-block-library-inline-css">
+:root{--wp-block-synced-color:#7a00df;--wp-block-synced-color--rgb:122,0,223;--wp-bound-block-color:var(--wp-block-synced-color);--wp-editor-canvas-background:#ddd;--wp-admin-theme-color:#007cba;--wp-admin-theme-color--rgb:0,124,186;--wp-admin-theme-color-darker-10:#006ba1;--wp-admin-theme-color-darker-10--rgb:0,107,160.5;--wp-admin-theme-color-darker-20:#005a87;--wp-admin-theme-color-darker-20--rgb:0,90,135;--wp-admin-border-width-focus:2px}@media (min-resolution:192dpi){:root{--wp-admin-border-width-focus:1.5px}}.wp-element-button{cursor:pointer}:root .has-very-light-gray-background-color{background-color:#eee}:root .has-very-dark-gray-background-color{background-color:#313131}:root .has-very-light-gray-color{color:#eee}:root .has-very-dark-gray-color{color:#313131}:root .has-vivid-green-cyan-to-vivid-cyan-blue-gradient-background{background:linear-gradient(135deg,#00d084,#0693e3)}:root .has-purple-crush-gradient-background{background:linear-gradient(135deg,#34e2e4,#4721fb 50%,#ab1dfe)}:root .has-hazy-dawn-gradient-background{background:linear-gradient(135deg,#faaca8,#dad0ec)}:root .has-subdued-olive-gradient-background{background:linear-gradient(135deg,#fafae1,#67a671)}:root .has-atomic-cream-gradient-background{background:linear-gradient(135deg,#fdd79a,#004a59)}:root .has-nightshade-gradient-background{background:linear-gradient(135deg,#330968,#31cdcf)}:root .has-midnight-gradient-background{background:linear-gradient(135deg,#020381,#2874fc)}:root{--wp--preset--font-size--normal:16px;--wp--preset--font-size--huge:42px}.has-regular-font-size{font-size:1em}.has-larger-font-size{font-size:2.625em}.has-normal-font-size{font-size:var(--wp--preset--font-size--normal)}.has-huge-font-size{font-size:var(--wp--preset--font-size--huge)}:root .has-text-align-center{text-align:center}:root .has-text-align-left{text-align:left}:root .has-text-align-right{text-align:right}.has-fit-text{white-space:nowrap!important}#end-resizable-editor-section{display:none}.aligncenter{clear:both}.items-justified-left{justify-content:flex-start}.items-justified-center{justify-content:center}.items-justified-right{justify-content:flex-end}.items-justified-space-between{justify-content:space-between}.screen-reader-text{word-wrap:normal!important;border:0;clip-path:inset(50%);height:1px;margin:-1px;overflow:hidden;padding:0;position:absolute;width:1px;word-break:normal!important}.screen-reader-text:focus{background-color:#ddd;clip-path:none;color:#444;display:block;font-size:1em;height:auto;left:5px;line-height:normal;padding:15px 23px 14px;text-decoration:none;top:5px;width:auto;z-index:100000}html :where(.has-border-color){border-style:solid}html :where([style^=border-color],[style*=";border-color"],[style*="; border-color"]){border-style:solid}html :where([style^=border-top-color],[style*=";border-top-color"],[style*="; border-top-color"]){border-top-style:solid}html :where([style^=border-right-color],[style*=";border-right-color"],[style*="; border-right-color"]){border-right-style:solid}html :where([style^=border-bottom-color],[style*=";border-bottom-color"],[style*="; border-bottom-color"]){border-bottom-style:solid}html :where([style^=border-left-color],[style*=";border-left-color"],[style*="; border-left-color"]){border-left-style:solid}html :where([style^=border-width],[style*=";border-width"],[style*="; border-width"]){border-style:solid}html :where([style^=border-top-width],[style*=";border-top-width"],[style*="; border-top-width"]){border-top-style:solid}html :where([style^=border-right-width],[style*=";border-right-width"],[style*="; border-right-width"]){border-right-style:solid}html :where([style^=border-bottom-width],[style*=";border-bottom-width"],[style*="; border-bottom-width"]){border-bottom-style:solid}html :where([style^=border-left-width],[style*=";border-left-width"],[style*="; border-left-width"]){border-left-style:solid}html :where(img[class*=wp-image-]){height:auto;max-width:100%}:where(figure){margin:0 0 1em}html :where(.is-position-sticky){--wp-admin--admin-bar--position-offset:var(--wp-admin--admin-bar--height,0px)}@media screen and (max-width:600px){html :where(.is-position-sticky){--wp-admin--admin-bar--position-offset:0px}}
+
+/*# sourceURL=/wp-includes/css/dist/block-library/common.min.css */
+</style>
+<style id="classic-theme-styles-inline-css">
+/*! This file is auto-generated */
+.wp-block-button__link{color:#fff;background-color:#32373c;border-radius:9999px;box-shadow:none;text-decoration:none;padding:calc(.667em + 2px) calc(1.333em + 2px);font-size:1.125em}.wp-block-file__button{background:#32373c;color:#fff;text-decoration:none}
+/*# sourceURL=/wp-includes/css/classic-themes.min.css */
+</style>
+<style id="global-styles-inline-css">
+:root{--wp--preset--aspect-ratio--square: 1;--wp--preset--aspect-ratio--4-3: 4/3;--wp--preset--aspect-ratio--3-4: 3/4;--wp--preset--aspect-ratio--3-2: 3/2;--wp--preset--aspect-ratio--2-3: 2/3;--wp--preset--aspect-ratio--16-9: 16/9;--wp--preset--aspect-ratio--9-16: 9/16;--wp--preset--color--black: #000000;--wp--preset--color--cyan-bluish-gray: #abb8c3;--wp--preset--color--white: #ffffff;--wp--preset--color--pale-pink: #f78da7;--wp--preset--color--vivid-red: #cf2e2e;--wp--preset--color--luminous-vivid-orange: #ff6900;--wp--preset--color--luminous-vivid-amber: #fcb900;--wp--preset--color--light-green-cyan: #7bdcb5;--wp--preset--color--vivid-green-cyan: #00d084;--wp--preset--color--pale-cyan-blue: #8ed1fc;--wp--preset--color--vivid-cyan-blue: #0693e3;--wp--preset--color--vivid-purple: #9b51e0;--wp--preset--gradient--vivid-cyan-blue-to-vivid-purple: linear-gradient(135deg,rgb(6,147,227) 0%,rgb(155,81,224) 100%);--wp--preset--gradient--light-green-cyan-to-vivid-green-cyan: linear-gradient(135deg,rgb(122,220,180) 0%,rgb(0,208,130) 100%);--wp--preset--gradient--luminous-vivid-amber-to-luminous-vivid-orange: linear-gradient(135deg,rgb(252,185,0) 0%,rgb(255,105,0) 100%);--wp--preset--gradient--luminous-vivid-orange-to-vivid-red: linear-gradient(135deg,rgb(255,105,0) 0%,rgb(207,46,46) 100%);--wp--preset--gradient--very-light-gray-to-cyan-bluish-gray: linear-gradient(135deg,rgb(238,238,238) 0%,rgb(169,184,195) 100%);--wp--preset--gradient--cool-to-warm-spectrum: linear-gradient(135deg,rgb(74,234,220) 0%,rgb(151,120,209) 20%,rgb(207,42,186) 40%,rgb(238,44,130) 60%,rgb(251,105,98) 80%,rgb(254,248,76) 100%);--wp--preset--gradient--blush-light-purple: linear-gradient(135deg,rgb(255,206,236) 0%,rgb(152,150,240) 100%);--wp--preset--gradient--blush-bordeaux: linear-gradient(135deg,rgb(254,205,165) 0%,rgb(254,45,45) 50%,rgb(107,0,62) 100%);--wp--preset--gradient--luminous-dusk: linear-gradient(135deg,rgb(255,203,112) 0%,rgb(199,81,192) 50%,rgb(65,88,208) 100%);--wp--preset--gradient--pale-ocean: linear-gradient(135deg,rgb(255,245,203) 0%,rgb(182,227,212) 50%,rgb(51,167,181) 100%);--wp--preset--gradient--electric-grass: linear-gradient(135deg,rgb(202,248,128) 0%,rgb(113,206,126) 100%);--wp--preset--gradient--midnight: linear-gradient(135deg,rgb(2,3,129) 0%,rgb(40,116,252) 100%);--wp--preset--font-size--small: 13px;--wp--preset--font-size--medium: 20px;--wp--preset--font-size--large: 36px;--wp--preset--font-size--x-large: 42px;--wp--preset--spacing--20: 0.44rem;--wp--preset--spacing--30: 0.67rem;--wp--preset--spacing--40: 1rem;--wp--preset--spacing--50: 1.5rem;--wp--preset--spacing--60: 2.25rem;--wp--preset--spacing--70: 3.38rem;--wp--preset--spacing--80: 5.06rem;--wp--preset--shadow--natural: 6px 6px 9px rgba(0, 0, 0, 0.2);--wp--preset--shadow--deep: 12px 12px 50px rgba(0, 0, 0, 0.4);--wp--preset--shadow--sharp: 6px 6px 0px rgba(0, 0, 0, 0.2);--wp--preset--shadow--outlined: 6px 6px 0px -3px rgb(255, 255, 255), 6px 6px rgb(0, 0, 0);--wp--preset--shadow--crisp: 6px 6px 0px rgb(0, 0, 0);}.wp-block-button{--wp--preset--dimension--25: 25%;--wp--preset--dimension--50: 50%;--wp--preset--dimension--75: 75%;--wp--preset--dimension--100: 100%;}:where(body) { margin: 0; }:where(.is-layout-flex){gap: 0.5em;}:where(.is-layout-grid){gap: 0.5em;}body .is-layout-flex{display: flex;}.is-layout-flex{flex-wrap: wrap;align-items: center;}.is-layout-flex > :is(*, div){margin: 0;}body .is-layout-grid{display: grid;}.is-layout-grid > :is(*, div){margin: 0;}body{padding-top: 0px;padding-right: 0px;padding-bottom: 0px;padding-left: 0px;}:root :where(.wp-element-button, .wp-block-button__link){background-color: #32373c;border-width: 0;color: #fff;font-family: inherit;font-size: inherit;font-style: inherit;font-weight: inherit;letter-spacing: inherit;line-height: inherit;padding-top: calc(0.667em + 2px);padding-right: calc(1.333em + 2px);padding-bottom: calc(0.667em + 2px);padding-left: calc(1.333em + 2px);text-decoration: none;text-transform: inherit;}.has-black-color{color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-color{color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-color{color: var(--wp--preset--color--white) !important;}.has-pale-pink-color{color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-color{color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-color{color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-color{color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-color{color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-color{color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-color{color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-color{color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-color{color: var(--wp--preset--color--vivid-purple) !important;}.has-black-background-color{background-color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-background-color{background-color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-background-color{background-color: var(--wp--preset--color--white) !important;}.has-pale-pink-background-color{background-color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-background-color{background-color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-background-color{background-color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-background-color{background-color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-background-color{background-color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-background-color{background-color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-background-color{background-color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-background-color{background-color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-background-color{background-color: var(--wp--preset--color--vivid-purple) !important;}.has-black-border-color{border-color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-border-color{border-color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-border-color{border-color: var(--wp--preset--color--white) !important;}.has-pale-pink-border-color{border-color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-border-color{border-color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-border-color{border-color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-border-color{border-color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-border-color{border-color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-border-color{border-color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-border-color{border-color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-border-color{border-color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-border-color{border-color: var(--wp--preset--color--vivid-purple) !important;}.has-vivid-cyan-blue-to-vivid-purple-gradient-background{background: var(--wp--preset--gradient--vivid-cyan-blue-to-vivid-purple) !important;}.has-light-green-cyan-to-vivid-green-cyan-gradient-background{background: var(--wp--preset--gradient--light-green-cyan-to-vivid-green-cyan) !important;}.has-luminous-vivid-amber-to-luminous-vivid-orange-gradient-background{background: var(--wp--preset--gradient--luminous-vivid-amber-to-luminous-vivid-orange) !important;}.has-luminous-vivid-orange-to-vivid-red-gradient-background{background: var(--wp--preset--gradient--luminous-vivid-orange-to-vivid-red) !important;}.has-very-light-gray-to-cyan-bluish-gray-gradient-background{background: var(--wp--preset--gradient--very-light-gray-to-cyan-bluish-gray) !important;}.has-cool-to-warm-spectrum-gradient-background{background: var(--wp--preset--gradient--cool-to-warm-spectrum) !important;}.has-blush-light-purple-gradient-background{background: var(--wp--preset--gradient--blush-light-purple) !important;}.has-blush-bordeaux-gradient-background{background: var(--wp--preset--gradient--blush-bordeaux) !important;}.has-luminous-dusk-gradient-background{background: var(--wp--preset--gradient--luminous-dusk) !important;}.has-pale-ocean-gradient-background{background: var(--wp--preset--gradient--pale-ocean) !important;}.has-electric-grass-gradient-background{background: var(--wp--preset--gradient--electric-grass) !important;}.has-midnight-gradient-background{background: var(--wp--preset--gradient--midnight) !important;}.has-small-font-size{font-size: var(--wp--preset--font-size--small) !important;}.has-medium-font-size{font-size: var(--wp--preset--font-size--medium) !important;}.has-large-font-size{font-size: var(--wp--preset--font-size--large) !important;}.has-x-large-font-size{font-size: var(--wp--preset--font-size--x-large) !important;}
+/*# sourceURL=global-styles-inline-css */
+</style>
+
+
+<!-- Google タグ (gtag.js) スニペット (Site Kit が追加) -->
+<!-- Google アナリティクス スニペット (Site Kit が追加) -->
+
+
+
+
+
+
+<link href="../wp-content/themes/the-thor/style.min.css" rel="stylesheet"/>
+
+
+
+<meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
+<style>
+.widget.widget_nav_menu ul.menu{border-color: rgba(65,166,222,0.15);}.widget.widget_nav_menu ul.menu li{border-color: rgba(65,166,222,0.75);}.widget.widget_nav_menu ul.menu .sub-menu li{border-color: rgba(65,166,222,0.15);}.widget.widget_nav_menu ul.menu .sub-menu li .sub-menu li:first-child{border-color: rgba(65,166,222,0.15);}.widget.widget_nav_menu ul.menu li a:hover{background-color: rgba(65,166,222,0.75);}.widget.widget_nav_menu ul.menu .current-menu-item > a{background-color: rgba(65,166,222,0.75);}.widget.widget_nav_menu ul.menu li .sub-menu li a:before {color:#41a6de;}.widget.widget_nav_menu ul.menu li a{background-color:#41a6de;}.widget.widget_nav_menu ul.menu .sub-menu a:hover{color:#41a6de;}.widget.widget_nav_menu ul.menu .sub-menu .current-menu-item a{color:#41a6de;}.widget.widget_categories ul{border-color: rgba(65,166,222,0.15);}.widget.widget_categories ul li{border-color: rgba(65,166,222,0.75);}.widget.widget_categories ul .children li{border-color: rgba(65,166,222,0.15);}.widget.widget_categories ul .children li .children li:first-child{border-color: rgba(65,166,222,0.15);}.widget.widget_categories ul li a:hover{background-color: rgba(65,166,222,0.75);}.widget.widget_categories ul .current-menu-item > a{background-color: rgba(65,166,222,0.75);}.widget.widget_categories ul li .children li a:before {color:#41a6de;}.widget.widget_categories ul li a{background-color:#41a6de;}.widget.widget_categories ul .children a:hover{color:#41a6de;}.widget.widget_categories ul .children .current-menu-item a{color:#41a6de;}.widgetSearch__input:hover{border-color:#41a6de;}.widgetCatTitle{background-color:#41a6de;}.widgetCatTitle__inner{background-color:#41a6de;}.widgetSearch__submit:hover{background-color:#41a6de;}.widgetProfile__sns{background-color:#41a6de;}.widget.widget_calendar .calendar_wrap tbody a:hover{background-color:#41a6de;}.widget ul li a:hover{color:#41a6de;}.widget.widget_rss .rsswidget:hover{color:#41a6de;}.widget.widget_tag_cloud a:hover{background-color:#41a6de;}.widget select:hover{border-color:#41a6de;}.widgetSearch__checkLabel:hover:after{border-color:#41a6de;}.widgetSearch__check:checked .widgetSearch__checkLabel:before, .widgetSearch__check:checked + .widgetSearch__checkLabel:before{border-color:#41a6de;}.widgetTab__item.current{border-top-color:#41a6de;}.widgetTab__item:hover{border-top-color:#41a6de;}.searchHead__title{background-color:#41a6de;}.searchHead__submit:hover{color:#41a6de;}.menuBtn__close:hover{color:#41a6de;}.menuBtn__link:hover{color:#41a6de;}@media only screen and (min-width: 992px){.menuBtn__link {background-color:#41a6de;}}.t-headerCenter .menuBtn__link:hover{color:#41a6de;}.searchBtn__close:hover{color:#41a6de;}.searchBtn__link:hover{color:#41a6de;}.breadcrumb__item a:hover{color:#41a6de;}.pager__item{color:#41a6de;}.pager__item:hover, .pager__item-current{background-color:#41a6de; color:#fff;}.page-numbers{color:#41a6de;}.page-numbers:hover, .page-numbers.current{background-color:#41a6de; color:#fff;}.pagePager__item{color:#41a6de;}.pagePager__item:hover, .pagePager__item-current{background-color:#41a6de; color:#fff;}.heading a:hover{color:#41a6de;}.eyecatch__cat{background-color:#41a6de;}.the__category{background-color:#41a6de;}.dateList__item a:hover{color:#41a6de;}.controllerFooter__item:last-child{background-color:#41a6de;}.controllerFooter__close{background-color:#41a6de;}.bottomFooter__topBtn{background-color:#41a6de;}.mask-color{background-color:#41a6de;}.mask-colorgray{background-color:#41a6de;}.pickup3__item{background-color:#41a6de;}.categoryBox__title{color:#41a6de;}.comments__list .comment-meta{background-color:#41a6de;}.comment-respond .submit{background-color:#41a6de;}.prevNext__pop{background-color:#41a6de;}.swiper-pagination-bullet-active{background-color:#41a6de;}.swiper-slider .swiper-button-next, .swiper-slider .swiper-container-rtl .swiper-button-prev, .swiper-slider .swiper-button-prev, .swiper-slider .swiper-container-rtl .swiper-button-next	{background-color:#41a6de;}body{background:#ffffff;}.l-header{background-color:#ffffff;}.globalNavi::before{background: -webkit-gradient(linear,left top,right top,color-stop(0%,rgba(255,255,255,0)),color-stop(100%,#ffffff));}.snsFooter{background-color:#41a6de}.widget-main .heading.heading-widget{background-color:#41a6de}.widget-main .heading.heading-widgetsimple{background-color:#41a6de}.widget-main .heading.heading-widgetsimplewide{background-color:#41a6de}.widget-main .heading.heading-widgetwide{background-color:#41a6de}.widget-main .heading.heading-widgetbottom:before{border-color:#41a6de}.widget-main .heading.heading-widgetborder{border-color:#41a6de}.widget-main .heading.heading-widgetborder::before,.widget-main .heading.heading-widgetborder::after{background-color:#41a6de}.widget-side .heading.heading-widget{background-color:#7c9ac1}.widget-side .heading.heading-widgetsimple{background-color:#7c9ac1}.widget-side .heading.heading-widgetsimplewide{background-color:#7c9ac1}.widget-side .heading.heading-widgetwide{background-color:#7c9ac1}.widget-side .heading.heading-widgetbottom:before{border-color:#7c9ac1}.widget-side .heading.heading-widgetborder{border-color:#7c9ac1}.widget-side .heading.heading-widgetborder::before,.widget-side .heading.heading-widgetborder::after{background-color:#7c9ac1}.widget-foot .heading.heading-widget{background-color:#41a6de}.widget-foot .heading.heading-widgetsimple{background-color:#41a6de}.widget-foot .heading.heading-widgetsimplewide{background-color:#41a6de}.widget-foot .heading.heading-widgetwide{background-color:#41a6de}.widget-foot .heading.heading-widgetbottom:before{border-color:#41a6de}.widget-foot .heading.heading-widgetborder{border-color:#41a6de}.widget-foot .heading.heading-widgetborder::before,.widget-foot .heading.heading-widgetborder::after{background-color:#41a6de}.widget-menu .heading.heading-widget{background-color:#005bac}.widget-menu .heading.heading-widgetsimple{background-color:#005bac}.widget-menu .heading.heading-widgetsimplewide{background-color:#005bac}.widget-menu .heading.heading-widgetwide{background-color:#005bac}.widget-menu .heading.heading-widgetbottom:before{border-color:#005bac}.widget-menu .heading.heading-widgetborder{border-color:#005bac}.widget-menu .heading.heading-widgetborder::before,.widget-menu .heading.heading-widgetborder::after{background-color:#005bac}.still{height: 150px;}@media only screen and (min-width: 768px){.still {height: 500px;}}.still__bg.mask.mask-color{background-color:#efe4da}.rankingBox__bg{background-color:#41a6de}.the__ribbon{background-color:#bc3531}.the__ribbon:after{border-left-color:#bc3531; border-right-color:#bc3531}.eyecatch__link.eyecatch__link-mask:hover::after {background-color: rgba(255,255,255,0.5);}.eyecatch__link.eyecatch__link-maskzoom:hover::after {background-color: rgba(255,255,255,0.5);}.eyecatch__link.eyecatch__link-maskzoomrotate:hover::after {background-color: rgba(255,255,255,0.5);}.postcta-bg{background-color:#3970a2}.content .afTagBox__btnDetail{background-color:#005bac;}.widget .widgetAfTag__btnDetail{background-color:#005bac;}.content .afTagBox__btnAf{background-color:#005bac;}.widget .widgetAfTag__btnAf{background-color:#005bac;}.content a{color:#005bac;}.phrase a{color:#005bac;}.content .sitemap li a:hover{color:#005bac;}.content h2 a:hover,.content h3 a:hover,.content h4 a:hover,.content h5 a:hover{color:#005bac;}.content ul.menu li a:hover{color:#005bac;}.content .es-LiconBox:before{background-color:#a83f3f;}.content .es-LiconCircle:before{background-color:#a83f3f;}.content .es-BTiconBox:before{background-color:#a83f3f;}.content .es-BTiconCircle:before{background-color:#a83f3f;}.content .es-BiconObi{border-color:#a83f3f;}.content .es-BiconCorner:before{background-color:#a83f3f;}.content .es-BiconCircle:before{background-color:#a83f3f;}.content .es-BmarkHatena::before{background-color:#005293;}.content .es-BmarkExcl::before{background-color:#b60105;}.content .es-BmarkQ::before{background-color:#005293;}.content .es-BmarkQ::after{border-top-color:#005293;}.content .es-BmarkA::before{color:#b60105;}.content .es-BsubTradi::before{color:#ffffff;background-color:#b60105;border-color:#b60105;}.btn__link-primary{color:#ffffff; background-color:#b2384e;}.content .btn__link-primary{color:#ffffff; background-color:#b2384e;}.searchBtn__contentInner .btn__link-search{color:#ffffff; background-color:#b2384e;}.btn__link-secondary{color:#ffffff; background-color:#b2384e;}.content .btn__link-secondary{color:#ffffff; background-color:#b2384e;}.btn__link-search{color:#ffffff; background-color:#b2384e;}.btn__link-normal{color:#b2384e;}.content .btn__link-normal{color:#b2384e;}.btn__link-normal:hover{background-color:#b2384e;}.content .btn__link-normal:hover{background-color:#b2384e;}.comments__list .comment-reply-link{color:#b2384e;}.comments__list .comment-reply-link:hover{background-color:#b2384e;}@media only screen and (min-width: 992px){.subNavi__link-pickup{color:#b2384e;}}@media only screen and (min-width: 992px){.subNavi__link-pickup:hover{background-color:#b2384e;}}.partsH2-4 h2{color:#191919;}.partsH2-4 h2::before{border-color:#b2384e;}.partsH2-4 h2::after{border-color:#d8d8d8;}.partsH3-61 h3{color:#191919;}.partsH3-61 h3::after{background-color:#b2384e;}.content h4{color:#191919}.content h5{color:#191919}.content ul > li::before{color:#a83f3f;}.content ul{color:#191919;}.content ol > li::before{color:#a83f3f; border-color:#a83f3f;}.content ol > li > ol > li::before{background-color:#a83f3f; border-color:#a83f3f;}.content ol > li > ol > li > ol > li::before{color:#a83f3f; border-color:#a83f3f;}.content ol{color:#191919;}.content .balloon .balloon__text{color:#191919; background-color:#f2f2f2;}.content .balloon .balloon__text-left:before{border-left-color:#f2f2f2;}.content .balloon .balloon__text-right:before{border-right-color:#f2f2f2;}.content .balloon-boder .balloon__text{color:#191919; background-color:#ffffff;  border-color:#d8d8d8;}.content .balloon-boder .balloon__text-left:before{border-left-color:#d8d8d8;}.content .balloon-boder .balloon__text-left:after{border-left-color:#ffffff;}.content .balloon-boder .balloon__text-right:before{border-right-color:#d8d8d8;}.content .balloon-boder .balloon__text-right:after{border-right-color:#ffffff;}.content blockquote{color:#191919; background-color:#f2f2f2;}.content blockquote::before{color:#d8d8d8;}.content table{color:#191919; border-top-color:#E5E5E5; border-left-color:#E5E5E5;}.content table th{background:#7f7f7f; color:#ffffff; ;border-right-color:#E5E5E5; border-bottom-color:#E5E5E5;}.content table td{background:#ffffff; ;border-right-color:#E5E5E5; border-bottom-color:#E5E5E5;}.content table tr:nth-child(odd) td{background-color:#f2f2f2;}
+</style>
+<link href="../wp-content/uploads/2020/10/cropped-ico_otb-32x32.png" rel="icon" sizes="32x32"/>
+<link href="../wp-content/uploads/2020/10/cropped-ico_otb-192x192.png" rel="icon" sizes="192x192"/>
+<link href="../wp-content/uploads/2020/10/cropped-ico_otb-180x180.png" rel="apple-touch-icon"/>
+
+<style id="wp-custom-css">
+.eyecatch .eyecatch__link img{transition:.8s;}
+.bottomFooter{background:#ebeef2;}
+.bottomFooter__copyright, .bottomFooter__producer{color:#888;}
+.searchHead__keywordItem{color:rgba(0,0,0,.5);}
+.searchHead__keywordItem a:hover{color:#41a6de;}
+.breadcrumb{background:#fff;border-bottom:none;}
+.searchHead{border-top:1px solid #ddd;border-bottom:1px solid #ddd;}
+.searchHead__input{border:1px solid #ddd}
+.searchHead__submit{background:#41a6de;color:#fff;}
+.searchHead__title{background:#ebeef2;color:#888;}
+.partsH2-4 h2::before, .partsH3-4 h3::before, .partsH4-4 h4::before, .partsH5-4 h5::before{border-color:#41a6de;}
+.partsH3-61 h3::after{background-color:#41a6de;}
+.content ol>li:before, .content ul>li:before{color:#41a6de;border-color:#41a6de;}
+.postcta-bg{background-color:#fff;}
+
+.t-logoPc70 .siteTitle__logo{height:80px!important;}
+.footer{
+    display: flex;
+    justify-content: space-between;
+    width: 90%;
+    max-width: 1200px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* 画像がダウンロードできないようにする */
+/* 
+img {
+pointer-events: none;
+}
+*/
+
+/* サイトシール */
+#ss_gmo_globalsign_secured_site_seal {
+    display: inline-block;
+}
+#ss_gmo_globalsign_img{
+	  pointer-events: auto;
+}
+#csi_siteseal_image{
+	  pointer-events: auto;
+}
+
+/* Security Footer */
+.gmo-security-footer {
+	padding-bottom: 20px;
+	line-height: 1;
+}
+
+.gmo-security-footer__inner,
+.sns-icons ul {
+	display: flex;
+}
+
+.gmo-security-footer__inner {
+	width: 100%;
+	max-width: 1040px;
+	box-sizing: border-box;
+	margin: 0 auto;
+	padding: 20px 10px;
+	gap: 20px;
+
+	@media screen and (max-width: 768px) {
+		flex-direction: column;
+		align-items: center;
+
+	}
+}
+
+.sns-icons ul {
+	align-items: center;
+	gap: 10px;
+}
+
+/**
+ * WP Editor.mdが廃止になったので、CSSだけコピー
+ * prism.js default theme for JavaScript, CSS and HTML
+ * Based on dabblet (http://dabblet.com)
+ * @author Lea Verou
+ */
+
+code[class*="language-"],
+pre[class*="language-"] {
+	color: black;
+	background: none;
+	text-shadow: 0 1px white;
+	font-family: Consolas, Monaco, 'Andale Mono', 'Ubuntu Mono', monospace;
+	font-size: 1em;
+	text-align: left;
+	white-space: pre;
+	word-spacing: normal;
+	word-break: normal;
+	word-wrap: normal;
+	line-height: 1.5;
+
+	-moz-tab-size: 4;
+	-o-tab-size: 4;
+	tab-size: 4;
+
+	-webkit-hyphens: none;
+	-moz-hyphens: none;
+	-ms-hyphens: none;
+	hyphens: none;
+}
+
+pre[class*="language-"]::-moz-selection, pre[class*="language-"] ::-moz-selection,
+code[class*="language-"]::-moz-selection, code[class*="language-"] ::-moz-selection {
+	text-shadow: none;
+	background: #b3d4fc;
+}
+
+pre[class*="language-"]::selection, pre[class*="language-"] ::selection,
+code[class*="language-"]::selection, code[class*="language-"] ::selection {
+	text-shadow: none;
+	background: #b3d4fc;
+}
+
+@media print {
+	code[class*="language-"],
+	pre[class*="language-"] {
+		text-shadow: none;
+	}
+}
+
+/* Code blocks */
+pre[class*="language-"] {
+	padding: 1em;
+	margin: .5em 0;
+	overflow: auto;
+}
+
+:not(pre) > code[class*="language-"],
+pre[class*="language-"] {
+	background: #f5f2f0;
+}
+
+/* Inline code */
+:not(pre) > code[class*="language-"] {
+	padding: .1em;
+	border-radius: .3em;
+	white-space: normal;
+}
+
+.token.comment,
+.token.prolog,
+.token.doctype,
+.token.cdata {
+	color: slategray;
+}
+
+.token.punctuation {
+	color: #999;
+}
+
+.token.namespace {
+	opacity: .7;
+}
+
+.token.property,
+.token.tag,
+.token.boolean,
+.token.number,
+.token.constant,
+.token.symbol,
+.token.deleted {
+	color: #905;
+}
+
+.token.selector,
+.token.attr-name,
+.token.string,
+.token.char,
+.token.builtin,
+.token.inserted {
+	color: #690;
+}
+
+.token.operator,
+.token.entity,
+.token.url,
+.language-css .token.string,
+.style .token.string {
+	color: #9a6e3a;
+	background: hsla(0, 0%, 100%, .5);
+}
+
+.token.atrule,
+.token.attr-value,
+.token.keyword {
+	color: #07a;
+}
+
+.token.function,
+.token.class-name {
+	color: #DD4A68;
+}
+
+.token.regex,
+.token.important,
+.token.variable {
+	color: #e90;
+}
+
+.token.important,
+.token.bold {
+	font-weight: bold;
+}
+.token.italic {
+	font-style: italic;
+}
+
+.token.entity {
+	cursor: help;
+}
+</style>
+
+
+
+
+
+
+
+
+
+
+<meta content="noindex, nofollow" name="robots"/></head>
+<body class="t-noto t-logoSp40 t-logoPc70 t-naviNoneSp t-naviNonePc t-headerCenter" id="top"><aside style="padding:.4rem 1rem;text-align:center;background:#f1f3f5;color:#30343b;font:14px sans-serif">配信検証用のコピーです。元サイトは tech.gmogshd.com です。</aside>
+<!--l-header-->
+<header class="l-header l-header-border">
+<div class="container container-header">
+<!--logo-->
+<p class="siteTitle">
+<a class="siteTitle__link" href="../">
+<img alt="One Tech Blog" class="siteTitle__logo" height="320" src="../wp-content/uploads/2024/07/logo.png" width="510"/>
+</a>
+</p> <!--/logo-->
+<!--searchBtn-->
+<div class="searchBtn searchBtn-right">
+<input class="searchBtn__checkbox" id="searchBtn-checkbox" type="checkbox"/>
+<label class="searchBtn__link searchBtn__link-text icon-search" for="searchBtn-checkbox"></label>
+<label class="searchBtn__unshown" for="searchBtn-checkbox"></label>
+<div class="searchBtn__content">
+<div class="searchBtn__scroll">
+<label class="searchBtn__close" for="searchBtn-checkbox"><i class="icon-close"></i>CLOSE</label>
+<div class="searchBtn__contentInner">
+<aside class="widget">
+<div class="widgetSearch">
+
+</div>
+</aside>
+</div>
+</div>
+</div>
+</div>
+<!--/searchBtn-->
+<!--menuBtn-->
+<div class="menuBtn">
+<input class="menuBtn__checkbox" id="menuBtn-checkbox" type="checkbox"/>
+<label class="menuBtn__link menuBtn__link-text icon-menu" for="menuBtn-checkbox"></label>
+<label class="menuBtn__unshown" for="menuBtn-checkbox"></label>
+<div class="menuBtn__content">
+<div class="menuBtn__scroll">
+<label class="menuBtn__close" for="menuBtn-checkbox"><i class="icon-close"></i>CLOSE</label>
+<div class="menuBtn__contentInner">
+<aside class="widget widget-menu widget_categories"><h2 class="heading heading-widget">カテゴリー一覧</h2>
+<ul>
+<li class="cat-item cat-item-84"><a href="../category/3dcg/">3DCG</a>
+</li>
+<li class="cat-item cat-item-13"><a href="../category/ai/">AI</a>
+</li>
+<li class="cat-item cat-item-43"><a href="../category/backend/">Backend</a>
+</li>
+<li class="cat-item cat-item-29"><a href="../category/blockchain/">Blockchain</a>
+</li>
+<li class="cat-item cat-item-3"><a href="../category/decentralized-identity/">Decentralized Identity</a>
+</li>
+<li class="cat-item cat-item-103"><a href="../category/decision-model/">Decision model</a>
+</li>
+<li class="cat-item cat-item-60"><a href="../category/drone/">Drone</a>
+</li>
+<li class="cat-item cat-item-61"><a href="../category/evtol/">eVTOL</a>
+</li>
+<li class="cat-item cat-item-16"><a href="../category/frontend/">Frontend</a>
+</li>
+<li class="cat-item cat-item-15"><a href="../category/general/">General</a>
+</li>
+<li class="cat-item cat-item-83"><a href="../category/infra/">Infra</a>
+</li>
+<li class="cat-item cat-item-8"><a href="../category/iot/">IoT</a>
+</li>
+<li class="cat-item cat-item-49"><a href="../category/mobile/">Mobile</a>
+</li>
+<li class="cat-item cat-item-30"><a href="../category/nft/">NFT</a>
+</li>
+<li class="cat-item cat-item-56"><a href="../category/playcanvas/">PlayCanvas</a>
+</li>
+<li class="cat-item cat-item-23"><a href="../category/programming/">Programming</a>
+</li>
+<li class="cat-item cat-item-2"><a href="../category/security/">Security</a>
+</li>
+<li class="cat-item cat-item-101"><a href="../category/voice/">voice</a>
+</li>
+<li class="cat-item cat-item-57"><a href="../category/xr/">XR</a>
+</li>
+</ul>
+</aside><aside class="widget widget-menu widget_tag_cloud"><h2 class="heading heading-widget">タグ一覧</h2><div class="tagcloud"><a aria-label="3DCG (2個の項目)" class="tag-cloud-link tag-link-0 tag-link-position-1" href="https://tech.gmogshd.com/tag/3dcg/" style="font-size: 10.172413793103pt;">3DCG</a>
+<a aria-label="3DGS (2個の項目)" class="tag-cloud-link tag-link-1 tag-link-position-2" href="https://tech.gmogshd.com/tag/3dgs/" style="font-size: 10.172413793103pt;">3DGS</a>
+<a aria-label="A2A (1個の項目)" class="tag-cloud-link tag-link-2 tag-link-position-3" href="https://tech.gmogshd.com/tag/a2a/" style="font-size: 8pt;">A2A</a>
+<a aria-label="Actcast (1個の項目)" class="tag-cloud-link tag-link-3 tag-link-position-4" href="https://tech.gmogshd.com/tag/actcast/" style="font-size: 8pt;">Actcast</a>
+<a aria-label="AI (4個の項目)" class="tag-cloud-link tag-link-4 tag-link-position-5" href="https://tech.gmogshd.com/tag/ai/" style="font-size: 12.827586206897pt;">AI</a>
+<a aria-label="ALTUS (3個の項目)" class="tag-cloud-link tag-link-5 tag-link-position-6" href="https://tech.gmogshd.com/tag/altus/" style="font-size: 11.620689655172pt;">ALTUS</a>
+<a aria-label="Amplify (2個の項目)" class="tag-cloud-link tag-link-6 tag-link-position-7" href="https://tech.gmogshd.com/tag/amplify/" style="font-size: 10.172413793103pt;">Amplify</a>
+<a aria-label="Antigravity (1個の項目)" class="tag-cloud-link tag-link-7 tag-link-position-8" href="https://tech.gmogshd.com/tag/antigravity/" style="font-size: 8pt;">Antigravity</a>
+<a aria-label="AP2 (1個の項目)" class="tag-cloud-link tag-link-8 tag-link-position-9" href="https://tech.gmogshd.com/tag/ap2/" style="font-size: 8pt;">AP2</a>
+<a aria-label="AWS (5個の項目)" class="tag-cloud-link tag-link-9 tag-link-position-10" href="https://tech.gmogshd.com/tag/aws/" style="font-size: 13.793103448276pt;">AWS</a>
+<a aria-label="Azure (1個の項目)" class="tag-cloud-link tag-link-10 tag-link-position-11" href="https://tech.gmogshd.com/tag/azure/" style="font-size: 8pt;">Azure</a>
+<a aria-label="Blockchain (1個の項目)" class="tag-cloud-link tag-link-11 tag-link-position-12" href="https://tech.gmogshd.com/tag/blockchain/" style="font-size: 8pt;">Blockchain</a>
+<a aria-label="C2PA (3個の項目)" class="tag-cloud-link tag-link-12 tag-link-position-13" href="https://tech.gmogshd.com/tag/c2pa/" style="font-size: 11.620689655172pt;">C2PA</a>
+<a aria-label="ChatGPT (1個の項目)" class="tag-cloud-link tag-link-13 tag-link-position-14" href="https://tech.gmogshd.com/tag/chatgpt/" style="font-size: 8pt;">ChatGPT</a>
+<a aria-label="CI/CD (2個の項目)" class="tag-cloud-link tag-link-14 tag-link-position-15" href="https://tech.gmogshd.com/tag/ci-cd/" style="font-size: 10.172413793103pt;">CI/CD</a>
+<a aria-label="cloud (1個の項目)" class="tag-cloud-link tag-link-15 tag-link-position-16" href="https://tech.gmogshd.com/tag/cloud/" style="font-size: 8pt;">cloud</a>
+<a aria-label="Cloudstack (1個の項目)" class="tag-cloud-link tag-link-16 tag-link-position-17" href="https://tech.gmogshd.com/tag/cloudstack/" style="font-size: 8pt;">Cloudstack</a>
+<a aria-label="Docker (3個の項目)" class="tag-cloud-link tag-link-17 tag-link-position-18" href="https://tech.gmogshd.com/tag/docker/" style="font-size: 11.620689655172pt;">Docker</a>
+<a aria-label="Drone (2個の項目)" class="tag-cloud-link tag-link-18 tag-link-position-19" href="https://tech.gmogshd.com/tag/drone/" style="font-size: 10.172413793103pt;">Drone</a>
+<a aria-label="ECS (1個の項目)" class="tag-cloud-link tag-link-19 tag-link-position-20" href="https://tech.gmogshd.com/tag/ecs/" style="font-size: 8pt;">ECS</a>
+<a aria-label="Ethereum (1個の項目)" class="tag-cloud-link tag-link-20 tag-link-position-21" href="https://tech.gmogshd.com/tag/ethereum/" style="font-size: 8pt;">Ethereum</a>
+<a aria-label="eVTOL (1個の項目)" class="tag-cloud-link tag-link-21 tag-link-position-22" href="https://tech.gmogshd.com/tag/evtol/" style="font-size: 8pt;">eVTOL</a>
+<a aria-label="Fargate (1個の項目)" class="tag-cloud-link tag-link-22 tag-link-position-23" href="https://tech.gmogshd.com/tag/fargate/" style="font-size: 8pt;">Fargate</a>
+<a aria-label="Flask (1個の項目)" class="tag-cloud-link tag-link-23 tag-link-position-24" href="https://tech.gmogshd.com/tag/flask/" style="font-size: 8pt;">Flask</a>
+<a aria-label="Gaussian Splatting (1個の項目)" class="tag-cloud-link tag-link-24 tag-link-position-25" href="https://tech.gmogshd.com/tag/gaussian-splatting/" style="font-size: 8pt;">Gaussian Splatting</a>
+<a aria-label="Hypeledger (1個の項目)" class="tag-cloud-link tag-link-25 tag-link-position-26" href="https://tech.gmogshd.com/tag/hypeledger/" style="font-size: 8pt;">Hypeledger</a>
+<a aria-label="Hyperledger (20個の項目)" class="tag-cloud-link tag-link-26 tag-link-position-27" href="https://tech.gmogshd.com/tag/hyperledger/" style="font-size: 20.310344827586pt;">Hyperledger</a>
+<a aria-label="Iac (1個の項目)" class="tag-cloud-link tag-link-27 tag-link-position-28" href="https://tech.gmogshd.com/tag/iac/" style="font-size: 8pt;">Iac</a>
+<a aria-label="Identity (1個の項目)" class="tag-cloud-link tag-link-28 tag-link-position-29" href="https://tech.gmogshd.com/tag/identity/" style="font-size: 8pt;">Identity</a>
+<a aria-label="Identity Wallet (1個の項目)" class="tag-cloud-link tag-link-29 tag-link-position-30" href="https://tech.gmogshd.com/tag/identity-wallet/" style="font-size: 8pt;">Identity Wallet</a>
+<a aria-label="iOS (1個の項目)" class="tag-cloud-link tag-link-30 tag-link-position-31" href="https://tech.gmogshd.com/tag/ios/" style="font-size: 8pt;">iOS</a>
+<a aria-label="IoT (1個の項目)" class="tag-cloud-link tag-link-31 tag-link-position-32" href="https://tech.gmogshd.com/tag/iot/" style="font-size: 8pt;">IoT</a>
+<a aria-label="JAMStack (1個の項目)" class="tag-cloud-link tag-link-32 tag-link-position-33" href="https://tech.gmogshd.com/tag/jamstack/" style="font-size: 8pt;">JAMStack</a>
+<a aria-label="Java (1個の項目)" class="tag-cloud-link tag-link-33 tag-link-position-34" href="https://tech.gmogshd.com/tag/java/" style="font-size: 8pt;">Java</a>
+<a aria-label="JOSE (1個の項目)" class="tag-cloud-link tag-link-34 tag-link-position-35" href="https://tech.gmogshd.com/tag/jose/" style="font-size: 8pt;">JOSE</a>
+<a aria-label="JWT (2個の項目)" class="tag-cloud-link tag-link-35 tag-link-position-36" href="https://tech.gmogshd.com/tag/jwt/" style="font-size: 10.172413793103pt;">JWT</a>
+<a aria-label="KERI (2個の項目)" class="tag-cloud-link tag-link-36 tag-link-position-37" href="https://tech.gmogshd.com/tag/keri/" style="font-size: 10.172413793103pt;">KERI</a>
+<a aria-label="Node.js (1個の項目)" class="tag-cloud-link tag-link-37 tag-link-position-38" href="https://tech.gmogshd.com/tag/node-js/" style="font-size: 8pt;">Node.js</a>
+<a aria-label="OID4VC (1個の項目)" class="tag-cloud-link tag-link-38 tag-link-position-39" href="https://tech.gmogshd.com/tag/oid4vc/" style="font-size: 8pt;">OID4VC</a>
+<a aria-label="Open Wallet Foundation (1個の項目)" class="tag-cloud-link tag-link-39 tag-link-position-40" href="https://tech.gmogshd.com/tag/open-wallet-foundation/" style="font-size: 8pt;">Open Wallet Foundation</a>
+<a aria-label="PlayCanvas (1個の項目)" class="tag-cloud-link tag-link-40 tag-link-position-41" href="https://tech.gmogshd.com/tag/playcanvas/" style="font-size: 8pt;">PlayCanvas</a>
+<a aria-label="Plesk (2個の項目)" class="tag-cloud-link tag-link-41 tag-link-position-42" href="https://tech.gmogshd.com/tag/plesk/" style="font-size: 10.172413793103pt;">Plesk</a>
+<a aria-label="Python (1個の項目)" class="tag-cloud-link tag-link-42 tag-link-position-43" href="https://tech.gmogshd.com/tag/python/" style="font-size: 8pt;">Python</a>
+<a aria-label="RaspberryPi (4個の項目)" class="tag-cloud-link tag-link-43 tag-link-position-44" href="https://tech.gmogshd.com/tag/raspberrypi/" style="font-size: 12.827586206897pt;">RaspberryPi</a>
+<a aria-label="Serverless (2個の項目)" class="tag-cloud-link tag-link-44 tag-link-position-45" href="https://tech.gmogshd.com/tag/serverless/" style="font-size: 10.172413793103pt;">Serverless</a>
+<a aria-label="Shap-E (1個の項目)" class="tag-cloud-link tag-link-45 tag-link-position-46" href="https://tech.gmogshd.com/tag/shap-e/" style="font-size: 8pt;">Shap-E</a>
+<a aria-label="SSI (4個の項目)" class="tag-cloud-link tag-link-46 tag-link-position-47" href="https://tech.gmogshd.com/tag/ssi/" style="font-size: 12.827586206897pt;">SSI</a>
+<a aria-label="Stablecoin (1個の項目)" class="tag-cloud-link tag-link-47 tag-link-position-48" href="https://tech.gmogshd.com/tag/stablecoin/" style="font-size: 8pt;">Stablecoin</a>
+<a aria-label="Swift (1個の項目)" class="tag-cloud-link tag-link-48 tag-link-position-49" href="https://tech.gmogshd.com/tag/swift/" style="font-size: 8pt;">Swift</a>
+<a aria-label="SwiftUI (1個の項目)" class="tag-cloud-link tag-link-49 tag-link-position-50" href="https://tech.gmogshd.com/tag/swiftui/" style="font-size: 8pt;">SwiftUI</a>
+<a aria-label="Terraform (1個の項目)" class="tag-cloud-link tag-link-50 tag-link-position-51" href="https://tech.gmogshd.com/tag/terraform/" style="font-size: 8pt;">Terraform</a>
+<a aria-label="UIKit (1個の項目)" class="tag-cloud-link tag-link-51 tag-link-position-52" href="https://tech.gmogshd.com/tag/uikit/" style="font-size: 8pt;">UIKit</a>
+<a aria-label="Verifiable Credentials (28個の項目)" class="tag-cloud-link tag-link-52 tag-link-position-53" href="https://tech.gmogshd.com/tag/verifiable-credentials/" style="font-size: 22pt;">Verifiable Credentials</a>
+<a aria-label="Vue.js (2個の項目)" class="tag-cloud-link tag-link-53 tag-link-position-54" href="https://tech.gmogshd.com/tag/vue-js/" style="font-size: 10.172413793103pt;">Vue.js</a>
+<a aria-label="W3C DIDs (26個の項目)" class="tag-cloud-link tag-link-54 tag-link-position-55" href="https://tech.gmogshd.com/tag/w3c-dids/" style="font-size: 21.637931034483pt;">W3C DIDs</a>
+<a aria-label="Web5 (2個の項目)" class="tag-cloud-link tag-link-55 tag-link-position-56" href="https://tech.gmogshd.com/tag/web5/" style="font-size: 10.172413793103pt;">Web5</a>
+<a aria-label="WebXR (1個の項目)" class="tag-cloud-link tag-link-56 tag-link-position-57" href="https://tech.gmogshd.com/tag/webxr/" style="font-size: 8pt;">WebXR</a>
+<a aria-label="x.509 (2個の項目)" class="tag-cloud-link tag-link-57 tag-link-position-58" href="https://tech.gmogshd.com/tag/x-509/" style="font-size: 10.172413793103pt;">x.509</a>
+<a aria-label="ZKP (1個の項目)" class="tag-cloud-link tag-link-58 tag-link-position-59" href="https://tech.gmogshd.com/tag/zkp/" style="font-size: 8pt;">ZKP</a>
+<a aria-label="ホラクラシー (1個の項目)" class="tag-cloud-link tag-link-59 tag-link-position-60" href="https://tech.gmogshd.com/tag/%e3%83%9b%e3%83%a9%e3%82%af%e3%83%a9%e3%82%b7%e3%83%bc/" style="font-size: 8pt;">ホラクラシー</a>
+<a aria-label="技術書典 (1個の項目)" class="tag-cloud-link tag-link-60 tag-link-position-61" href="https://tech.gmogshd.com/tag/%e6%8a%80%e8%a1%93%e6%9b%b8%e5%85%b8/" style="font-size: 8pt;">技術書典</a>
+<a aria-label="画像処理 (1個の項目)" class="tag-cloud-link tag-link-61 tag-link-position-62" href="https://tech.gmogshd.com/tag/%e7%94%bb%e5%83%8f%e5%87%a6%e7%90%86/" style="font-size: 8pt;">画像処理</a>
+<a aria-label="空飛ぶクルマ (2個の項目)" class="tag-cloud-link tag-link-62 tag-link-position-63" href="https://tech.gmogshd.com/tag/%e7%a9%ba%e9%a3%9b%e3%81%b6%e3%82%af%e3%83%ab%e3%83%9e/" style="font-size: 10.172413793103pt;">空飛ぶクルマ</a></div>
+</aside> </div>
+</div>
+</div>
+</div>
+<!--/menuBtn-->
+</div>
+</header>
+<!--/l-header-->
+<!--l-headerBottom-->
+<div class="l-headerBottom">
+</div>
+<!--l-headerBottom-->
+<div class="wider">
+<div class="breadcrumb"><ul class="breadcrumb__list container"><li class="breadcrumb__item icon-home"><a href="../">HOME</a></li><li class="breadcrumb__item"><a href="../category/decentralized-identity/">Decentralized Identity</a></li><li class="breadcrumb__item breadcrumb__item-current"><a href="./">【Hyperledger Indy/Aries】ACA-PyでVerifiable Credentialを失効させる</a></li></ul></div> </div>
+<!--l-wrapper-->
+<div class="l-wrapper">
+<!--l-main-->
+<main class="l-main l-main-wide700">
+<div class="dividerBottom">
+<h1 class="heading heading-primary">【Hyperledger Indy/Aries】ACA-PyでVerifiable Credentialを失効させる</h1>
+<ul class="dateList dateList-main">
+<li class="dateList__item icon-clock">2022-06-24</li>
+<li class="dateList__item icon-update">2024-11-20</li>
+<li class="dateList__item icon-folder"><a href="../category/decentralized-identity/" rel="category tag">Decentralized Identity</a></li>
+<li class="dateList__item icon-tag"><a href="https://tech.gmogshd.com/tag/hyperledger/" rel="tag">Hyperledger</a>, <a href="https://tech.gmogshd.com/tag/verifiable-credentials/" rel="tag">Verifiable Credentials</a>, <a href="https://tech.gmogshd.com/tag/w3c-dids/" rel="tag">W3C DIDs</a></li>
+<li class="dateList__item icon-eye">2315回</li>
+<li class="dateList__item icon-bubble2" title="コメント数">0件</li>
+</ul>
+<div class="eyecatch eyecatch-main">
+<span class="eyecatch__cat eyecatch__cat-big cc-bg3"><a href="../category/decentralized-identity/">Decentralized Identity</a></span> <span class="eyecatch__link">
+<img alt="" class="attachment-icatch768 size-icatch768 wp-post-image" decoding="async" fetchpriority="high" height="427" src="../wp-content/uploads/2022/05/revocation-eye-catch.jpg" width="640"/> </span>
+</div>
+<!--postContents-->
+<div class="postContents">
+<aside class="social-top"><ul class="socialList socialList-type02">
+<li class="socialList__item"><a class="socialList__link icon-facebook" href="http://www.facebook.com/sharer.php?u=https%3A%2F%2Ftech.gmogshd.com%2Faca-py-vc-revocation%2F&amp;t=%E3%80%90Hyperledger+Indy%2FAries%E3%80%91ACA-Py%E3%81%A7Verifiable+Credential%E3%82%92%E5%A4%B1%E5%8A%B9%E3%81%95%E3%81%9B%E3%82%8B" target="_blank" title="Facebook"></a></li><li class="socialList__item"><a class="socialList__link icon-twitter" href="http://twitter.com/intent/tweet?text=%E3%80%90Hyperledger+Indy%2FAries%E3%80%91ACA-Py%E3%81%A7Verifiable+Credential%E3%82%92%E5%A4%B1%E5%8A%B9%E3%81%95%E3%81%9B%E3%82%8B&amp;https%3A%2F%2Ftech.gmogshd.com%2Faca-py-vc-revocation%2F&amp;url=https%3A%2F%2Ftech.gmogshd.com%2Faca-py-vc-revocation%2F" target="_blank" title="Twitter"></a></li></ul>
+</aside>
+<section class="content partsH2-4 partsH3-61">
+<p>(上のアイキャッチ画像の無断転載・流用を禁止します。)</p>
+<hr/>
+<p>こんにちは。GMOグローバルサイン・ホールディングスCTO室で分散型IDの研究開発をしている神沼<a class="wp-editor-md-post-content-link" href="https://twitter.com/t_kanuma" title="@t_kanuma">@t_kanuma</a>です。</p>
+<p>この記事ではHyperledger Ariesの実装の1種である<a class="wp-editor-md-post-content-link" href="https://github.com/hyperledger/aries-cloudagent-python">ACA-Py(Aries Cloud Agent – Python)</a>が持つ、Verifiable Credentialに対するRevocation機能を試します。まず記事の前半でIndyにおけるRevocationについて述べ、後半で動作確認について述べます。</p>
+<div class="outline">
+<span class="outline__title">目次</span>
+<input class="outline__toggle" id="outline__toggle" type="checkbox"/>
+<label class="outline__switch" for="outline__toggle"></label>
+<ul class="outline__list outline__list-2"><li class="outline__item"><a class="outline__link" href="#outline_1__1"><span class="outline__number">1</span> 前提</a></li><li class="outline__item"><a class="outline__link" href="#outline_1__2"><span class="outline__number">2</span> リファレンス</a></li><li class="outline__item"><a class="outline__link" href="#outline_1__3"><span class="outline__number">3</span> 1. Revocationについて</a><ul class="outline__list outline__list-3"><li class="outline__item"><a class="outline__link" href="#outline_1__3_1"><span class="outline__number">3.1</span> (1) 全体像</a></li><li class="outline__item"><a class="outline__link" href="#outline_1__3_2"><span class="outline__number">3.2</span> (2) 概要</a></li><li class="outline__item"><a class="outline__link" href="#outline_1__3_3"><span class="outline__number">3.3</span> (3) Revocation RegistryとLedger上のTransaction</a><ul class="outline__list outline__list-4"><li class="outline__item"><a class="outline__link" href="#outline_1__3_3_1"><span class="outline__number">3.3.1</span> Transaction同士の関係図</a></li><li class="outline__item"><a class="outline__link" href="#outline_1__3_3_2"><span class="outline__number">3.3.2</span> Trasaction Type: REVOC_REG_DEF</a></li><li class="outline__item"><a class="outline__link" href="#outline_1__3_3_3"><span class="outline__number">3.3.3</span> Transaction Type: REVOC_REG_ENTRY</a></li></ul></li><li class="outline__item"><a class="outline__link" href="#outline_1__3_4"><span class="outline__number">3.4</span> (4) 失効状態の管理方式</a></li><li class="outline__item"><a class="outline__link" href="#outline_1__3_5"><span class="outline__number">3.5</span> (5) Proof提示における”失効していないこと”の検証の仕組み</a></li><li class="outline__item"><a class="outline__link" href="#outline_1__3_6"><span class="outline__number">3.6</span> (6) W3CのVC失効に関する仕様との比較</a><ul class="outline__list outline__list-4"><li class="outline__item"><a class="outline__link" href="#outline_1__3_6_1"><span class="outline__number">3.6.1</span> 共通部分</a></li><li class="outline__item"><a class="outline__link" href="#outline_1__3_6_2"><span class="outline__number">3.6.2</span> 異なる部分</a></li></ul></li></ul></li><li class="outline__item"><a class="outline__link" href="#outline_1__4"><span class="outline__number">4</span> 2.動作確認</a><ul class="outline__list outline__list-3"><li class="outline__item"><a class="outline__link" href="#outline_1__4_1"><span class="outline__number">4.1</span> (1) 確認事項</a></li><li class="outline__item"><a class="outline__link" href="#outline_1__4_2"><span class="outline__number">4.2</span> (2) 環境</a></li><li class="outline__item"><a class="outline__link" href="#outline_1__4_3"><span class="outline__number">4.3</span> (3) ACA-PyにおけるRevocation</a><ul class="outline__list outline__list-4"><li class="outline__item"><a class="outline__link" href="#outline_1__4_3_1"><span class="outline__number">4.3.1</span> 起動パラメーター</a></li><li class="outline__item"><a class="outline__link" href="#outline_1__4_3_2"><span class="outline__number">4.3.2</span> Admin API Endpoint</a></li></ul></li><li class="outline__item"><a class="outline__link" href="#outline_1__4_4"><span class="outline__number">4.4</span> (4) フロー</a><ul class="outline__list outline__list-4"><li class="outline__item"><a class="outline__link" href="#outline_1__4_4_1"><span class="outline__number">4.4.1</span> 1. von-networkおよびVerifier役のACA-Pyの起動</a></li><li class="outline__item"><a class="outline__link" href="#outline_1__4_4_2"><span class="outline__number">4.4.2</span> 2. Tail Serverの起動</a></li><li class="outline__item"><a class="outline__link" href="#outline_1__4_4_3"><span class="outline__number">4.4.3</span> 3. HolderおよびIssuer役のACA-Pyの起動</a></li><li class="outline__item"><a class="outline__link" href="#outline_1__4_4_4"><span class="outline__number">4.4.4</span> 4. IssuerによるTransaction(Schema、Credential Definition)の作成</a></li><li class="outline__item"><a class="outline__link" href="#outline_1__4_4_5"><span class="outline__number">4.4.5</span> 5. Revocation Registryの確認</a></li><li class="outline__item"><a class="outline__link" href="#outline_1__4_4_6"><span class="outline__number">4.4.6</span> 6. IssuerによるVCの発行</a></li><li class="outline__item"><a class="outline__link" href="#outline_1__4_4_7"><span class="outline__number">4.4.7</span> 7. IssuerによるVCの失効</a></li><li class="outline__item"><a class="outline__link" href="#outline_1__4_4_8"><span class="outline__number">4.4.8</span> 8. Revocation Registry Entryの確認</a></li><li class="outline__item"><a class="outline__link" href="#outline_1__4_4_9"><span class="outline__number">4.4.9</span> 9. Proof検証が失敗することの確認</a></li></ul></li><li class="outline__item"><a class="outline__link" href="#outline_1__4_5"><span class="outline__number">4.5</span> 終わりに</a></li></ul></li></ul>
+</div><h2 id="outline_1__1">前提</h2>
+<p>Hyperledger Indy、AriesおよびACA-Pyについての詳細は省きますが、端的にいうとACA-PyはDockerコンテナ上のPythonプロセスです。詳細は拙著ではありますが、以下の記事をご参照ください。</p>
+<ul>
+<li><a class="wp-editor-md-post-content-link" href="../ssi-poc-agify/" title="SSI/VCモデルとHyperledger Indy/Ariesを使ったシステム構築実証[前編]">SSI/VCモデルとHyperledger Indy/Ariesを使ったシステム構築実証[前編]</a> (a)</li>
+<li><a class="wp-editor-md-post-content-link" href="../ssi-poc-agify-latter/" title="SSI/VCモデルとHyperledger Indy/Ariesを使ったシステム構築実証[後編]">SSI/VCモデルとHyperledger Indy/Ariesを使ったシステム構築実証[後編]</a> (b)</li>
+</ul>
+<p>また当記事ではローカルに環境を構築します。<br/>
+以下の拙著の内容を前提にしていますので軽く目を通した上でお進みください。</p>
+<ul>
+<li><a class="wp-editor-md-post-content-link" href="../dev-env-4-indy-aries-with-docker/" title="DockerとHyperledger Indy/AriesでSSIシステムのローカル開発環境を構築する">DockerとHyperledger Indy/AriesでSSIシステムのローカル開発環境を構築する</a> (c)</li>
+</ul>
+<h2 id="outline_1__2">リファレンス</h2>
+<ol>
+<li>GitHub – <a class="wp-editor-md-post-content-link" href="https://github.com/hyperledger/indy-node" title="Hyperledger/indy-nodeリポジトリ">hyperledger/indy-node</a>の<a class="wp-editor-md-post-content-link" href="https://github.com/hyperledger/indy-node/blob/master/docs/source/transactions.md" title="Transactionに関するドキュメント">Transactionに関するドキュメント</a></li>
+<li>GitHub – <a class="wp-editor-md-post-content-link" href="https://github.com/hyperledger/indy-hipe/tree/master/text/0011-cred-revocation">Indy RFC 0011: Credential Revocation</a></li>
+<li>GitHub – <a class="wp-editor-md-post-content-link" href="https://github.com/hyperledger/aries-rfcs/tree/main/concepts/0441-present-proof-best-practices">Aries RFC 0441: Prover and Verifier Best Practices for Proof Presentation</a></li>
+<li>Linux Foundationによるオンライン講座
+<ul>
+<li><a class="wp-editor-md-post-content-link" href="https://www.edx.org/course/identity-in-hyperledger-aries-indy-and-ursa">Introduction to Hyperledger Sovereign Identity Blockchain Solutions: Indy, Aries &amp; Ursa</a></li>
+<li><a class="wp-editor-md-post-content-link" href="https://www.edx.org/course/becoming-a-hyperledger-aries-developer">Becoming a Hyperledger Aries Developer</a></li>
+</ul>
+</li>
+</ol>
+<h2 id="outline_1__3">1. Revocationについて</h2>
+<h3 id="outline_1__3_1">(1) 全体像</h3>
+<p><a class="wp-editor-md-post-content-link" href="../wp-content/uploads/2022/05/aca-py-revoke-14.png"><img alt="" decoding="async" src="../wp-content/uploads/2022/05/aca-py-revoke-14-1024x477.png"/></a></p>
+<h3 id="outline_1__3_2">(2) 概要</h3>
+<p>Verifiable Credential(VC)の失効は、例えば期限切れなどでVCの有効性を抹消したい目的だけでなく、VCの更新を目的とするケースでも執り行われます。具体的な例としては、メールアドレスや住所、電話番号などClaimの内容に変更がある場合です。</p>
+<p>誰がVCの失効を管理するかというと、それはIssuerです。IssuerはVCを失効させる権限を持ち、それを実行に移します。その際にIssuerはIndy Ledger内にCredential Definitionごとに<strong>Revocation Registry</strong>なるモノを作る必要があります。そこで自身が過去に発行したVCに対する失効状態を管理をします。失効機能をつけるか否かはCredential Definitionごとのオプションであり、Issuer次第です。</p>
+<p>ここでIssuer側ではなく、HolderおよびVerifierの視点に立ってみます。詳しくは後述しますが、HolderはVC発行時にIssuerから渡された情報を元に、Verifierに対し提示するProofに含まれる各Claimが失効していないことを証明します。VerifierはHolderから提示される情報と、IssuerがLedger上に作成した（誰でも情報を参照でき、かつ改竄されていないと信頼できる）Revocation Registryの内容を照合して検証します。</p>
+<p>VerifierはProof提示の際に、発行元の検証だけでなく失効の検証においても、Issuerに直接問い合わせるのではなく、信頼できるDistributed Ledgerに問い合わせるわけです。</p>
+<h3 id="outline_1__3_3">(3) Revocation RegistryとLedger上のTransaction</h3>
+<p>ではここから、まずはIssuerが管理するRevocation Registryについて見ていきます。</p>
+<p>Revocation Registryは、Indy Ledger上の2種のTransactionとして表現されます。<strong>Revocation Registry Definition</strong>と<strong>Revocation Registry Entry</strong>です。</p>
+<h4 id="outline_1__3_3_1">Transaction同士の関係図</h4>
+<p><a class="wp-editor-md-post-content-link" href="../wp-content/uploads/2022/05/aca-py-revoke-15.png"><img alt="" decoding="async" src="../wp-content/uploads/2022/05/aca-py-revoke-15-1024x334.png"/></a></p>
+<h4 id="outline_1__3_3_2">Trasaction Type: REVOC_REG_DEF</h4>
+<p>Revocation Registry Definitionはその名の通り、Revocation Registryの定義です。Credential Definitionを親レコードとして、1:多で紐付きます。</p>
+<p>このTransactionが持つ全属性のリスト、およびサンプルデータについては、前述リファレンスNo.1の<a class="wp-editor-md-post-content-link" href="https://github.com/hyperledger/indy-node/blob/master/docs/source/transactions.md#revoc_reg_def">ドキュメント</a>をご確認ください。</p>
+<p>以下、代表的なものをあげてみます。</p>
+<ul>
+<li><strong>credDefId</strong>: いわば外部キー的なもので、このCredential DefinitionにRegistryが紐づきます。</li>
+<li><strong>maxCredNum</strong>: このRegistryで管理できる発行済みCredentialの上限数です。</li>
+<li><strong>tag</strong>: 同じCredential Definitonに紐づく複数のRegistryを識別するためのタグです。</li>
+<li><strong>tailsLocaltion</strong>: Tail ServerのURLです。後述の「(5) Proof提示における”失効していないこと”の検証」にて説明します。</li>
+</ul>
+<h4 id="outline_1__3_3_3">Transaction Type: REVOC_REG_ENTRY</h4>
+<p>Revocation Registry Entryは、上記のRevocation Registry Definitionを親として1:多で紐づきます。このTransactionはIssuerがVCを失効させる度に作成されます。</p>
+<p>このTransactionが持つ全属性のリスト、およびサンプルデータについては、前述リファレンスNo.1の<a class="wp-editor-md-post-content-link" href="https://hyperledger-indy.readthedocs.io/projects/node/en/latest/transactions.html#revoc-reg-entry">ドキュメント</a>をご確認ください。</p>
+<p>以下、代表的なものについて上げてみます</p>
+<ul>
+<li><strong>revocRegDefId</strong>: 親となる言わば外部キー的なRevocation Registry DefinitionのIDです。</li>
+<li><strong>accum</strong>: 後述の「(5) Proof提示における”失効していないこと”の検証」にて説明します。</li>
+<li><strong>revoked</strong>:  前回のTransactionの時点から新たに失効されたVCの配列のインデックスです。前回のTransactionからの差分のみを持ちます。</li>
+</ul>
+<h3 id="outline_1__3_4">(4) 失効状態の管理方式</h3>
+<p>まずIndyの世界では、PKIにおけるCRL（Certificate Revocation List）のような、どのVCが失効されているかいないかを判断できる失効リストを公開していません。それはなぜかというと、そうすると複数のVerifierが結託することで<strong>情報の相関付け、名寄せが成されてしまい、Holderのプライバシーが保護されなくなってしまう危険性があるためです。</strong></p>
+<p>失効リスト方式にするということは、Verifierが失効リストを眺めて、”このVCは失効されている、これはされていない”と判断できるということで、全てのVCを一意に識別するための何かしらのIDがVCに含まれているということです。</p>
+<p>VerifierがVCの一意性を認識できてしまうと、裏で他のVerifier達と結託して、あるVCが、どのサービスでいつどのように使われているかが丸わかりになってしまう恐れが出てきたり、<br/>
+Holderがどこの誰だか特定されてしまうリスクも高まります。Holderのインターネット上の生活におけるプライバシーが守られない結果になるわけです。</p>
+<p>これではProof提示検証の際に、HolderがPairwise DIDでVerifierごとにIDを変えて相関付けのリスクを下げたり、ゼロ知識証明を使い明かす情報を最小限に留めるなど、プライバシーを保護するために行っている工夫の効果が全体として薄れてしまいます。</p>
+<p>ではどうやってVerifierは失効の状態を検証するかというと、<strong>Cryptographic Accumlator</strong>というハッシュ関数と、Accumlatorを円滑に機能させるために<strong>Tail File</strong>というファイルが登場します。</p>
+<p>ここからはそれらを中心に、Proof提示における”失効していないこと”の検証の仕組みを見ていきます。</p>
+<h3 id="outline_1__3_5">(5) Proof提示における”失効していないこと”の検証の仕組み</h3>
+<p>まずHolderがProofを作成してそれをVerifierに提示した際、Verifierが何を検証するかについて述べます。Verifierは以下の5つのことを検証します。</p>
+<ol>
+<li>想定しているIssuerがClaimを発行していること。</li>
+<li>Claimの値がVerifierの要求する条件に合致すること。</li>
+<li>Proofを提示したHolderが、Proofの素であるClaimのオーナーであること。</li>
+<li>Claimが改竄されていないこと。</li>
+<li>Claimが失効していないこと。</li>
+</ol>
+<p>当記事で重要なのはNo.5です。</p>
+<p>次に前述したRevocation Registry Entryが持つ属性”accum(Accumlator Value)”についてです。<br/>
+<a class="wp-editor-md-post-content-link" href="https://en.wikipedia.org/wiki/Accumulator_(cryptography)">Wikipedia</a>によると暗号学におけるAccumlatorとは、以下の通りです。</p>
+<blockquote><p>
+  暗号化では、アキュムレータは一方向のメンバーシップハッシュ関数です。これにより、ユーザーはセットの個々のメンバーを明らかにすることなく、潜在的な候補者が特定のセットのメンバーであることを証明できます。
+</p></blockquote>
+<p>属性”accum”も、これと同じモノ（accumの値はAccumulatorにより、複数の値が合算されたモノ）だと考えます。これを頭に入れつつ、”失効していないことの検証”の仕組みを述べていきます。</p>
+<p>Holderは、VC発行時にIssuerから、各VC固有のランダム値を受け取ります（以降これをXとします）。このXはAccumulator Valueの因子です。言い換えれば各VC固有のXが合算されるとAccumulator Valueになるということです。HolderはVerifierに対するProof提示の際に、このXがAccumulator Valueの因子の1つであることを、Xを明かさずに証明します。つまりは前述の相関付け、名寄せを防ぐためにゼロ知識証明するということです。</p>
+<p>実際にはIssuerからHolderへ値Xを直接は渡すことはしていません。IssuerがHolderへ渡すのは、各Xを要素に持つ配列におけるインデックスです。この配列はTail Fileと呼ばれます。Tail FileはIssuerによりRevocation Registryと一緒に作成され、それ以降変更されないバイナリファイルで、Revocation Registryに1:1で紐付きます。また、誰でも取得可能である必要があり、Issuerがそれを公開するサーバを管理します。HolderはProof提示の際にTail Fileを参照し、自身に与えられたインデックスに対応するXを元にゼロ知識証明するわけです。（Tail Fileの内容は変わらないたいため、Holderは初回の参照時にダウンロードしてそれ以降はローカルを参照していると考えます。）</p>
+<p>繰り返しますが、ポイントとしてTail Fileに変更は入りません。上記でRevocation Registry作成時に、maxCredNum属性でこのRevocation Registryで管理できるVCの上限数を指定していました。例えばこれに1000を指定した場合、Tail Fileには初期時点で長さ1000の配列が作られ、それぞれのインデックスに対してランダム値Xが割り振られると考えます。</p>
+<p>VC失効の際には、Issuerは失効したVCのXが寄与しなくなるようAccumlator Valueを再計算します。そして再計算したAccumulator Valueを含む新たなRevocation Registry EntryをLedgerに作成します。</p>
+<p>最後に、Revocation Registry Entryの”revoked”属性にて失効したVCのTail File上のインデックスを記録している理由について述べます。Proof提示の際のゼロ知識証明のために、IssuerはVC発行時、X以外にもう1つ別の値もHolderに与えます。それはそのVC以外のAccumulator Valueに寄与する因子群を合算した値です(以降Yとします)。HolderはXが寄与することの証明にYも使います。ここで問題なのは、自身のVC発行以降に異なるVCの失効でAccumulator Valueが更新されると、Yが最新の値ではなく古くなってしまう点です。ここでHolderは、そのVCの発行以降のRevocation Registry EntryのTransaction群を参照することで、 差分のX群を特定することができ、自身でYの更新をするわけです。</p>
+<p>（これは推測ですが、HolderがTail File上の値群を素に、Proof検証が通るようXとYを偽造することを防止するために、IssuerがHolderに渡すYには、Issuerのみが知るシークレットな値が含まれているのではと考えます。）</p>
+<h3 id="outline_1__3_6">(6) W3CのVC失効に関する仕様との比較</h3>
+<p>W3Cが抱える<a class="wp-editor-md-post-content-link" href="https://www.w3.org/TR/vc-data-model/" title="VCs Data Model">VCs Data Model</a>に準拠VC失効に関する仕様には、<a class="wp-editor-md-post-content-link" href="https://w3c-ccg.github.io/vc-status-rl-2020/">Revocation List 2020</a>と<a class="wp-editor-md-post-content-link" href="https://w3c.github.io/vc-status-list-2021/">Status List 2021</a>の2つがあります。（後者は前者の後継版で、仕組みは変わらないがデータモデルが若干変更されている理解でいます。）</p>
+<p>Indyと比較すると、Indyの方がHolderのプライバシー保護に優れるが、その分仕組みが複雑になっているという結論に至りました。以下、その個人的な見解の詳細です。</p>
+<h4 id="outline_1__3_6_1">共通部分</h4>
+<p>両者ともIssuerによるProof提示のトレースは起きません。</p>
+<p>Status List 2021は失効リストをビット配列として用意します。処理方式として、VerifierがIssuerにHolder VCに記載された配列のindexを渡すことはしません。VerifierはIssuerからビット配列を取得し、Verifier側の環境でindexのビット状態、つまりは失効状態を確認します。</p>
+<p>もしVerifierがIssuerにindexを渡し、Issuerから失効状態を返してもらうとなると、IssuerはあるVCがどのVerifierに提示されているのか、そのトレースができてしまうことになります。</p>
+<h4 id="outline_1__3_6_2">異なる部分</h4>
+<p>Holderの名寄せ(correlation)に対する対応が異なります。</p>
+<p>Status List 2021では、VC内に失効状態を管理するビット配列のindexを埋め込んでいるため、そのindexがVCの識別子になってしまってしまいます。これにより、悪意のVerifier同士が結託することで、Holderへの名寄せが起こる可能性が高まります。</p>
+<p>Indyでは、前述した通り、このindexをVerifierに明かさずに、配列に寄与することをZKPします。</p>
+<h2 id="outline_1__4">2.動作確認</h2>
+<p>では、ここからはACA-Pyを使った実際の動作確認に入っていきます。</p>
+<h3 id="outline_1__4_1">(1) 確認事項</h3>
+<p>以下を確認します。</p>
+<ul>
+<li>発行したVerifiable Credentialを失効できること。</li>
+<li>失効されたVerifiable Credentialを素にしたProofの検証に失敗すること。(無効なProofであることの確認)</li>
+</ul>
+<h3 id="outline_1__4_2">(2) 環境</h3>
+<p><a class="wp-editor-md-post-content-link" href="../wp-content/uploads/2022/05/aca-py-revoke-4.png"><img alt="" decoding="async" src="../wp-content/uploads/2022/05/aca-py-revoke-4-1024x824.png"/></a></p>
+<p>上図の通り、ローカル環境にて以下を準備します。（数字は各OSSのバージョンです。）</p>
+<ul>
+<li>Issuer (<a class="wp-editor-md-post-content-link" href="https://github.com/hyperledger/aries-cloudagent-python">ACA-Py: 0.7.3</a>)</li>
+<li>Verifier (ACA-Py: 0.7.3)</li>
+<li>擬似的Holder (ACA-Py: 0.7.3)</li>
+<li>Indy Ledger (<a class="wp-editor-md-post-content-link" href="https://github.com/bcgov/von-network">bcgov/von-network: 1.7.2</a>)</li>
+<li>Tail Server (<a class="wp-editor-md-post-content-link" href="https://github.com/bcgov/indy-tails-server">bcgov/indy-tail-server: 1.0.0</a>)</li>
+</ul>
+<p>四角で表現された要素は全てDockerコンテナ、カッコ内は利用するフレームワーク/ソフトウェアです。</p>
+<h3 id="outline_1__4_3">(3) ACA-PyにおけるRevocation</h3>
+<p>検証に入る前に、ACA-PyのRevocation周りの起動パラメーターとAdmin API Endpointについて簡単に述べておきます。</p>
+<h4 id="outline_1__4_3_1">起動パラメーター</h4>
+<p>Revocationに関する起動パラメーターには以下のものが用意されています。</p>
+<ul>
+<li><strong>tails-server-base-url</strong>
+<ul>
+<li>Tail ServerのURLです。</li>
+</ul>
+</li>
+<li><strong>tails-server-upload-url</strong>
+<ul>
+<li>IssuerがTail FileをアップロードするURLです。</li>
+<li>デフォルトではtail-server-base-urlの値です。</li>
+</ul>
+</li>
+<li><strong>notify-revocation</strong>
+<ul>
+<li>Issuer向けのパラメーターです。</li>
+<li>IssuerがVCを失効したときに、そのVCのオーナーであるHolderに(DIDCommで)通知を飛ばすか否かと設定します。</li>
+<li><a class="wp-editor-md-post-content-link" href="https://github.com/hyperledger/aries-rfcs/tree/main/features/0721-revocation-notification-v2">Aries RFC 0721: Revocation Notification</a></li>
+</ul>
+</li>
+<li><strong>monitor-revocation-notification</strong>
+<ul>
+<li>Holder向けのパラメーターです。</li>
+<li>IssuerからVC失効の通知が来た際に、Holder自身のWebhookをコールするか否かを設定します。</li>
+</ul>
+</li>
+</ul>
+<h4 id="outline_1__4_3_2">Admin API Endpoint</h4>
+<p>次にAdmin APIが構えるRevocationに関するEndpointは以下の通りです。</p>
+<p><a class="wp-editor-md-post-content-link" href="../wp-content/uploads/2022/05/aca-py-revoke-1.png"><img alt="" decoding="async" src="../wp-content/uploads/2022/05/aca-py-revoke-1-1024x669.png"/></a></p>
+<p>Revocation Registryを作り前述のTransactionをLedgerに作成したり、VCを失効してそれをLedgerに同期することなどができることがわかります。</p>
+<h3 id="outline_1__4_4">(4) フロー</h3>
+<p>以下のフローに従い進めていきます。</p>
+<ol>
+<li>von-networkおよびVerifier役のACA-Py起動</li>
+<li>Tail Serverの起動</li>
+<li>IssuerおよびHolder役のACA-Py起動</li>
+<li>IssuerによるTransaction(Schema、Credential Definition)の作成</li>
+<li>Revocation Registryの確認</li>
+<li>IssuerによるVCの発行</li>
+<li>IssuerによるVCの失効</li>
+<li>Revocation Registry Entryの確認</li>
+<li>Proof検証が失敗することの確認</li>
+</ol>
+<p>それではこのフローに従って進めていきます。</p>
+<h4 id="outline_1__4_4_1">1. von-networkおよびVerifier役のACA-Pyの起動</h4>
+<p>前述の拙著(c)をご参照ください。</p>
+<h4 id="outline_1__4_4_2">2. Tail Serverの起動</h4>
+<p>開発用のIndy Ledgerであるvon-networkを開発するカナダブリティッシュ・コロンビア州がGitHubで<a class="wp-editor-md-post-content-link" href="https://github.com/bcgov/indy-tails-server">Tail Server</a>を提供しています。</p>
+<p>GitHubからリポジトリをクローンします。</p>
+<pre><code class="language-bash line-numbers">git clone https://github.com/bcgov/indy-tails-server.git -b v1.0.0 --depth 1
+</code></pre>
+<p>私の場合、docker-compose.ymlを少々修正しました。具体的には、IssuerとHolderがTail Serverにアクセス可能になるよう、Docker内のIssuerとHolderのACA-Pyが所属するネットワークに、このTail Serverも含めるように修正しました。</p>
+<p>起動コマンドが用意されています。</p>
+<pre><code class="language-bash line-numbers">./manage start
+
+# 停止は以下のコマンドでした。
+./manage stop
+</code></pre>
+<h4 id="outline_1__4_4_3">3. HolderおよびIssuer役のACA-Pyの起動</h4>
+<p>前述の拙著(c)のdocker-compose.ymlの内容に以下のパラメーターを追加します。</p>
+<pre><code class="language-bash line-numbers">--tails-server-base-url　&lt;url&gt;
+</code></pre>
+<h4 id="outline_1__4_4_4">4. IssuerによるTransaction(Schema、Credential Definition)の作成</h4>
+<p>VCの中身は何でも良いのですが、今回は”社員証”にして以下のClaimを持つようにします。</p>
+<ul>
+<li>社員番号</li>
+<li>名前</li>
+<li>部署</li>
+</ul>
+<p>まずはSchemaを作成します。</p>
+<pre><code class="language-bash line-numbers"># request
+curl -X 'POST' \
+  'http://localhost:8031/schemas' \
+  -H 'accept: application/json' \
+  -H 'Content-Type: application/json' \
+  -d '{
+  "attributes": [
+    "employee_id","name","department"
+  ],
+  "schema_name": "employee",
+  "schema_version": "2.0"
+}'
+
+#response
+{
+  "schema_id": "Vtw2qgmuMVy3rk2ipw7Vxt:2:employee:2.0",
+  "schema": {
+    "ver": "1.0",
+    "id": "Vtw2qgmuMVy3rk2ipw7Vxt:2:employee:2.0",
+    "name": "employee",
+    "version": "2.0",
+    "attrNames": [
+      "department",
+      "name",
+      "employee_id"
+    ],
+    "seqNo": 32
+  }
+}
+</code></pre>
+<p>Ledger上でも確認します。<br/>
+<a class="wp-editor-md-post-content-link" href="../wp-content/uploads/2022/05/aca-py-revoke-5.png"><img alt="" decoding="async" src="../wp-content/uploads/2022/05/aca-py-revoke-5-1024x581.png"/></a></p>
+<p>次にCredential Definitionを作成します。<br/>
+上記で作成したSchemaのID、Revocation Registryで扱うVCの上限値(revocation_registry_size)、このCredential Definition作成時に自動でRevocation Registryを作るかどうか(support_revocation)を指定します。</p>
+<pre><code class="language-bash line-numbers"># request
+curl -X 'POST' \
+  'http://localhost:8031/credential-definitions' \
+  -H 'accept: application/json' \
+  -H 'Content-Type: application/json' \
+  -d '{
+  "schema_id": "Vtw2qgmuMVy3rk2ipw7Vxt:2:employee:2.0",
+  "revocation_registry_size": 1000,
+  "support_revocation": true,
+  "tag": "1"
+}'
+
+# response
+{
+  "credential_definition_id": "Vtw2qgmuMVy3rk2ipw7Vxt:3:CL:32:1"
+}
+</code></pre>
+<p>Ledger上でも確認します。<br/>
+<a class="wp-editor-md-post-content-link" href="../wp-content/uploads/2022/05/aca-py-revoke-6.png"><img alt="" decoding="async" src="../wp-content/uploads/2022/05/aca-py-revoke-6-1024x692.png"/></a></p>
+<h4 id="outline_1__4_4_5">5. Revocation Registryの確認</h4>
+<p>上記4でCredential Definitionを作成するときに、”support_revocation:true”に設定していたため、Credential Definitionと同時にRevocation Registry Definitionも作成されます。</p>
+<pre><code class="language-bash line-numbers"># request
+curl -X 'GET' \ 'http://localhost:8031/revocation/registry/Vtw2qgmuMVy3rk2ipw7Vxt%3A4%3AVtw2qgmuMVy3rk2ipw7Vxt%3A3%3ACL%3A32%3A1%3ACL_ACCUM%3Ac9a32814-a024-4ce3-a29c-30723ecc6aac' \
+  -H 'accept: application/json'
+
+# response
+{
+  "result": {
+    "max_cred_num": 1000,
+    "revoc_reg_entry": {
+      "ver": "1.0",
+      "value": {
+        "accum": "21 11EAF11256BBAD50054553FF9B5C8A00A2EE5BAD48A408C78CCD40BED15DA71CC 21 1205A36610385D6A4077A159648E8A4AC5E63D1AEC80140787ECE6BCAA3611DAB 6 74C9FF9EF2A222626DC8BB1A6CBDD27B260758BCB4D3A280E82A576E1C90A9C5 4 1AD1902435D1ACD78B78334FF65CDF2B54364E8C48A3BBDBB71B3526882071F0 6 7AA9A633C5D191C6155BF26DD5C795FC53B47D8A2B6025A01B4253A5EB7516CC 4 07DF6CCFD61646BD7DAECC4292DC38C609C3FB1FC3788EC0BFB86956966BA768"
+      }
+    },
+    "pending_pub": [],
+    "updated_at": "2022-06-09T04:29:33.577769Z",
+    "revoc_def_type": "CL_ACCUM",
+    "tails_public_uri": "http://172.19.0.6:6543/Vtw2qgmuMVy3rk2ipw7Vxt:4:Vtw2qgmuMVy3rk2ipw7Vxt:3:CL:32:1:CL_ACCUM:c9a32814-a024-4ce3-a29c-30723ecc6aac",
+    "created_at": "2022-06-09T04:29:27.700095Z",
+    "revoc_reg_id": "Vtw2qgmuMVy3rk2ipw7Vxt:4:Vtw2qgmuMVy3rk2ipw7Vxt:3:CL:32:1:CL_ACCUM:c9a32814-a024-4ce3-a29c-30723ecc6aac",
+    "record_id": "c9a32814-a024-4ce3-a29c-30723ecc6aac",
+    "tag": "c9a32814-a024-4ce3-a29c-30723ecc6aac",
+    "tails_hash": "CrF3Vuca7tzykrtnxiXrfsWu36ZjVMzLRPy1ZkikbVK3",
+    "issuer_did": "Vtw2qgmuMVy3rk2ipw7Vxt",
+    "revoc_reg_def": {
+      "ver": "1.0",
+      "id": "Vtw2qgmuMVy3rk2ipw7Vxt:4:Vtw2qgmuMVy3rk2ipw7Vxt:3:CL:32:1:CL_ACCUM:c9a32814-a024-4ce3-a29c-30723ecc6aac",
+      "revocDefType": "CL_ACCUM",
+      "tag": "c9a32814-a024-4ce3-a29c-30723ecc6aac",
+      "credDefId": "Vtw2qgmuMVy3rk2ipw7Vxt:3:CL:32:1",
+      "value": {
+        "issuanceType": "ISSUANCE_BY_DEFAULT",
+        "maxCredNum": 1000,
+        "publicKeys": {
+          "accumKey": {
+            "z": "1 1D72FA3E85937C59D0DD8D5DEEDBDCABE14D89AE773B8DE9575333386278F7E9 1 0DA1B6506417D5CE11F74AC6E85456E8DA37DCABDF7E9D1927529B964ADFC63F 1 16B1261B92860EA9ACF498EFF1E643B5A71D4082A438093A7E894AB22C27BD16 1 1D2C46844FEBDB275B8E2CEFABC1EDF878B6F29C7FEB3279956C97A1B46E787D 1 15C440E26334E75048D5E2619D15FACFECCED5A1FEFF67C9F7C822EFF6E3A374 1 23BBEF3B305D306CC4EABEA417F0335B8D1522FCF484168BE2A94AFBAB62EE78 1 214E86800ABC1D2F23AC2D230CD7FBA1582B38EC98893551A50D26D70F5CE880 1 0201A1F3B55A93839C92A38DFF09E842FB83CAC583F9F088FE7ECA7D21E1E3C6 1 030E97D155C468D0FE637F4E452873F11B9C1E4D7B1793BFCAA9F28BB9FE7ADD 1 17B06895822481D0427998E5A5209F4269F9D1A87D611C7FE6442E90450C2D15 1 0F2D7E9A163DFF71802518D3B014823CB389E78F0C070B4532F3151CCAC5B297 1 09874FB834FF726845C8181E19F368E100A8C702D258651B94ABE17AF692438A"
+          }
+        },
+        "tailsHash": "CrF3Vuca7tzykrtnxiXrfsWu36ZjVMzLRPy1ZkikbVK3",
+        "tailsLocation": "http://172.19.0.6:6543/Vtw2qgmuMVy3rk2ipw7Vxt:4:Vtw2qgmuMVy3rk2ipw7Vxt:3:CL:32:1:CL_ACCUM:c9a32814-a024-4ce3-a29c-30723ecc6aac"
+      }
+    },
+    "state": "active",
+    "tails_local_path": "/home/indy/.indy_client/tails/Vtw2qgmuMVy3rk2ipw7Vxt:4:Vtw2qgmuMVy3rk2ipw7Vxt:3:CL:32:1:CL_ACCUM:c9a32814-a024-4ce3-a29c-30723ecc6aac/CrF3Vuca7tzykrtnxiXrfsWu36ZjVMzLRPy1ZkikbVK3",
+    "cred_def_id": "Vtw2qgmuMVy3rk2ipw7Vxt:3:CL:32:1"
+  }
+}
+</code></pre>
+<p>Ledger上でも確認します。<br/>
+<a class="wp-editor-md-post-content-link" href="../wp-content/uploads/2022/05/aca-py-revoke-7.png"><img alt="" decoding="async" src="../wp-content/uploads/2022/05/aca-py-revoke-7-1024x503.png"/></a></p>
+<p>続いて、Revocation Registry Entryの初期Trasanctionの確認です。<br/>
+このAccumulator Valueの値は、Tail File上の全ての因子が寄与した結果のモノだと考えます。<br/>
+<a class="wp-editor-md-post-content-link" href="../wp-content/uploads/2022/05/aca-py-revoke-10.png"><img alt="" decoding="async" src="../wp-content/uploads/2022/05/aca-py-revoke-10-1024x359.png"/></a></p>
+<p>最後にTail Serverのログを確認すると、IssuerがTail Fileをアップロードしている様子が見て取れます。<br/>
+<a class="wp-editor-md-post-content-link" href="../wp-content/uploads/2022/05/aca-py-revoke-8.png"><img alt="" decoding="async" src="../wp-content/uploads/2022/05/aca-py-revoke-8-1024x37.png"/></a></p>
+<h4 id="outline_1__4_4_6">6. IssuerによるVCの発行</h4>
+<p>まずIssuerとHolderの間にコネクションを張ります。詳細は割愛します。</p>
+<p>IssuerからVC発行オファーを出します。</p>
+<pre><code class="language-bash line-numbers"># request
+curl -X 'POST' \
+  'http://localhost:8031/issue-credential/send-offer' \
+  -H 'accept: application/json' \
+  -H 'Content-Type: application/json' \
+  -d '{
+  "auto_remove": false,
+  "comment": "vc offer",
+  "connection_id": "5e66ac87-2352-42d8-9323-24606ce908ae",
+  "cred_def_id": "Vtw2qgmuMVy3rk2ipw7Vxt:3:CL:32:1",
+  "credential_preview": {
+    "@type": "did:sov:BzCbsNYhMrjHiqZDTUASHg;spec/issue-credential/1.0/credential-preview",
+    "attributes": [
+      {
+        "name": "name",
+        "value": "Alice"
+      },
+      {
+        "name": "department",
+        "value": "R&amp;D"
+      },
+      {
+        "name":"employee_id",
+        "value": "12345"
+      }
+    ]
+  },
+  "trace": true
+}'
+
+# reponse
+{
+  "role": "issuer",
+  "schema_id": "Vtw2qgmuMVy3rk2ipw7Vxt:2:employee:2.0",
+  "credential_offer_dict": {
+    "@type": "did:sov:BzCbsNYhMrjHiqZDTUASHg;spec/issue-credential/1.0/offer-credential",
+    "@id": "3f8d2e23-660c-4a91-b484-f1333a3018db",
+    "~thread": {},
+    "~trace": {
+      "target": "log",
+      "full_thread": true,
+      "trace_reports": []
+    },
+    "comment": "vc offer",
+    "offers~attach": [
+      {
+        "@id": "libindy-cred-offer-0",
+        "mime-type": "application/json",
+        "data": {
+          "base64": "eyJzY2hlbWFfaWQiOiAiVnR3MnFnbXVNVnkzcmsyaXB3N1Z4dDoyOmVtcGxveWVlOjIuMCIsICJjcmVkX2RlZl9pZCI6ICJWdHcycWdtdU1WeTNyazJpcHc3Vnh0OjM6Q0w6MzI6MSIsICJrZXlfY29ycmVjdG5lc3NfcHJvb2YiOiB7ImMiOiAiNDM1MjgzODg4MTcyNzE4MzkzNjE3MTY5MTcwMDQ4NjAxNjIwMDMwOTc1NDc4Mzg3MzAxMTA3NzgzMDM0MTUyODA5NTA5OTU0NDI4NjQiLCAieHpfY2FwIjogIjEwMzY5Mjg4NDQ5NzE0MTcxODUyNTcyNDUzNzU5MDkyMTIwOTYxOTI0MDg5OTAwNzc1MzU1NDQ2OTY5OTc2MjUxNzMyMzkxNjc1OTAxMTYyODIyNzA1MDg5NjMxMzIxMTY2NjE2ODYxMTMxMTAzMzg0OTE1MjI2MzYxOTc2ODIzMTgxNjQ2MTUyNjAwODI0NjMyMTMzMzE4NDQ0NDA0MDA3NjQzODkzNDI2MDgzMjgwMjUyODg1NTExODYzMTU0MjAzNzk0NTQ0MTM1NjQyMTk4NTM1NDk3NzM4NjU3Nzk4NjkxMjQ3ODAxMzA5MDkyNjIzNzc5NDY1MTU4NTc2ODE4ODQyNTE0MzY0OTU2OTU0NjEyMzUzMTUxMTk5Mzk1MDQxMzgzODE5NDQ4NjEwMzQ4ODIyOTQxOTk0MjEzNzQ4MjQ1NjcwOTc0NDQ3MjIxNTM5MzY3Mjg4MTYyMDI3ODYyMzQwODI3NTYwNTkyNzc0MjUwMjczODI1MTIyNDkzNjEzOTAzNTIxNDI5OTAyNzk1MzIxNzkyNDAwMjQ2NTM2MDIxMTUzMjQ2Mzg5MTQ3OTAxNTc4MTM3ODAzNDYxMDI0MTQyMjU3NjEzOTE5MDcyNzQ1NDM2NzI3OTUwMjEyNTYwOTMzNjAwMDM1NzM1MzkwNDQ1Nzc1MTA2MjAxMTU2OTk5NTgxMjk2NzA3NTAwMDgyNzM0MjY4NjkzNTQxNzI4NTY3MzA5MzM4NDUzMTY1MDk1MzU3NTE1OTEwMTM3MTkzMDkwODk4NjIzNTAzMjM1NTE2MTM0NDk2NzM2NDUxNDM3MzExODk4Njg2NDM2NTg2NjM3NzQxMjg0MzU5Njc5NjUzNzQ2ODA4MTMzNjUyMTEwMTQ4NTE2ODAxMTU3MDY2NTMzOTg1MDQ0MTcwNjgyNDY1NzAiLCAieHJfY2FwIjogW1sibmFtZSIsICIxMDI5NTIyMDkzMzMyMjg3MzEyNTU0NjIwODk4NDg3NTY1MTkyNzA5ODc0MjQ3NjQ1NzUyNTA4NTQ1MTA0MzIwMDg0MTQ1OTY5MzEzMTAzMzA1ODcxNDcwNTYwOTQ3OTMwNjY1MzA1NDE1NTU3MDQwMDA4MTU4OTAxNzkyMzcxODU0NTYxNzEyODg5NjM3NTQwNTQwMDUwNzMxODA0NTEzNDk1NTgzNjcwNjYyMDU5ODU5MjEwMjUzMzc2Mjk4MzM2NjY1NzgzNTk5MDIzMTc2NjYxNTU2MTg2NTMwNDM2ODkwMTM3ODk2MjU4NzQ3ODY0NjY0ODc0MzQ0ODA2ODkxMjkzOTg2NTkwNTgzNDMzOTc3NDAzODE1NDI5NTM0MjY3NjE0MDk3NDUxNjY0MjExOTc1ODU3MzUxNDQ1MjA3MjExMTI0NTU5ODcwNzUzNDMyMjQ5NTM5MDMzODYyMDc2MTMyMTA4NDI3OTkyMDkwNzQwNjM2NzE1NjM4NTg0NzQ1NTY4NzMxODk2MjM2NzkxMzM0NzcwNzg3NzQ3OTMxNzIxMzE0ODI0NTYwNzQ2MDM5ODg1NDU3NDkxNjgxOTc0NjYzMzk4NjIyODgyMDM3NTg1NTM0MzI3MzEyOTU4NTYzNDk4MzAxMjUxMjE2NjkxMDM5Mzg1NzIxMjI5NjE3MDAzNDQwMDAxNjE4Nzg4NDY2MzI0NzAwNTI4MzQ2ODgxNTQ1ODc5NDE4ODY5NzY4ODI5MDE3NDQxNzcyMTkwNDkwNDM2OTcwMDE0ODU0Njc1NDk4NjE1MzYyMTA5NzgzOTM2MzU0OTE4MTU3NDc3MjczMTA3OTQ4MTI2MTYwNDIzMDk5Nzk2ODU0MTY5NzEyMjA3NTIxNTU2MTI4OTcwMDE3OTcwOTY3NzYyNTM3ODk4Njc1MjMzIl0sIFsibWFzdGVyX3NlY3JldCIsICI0NTcwNDI1MDM0MTU2OTczMjA5MDQ3MTU1MjgzNDE3Mjk5ODI1OTM3MzM3ODUwMzA5OTQ1NzY5NTYyMDkxMTU2MDg3MDkwMTcyMzkyMzUzNDYxNjAxMjkyMDA5NTU3NDYyMzkxNDUxMzkxOTg1MzgwNzcwOTYxNTk1MTYwNzI5NjYxODkyNzIxNDgxNzg0MDY1NzU4NTUxNTk3MzI3Njk5NjUwMzk1NDc4MDA1OTMwOTIxMzQ2NzE5MTU5MTg1NTEyMjAxMzA0Nzc3MzU4NzQwNzkxODYwMjY5OTE0NTQ3OTk3OTkzMzc0NDIwMTk0MTA4Mjg0MTg1MDU2MDA4MDY3NjczMDU4MzYzMTE3NjUxOTUyMDE5NjExMDkxMTQyOTQxMTQxODIyMDAyMTQ1MzcwOTc1NTIxOTE2NzYyMjQ0NDIzNjc5NTY0MTU0NDc0NzI3NjQ0OTczMjIzMDEwNjIxOTAwODA3MzA5NzQ2Nzk1MjAyNzUyMTYzNTYyMDI2MzU5MTY4NDczNzU3MDUzNTQ4Njc4NzM3MDMwNjY1NDg5NzIxMjA0NTAzNTQxMzk1OTM1MjM0OTg2NjcxMzg0Njc1NTUwNzgyOTAzMDgzMDk0MDExMjM5NDUwMTY5Njg1NTE1NDA1MzkyMTc4MjE3NTc2Nzk2NzUzOTA3Nzk0MjcxNzQ4ODMxODgzNDY5NzUyODcxMDM0ODA3MzY5Mjc0NzMxNTI2NzU4MDQzNTg3NDk3MTAyODc5NTg4MTkxNzgyODAwNTU4MzExMzYxNzU1MTk3ODM0NjY0MTk4MjQ4NzQ3NjkwNDE5NjY5OTYwODU2Nzk2Mjc1MjQ4Mzk2NjExMDExNTkxODQyNDgxNzQ1NjU4NjU0NDkzODYxNjg0NTI4Nzc4MDg0MjM4MzQzMzY3MjMzOTE4NzAiXSwgWyJkZXBhcnRtZW50IiwgIjU1OTYyMTc5NzIyOTg1OTYyOTYwODcyODA5MjE3NzM1ODA4MjEwNDQ2MDQ3MzQ2NjAzMzgzMDAwMzA0NzY1MDQ4OTEzNDY3ODk5MDg2NzEyOTk4NDA5OTcxMjQwMDYyMTY0Mjg2NTUyMTE3NDQ5OTQzNDk5NTk0NDA5ODUyMzYxMTYyMjc1OTAwODQ0NzY1NzI5ODg4NzY2MzgyNTQyNDI2NzQ4Nzk2MTkxMzA1Mzc1NjUyNDUxNjkyNDM5NjI5NjQxNTkzOTI3MTI4MDI4MDg1MTU0NTY4OTU0NjY3MDMzNTUwMTU2NzQ0ODM5MjcxMzk0NDA3NjE4NzE4OTY5MTQ5NzM4OTAxMzkwMzU4MTU0Mjg0NjA5NDY0Njc1MzEzMTUxOTgyMDE2NDg5OTM0NjA5MDE3MTczODc1Mzc0MTM5MDYwNzY5MzY5MjYzNzgzMDQ1Nzk4NzcwNDYxOTM4Nzc5NjM5NzA2MDUzNTA5NDk1NTkwODY3MDEzMjI1NDg3NjAzMjY4MDI3NTI3MzQzNTYyMzgzOTYyNjEyMzk5NjM3NTg2NTcwMjU0NTQwNzMyNzY0MTE1NzAxNTEzOTQ1ODE3MDE5NTAxNDU1OTAwMDgwMzAyMTA3NDE3NTQ3NTU4MjM1NzY3NjA2Mzk1NDI0OTE4ODMwODU2NTAxNDU3MzQ4OTkyMDM1MzE2MTY4MDM5NjcxNzU1MTU0NTE1MTQ0NDcwMDQ1MTA1ODQ5Mjc0MjAwMDE5OTQzNjc4MTc4MjM1ODI2OTI2NTQ1NzczNTU0NzgxMDE3MTU3MDk4OTA0OTc0Nzk0OTU1MTI3MTMwNzQwMTE4MzQzNjY1Mjk0NTk1MjU3MjYxNzIzNTE1NDgwNTgzMDY5MjE4NDM2NjYzMDkyMTg5MzY3NDEyNjIxNTg3MTU0MjA5OSJdLCBbImVtcGxveWVlX2lkIiwgIjQ3MTE5NTk0ODgzMzM4MDI2NzM3MDIyOTk0NTM1NTkxODY4MTMyNTQ5OTgxNDM1NTU2MjQ4MDE0NTk1OTUxNjUyNTYyNTc2NzU2NTQ0NDQ5MDgxMzIxNTkyODk0NjExNjgwODc2NjM0NDYxMjM3Mzk1MzAxNTc3Nzk5NTA3MjYwODM2Mjk4Mzg0MzU4NzQwMDY4NzczOTUyNzc1MDM1OTcyNDQ2NjE1OTgyNzI2OTcyNTc1NDg5NTExMjgzNDA4MjMwNDEzMzA2MDg0Nzk2OTU5NzE2NzE3NzA0NzcwMTMxNDQ0MzMwOTQwMDE1MTc1OTk4MjQ0ODg3OTU5MTc3NzI4MTA3MTM1NzE0MTM5MDY5Mjg4OTExOTg4MzgyMzg1NzYzMTgxMTk5MTkxOTI3NjUzNTc0NzY0ODExNjM3MzY2ODYyNzkyMTQ0OTkxOTM4NjU0MzM4Mzg4NDc4NDg0MDQzNTc0MzU4OTE2MDMyMzc4NjE3MjA3MDA1NjQxOTUyOTMyMDE0MTI0OTY4ODA0Nzc5Nzc5MTAxNzk5OTUzMzI1NTQ2MjgyMzg5NzEwNDMxNTkwOTE5OTQ1NDIzMzQ0MTQ3MDg0MTU5OTg5MzM5NTcwMDg1Nzk0OTA0MjEyNzM2NTYwNTMxOTQyMzYzODExMjg4MDEzMzMxMDQzMDkyNjMzNTg2OTc0NzQ3MTI4NjYwNTg1MjU1ODY3Mjc5NDU0MDIyNzU4MTI5OTI0NTk1MjgxNDI1NjI3OTg1NzAwOTUyMDY5NTkxMDA2MDYwNDI0Mjc3OTk5MDM2MTI3NDIyNDE1MDI3NTQxNDExMzY4NzYxNTc4MDExNzE1NTIxNTU4ODY2NDE2MTYxMDIwNDYyMTk4OTU4Njc3OTc3OTE5MzUxMzA0OTcyMjk5MDM5NDA3NjI3NjQ2OCJdXX0sICJub25jZSI6ICI1OTI5ODAyODgyNjE0NjcxMTA0ODU3NyJ9"
+        }
+      }
+    ],
+    "credential_preview": {
+      "@type": "did:sov:BzCbsNYhMrjHiqZDTUASHg;spec/issue-credential/1.0/credential-preview",
+      "attributes": [
+        {
+          "name": "name",
+          "value": "Alice"
+        },
+        {
+          "name": "department",
+          "value": "R&amp;D"
+        },
+        {
+          "name": "employee_id",
+          "value": "12345"
+        }
+      ]
+    }
+  },
+  "credential_exchange_id": "ee6aee58-0628-4fd3-abd9-7b681c9ebb39",
+  "initiator": "self",
+  "state": "offer_sent",
+  "auto_remove": false,
+  "updated_at": "2022-06-10T04:10:51.597006Z",
+  "credential_offer": {
+    "schema_id": "Vtw2qgmuMVy3rk2ipw7Vxt:2:employee:2.0",
+    "cred_def_id": "Vtw2qgmuMVy3rk2ipw7Vxt:3:CL:32:1",
+    "nonce": "59298028826146711048577",
+    "key_correctness_proof": {
+      "c": "43528388817271839361716917004860162003097547838730110778303415280950995442864",
+      "xz_cap": "1036928844971417185257245375909212096192408990077535544696997625173239167590116282270508963132116661686113110338491522636197682318164615260082463213331844440400764389342608328025288551186315420379454413564219853549773865779869124780130909262377946515857681884251436495695461235315119939504138381944861034882294199421374824567097444722153936728816202786234082756059277425027382512249361390352142990279532179240024653602115324638914790157813780346102414225761391907274543672795021256093360003573539044577510620115699958129670750008273426869354172856730933845316509535751591013719309089862350323551613449673645143731189868643658663774128435967965374680813365211014851680115706653398504417068246570",
+      "xr_cap": [
+        [
+          "name",
+          "1029522093332287312554620898487565192709874247645752508545104320084145969313103305871470560947930665305415557040008158901792371854561712889637540540050731804513495583670662059859210253376298336665783599023176661556186530436890137896258747864664874344806891293986590583433977403815429534267614097451664211975857351445207211124559870753432249539033862076132108427992090740636715638584745568731896236791334770787747931721314824560746039885457491681974663398622882037585534327312958563498301251216691039385721229617003440001618788466324700528346881545879418869768829017441772190490436970014854675498615362109783936354918157477273107948126160423099796854169712207521556128970017970967762537898675233"
+        ],
+        [
+          "master_secret",
+          "457042503415697320904715528341729982593733785030994576956209115608709017239235346160129200955746239145139198538077096159516072966189272148178406575855159732769965039547800593092134671915918551220130477735874079186026991454799799337442019410828418505600806767305836311765195201961109114294114182200214537097552191676224442367956415447472764497322301062190080730974679520275216356202635916847375705354867873703066548972120450354139593523498667138467555078290308309401123945016968551540539217821757679675390779427174883188346975287103480736927473152675804358749710287958819178280055831136175519783466419824874769041966996085679627524839661101159184248174565865449386168452877808423834336723391870"
+        ],
+        [
+          "department",
+          "559621797229859629608728092177358082104460473466033830003047650489134678990867129984099712400621642865521174499434995944098523611622759008447657298887663825424267487961913053756524516924396296415939271280280851545689546670335501567448392713944076187189691497389013903581542846094646753131519820164899346090171738753741390607693692637830457987704619387796397060535094955908670132254876032680275273435623839626123996375865702545407327641157015139458170195014559000803021074175475582357676063954249188308565014573489920353161680396717551545151444700451058492742000199436781782358269265457735547810171570989049747949551271307401183436652945952572617235154805830692184366630921893674126215871542099"
+        ],
+        [
+          "employee_id",
+          "471195948833380267370229945355918681325499814355562480145959516525625767565444490813215928946116808766344612373953015777995072608362983843587400687739527750359724466159827269725754895112834082304133060847969597167177047701314443309400151759982448879591777281071357141390692889119883823857631811991919276535747648116373668627921449919386543383884784840435743589160323786172070056419529320141249688047797791017999533255462823897104315909199454233441470841599893395700857949042127365605319423638112880133310430926335869747471286605852558672794540227581299245952814256279857009520695910060604242779990361274224150275414113687615780117155215588664161610204621989586779779193513049722990394076276468"
+        ]
+      ]
+    }
+  },
+  "thread_id": "3f8d2e23-660c-4a91-b484-f1333a3018db",
+  "credential_proposal_dict": {
+    "@type": "did:sov:BzCbsNYhMrjHiqZDTUASHg;spec/issue-credential/1.0/propose-credential",
+    "@id": "864bda0c-7015-4cad-8829-b796f000ea1f",
+    "~trace": {
+      "target": "log",
+      "full_thread": true,
+      "trace_reports": []
+    },
+    "comment": "vc offer",
+    "credential_proposal": {
+      "@type": "did:sov:BzCbsNYhMrjHiqZDTUASHg;spec/issue-credential/1.0/credential-preview",
+      "attributes": [
+        {
+          "name": "name",
+          "value": "Alice"
+        },
+        {
+          "name": "department",
+          "value": "R&amp;D"
+        },
+        {
+          "name": "employee_id",
+          "value": "12345"
+        }
+      ]
+    },
+    "cred_def_id": "Vtw2qgmuMVy3rk2ipw7Vxt:3:CL:32:1"
+  },
+  "auto_offer": false,
+  "trace": true,
+  "connection_id": "5e66ac87-2352-42d8-9323-24606ce908ae",
+  "created_at": "2022-06-10T04:10:51.597006Z",
+  "credential_definition_id": "Vtw2qgmuMVy3rk2ipw7Vxt:3:CL:32:1"
+}
+</code></pre>
+<p>次にHolderからVC発行リクエストを出します。</p>
+<pre><code class="language-bash line-numbers"># request
+curl -X 'POST' \
+  'http://localhost:8041/issue-credential/records/c68375ad-7b2c-4344-9ed6-2d43e20f4c49/send-request' \
+  -H 'accept: application/json' \
+  -d ''
+
+# response
+{
+  "schema_id": "Vtw2qgmuMVy3rk2ipw7Vxt:2:employee:2.0",
+  "initiator": "external",
+  "auto_remove": false,
+  "thread_id": "3f8d2e23-660c-4a91-b484-f1333a3018db",
+  "updated_at": "2022-06-10T04:13:52.104243Z",
+  "credential_proposal_dict": {
+    "@type": "did:sov:BzCbsNYhMrjHiqZDTUASHg;spec/issue-credential/1.0/propose-credential",
+    "@id": "ada6740d-94a2-401d-8410-b3df803638ed",
+    "schema_id": "Vtw2qgmuMVy3rk2ipw7Vxt:2:employee:2.0",
+    "credential_proposal": {
+      "@type": "did:sov:BzCbsNYhMrjHiqZDTUASHg;spec/issue-credential/1.0/credential-preview",
+      "attributes": [
+        {
+          "name": "name",
+          "value": "Alice"
+        },
+        {
+          "name": "department",
+          "value": "R&amp;D"
+        },
+        {
+          "name": "employee_id",
+          "value": "12345"
+        }
+      ]
+    },
+    "comment": "vc offer",
+    "cred_def_id": "Vtw2qgmuMVy3rk2ipw7Vxt:3:CL:32:1"
+  },
+  "credential_exchange_id": "c68375ad-7b2c-4344-9ed6-2d43e20f4c49",
+  "connection_id": "1e922492-940e-43e2-9268-c06ae4c7ed23",
+  "state": "request_sent",
+  "auto_offer": false,
+  "trace": true,
+  "credential_request_metadata": {
+    "master_secret_blinding_data": {
+      "v_prime": "15305770205102240170784567817271372644710343371550022872503365691240093150851486644479909441336454648663031708081945286685865419168446576349024216469151967788816908286631420999888728146500379488669296953584602569396470623040606012146710888643807486487255208029581331531369571740999892024887803426815535123193850219272552582597556069122477611601966400417149011918639751860613805391316757328704593003131511803642809531442890398462687111512153987994572543145816196045847498993313224099137373128897941491790216909630559430000730613569565452013265908654090082509229727943002157285556735894086824734493408740118776682266366390649024561084940816027",
+      "vr_prime": "1D6EA6A4BAF8DA3E915949D04B38D5BAAE5B8D5A5812B5FE9A2FFB1E89C987CC"
+    },
+    "nonce": "780368230261730679676771",
+    "master_secret_name": "revoke-holder-wallet"
+  },
+  "credential_request": {
+    "prover_did": "uknCtyaYnbfLCZzcYoq1g",
+    "cred_def_id": "Vtw2qgmuMVy3rk2ipw7Vxt:3:CL:32:1",
+    "blinded_ms": {
+      "u": "2654108041051076614837622051611587821609951914498798550575012043701953791412930792689028318462499045786188754121662199638909003471381204474947529555521333239775768659303330017096200685950998690797765723344800286288045793767121779555062463860464068687755336279215680250991710261630692657823848057999308702806829941901509625010907419507899797332876626073371240059731984796759233324195010078037398462400609219525940878511646394577379172505151690663555138840556333228570947037606809126232296052790553036585123102079808218407810278923121246030153501029804013114053176153478770502728710936401632030085552000433371083184084",
+      "ur": "1 0830F0405F498D62484DAA777262399E26B91EE2DADA7E72166F603F4ECAA388 1 10AC8AB2B0AEF50EEF6C33F46760E00B521D8057BB3B7896CBA38DE6D4C8D4BA 2 095E45DDF417D05FB10933FFC63D474548B7FFFF7888802F07FFFFFF7D07A8A8",
+      "hidden_attributes": [
+        "master_secret"
+      ],
+      "committed_attributes": {}
+    },
+    "blinded_ms_correctness_proof": {
+      "c": "108193927554951790886134619125769453934803554080485768282334857152800064468720",
+      "v_dash_cap": "1655991392743571386787461230060033656214701866685866949540831428557531093199711363202952463158214912207661470888255637191791825700672715202092290300643758722204214564829983679401668419629188696682098188446599633425499330079009374633341190956917049943101012446219532426277910025915068686866947161911235586111867637598321963662302919498215827069848727479020637185154856447153443588174637336686309333520270710602331445204801305414221475264648808296569492906189313609425741147069608287797899097592669442664070727823028645911163250407098865643662897576773332840844368299075422510482775204456208353691581749248825985034258562101911144757356276519745041914635382044695308112791921571703879971435727209471149340306442205210920",
+      "m_caps": {
+        "master_secret": "31949768915287456863415968710100752650736836791516609491699021329439323902960800188720980942855501134110607979678197722174969136188646545853248408079532404676896901226752798703858"
+      },
+      "r_caps": {}
+    },
+    "nonce": "780368230261730679676771"
+  },
+  "auto_issue": false,
+  "credential_definition_id": "Vtw2qgmuMVy3rk2ipw7Vxt:3:CL:32:1",
+  "created_at": "2022-06-10T04:10:51.748329Z",
+  "credential_offer": {
+    "schema_id": "Vtw2qgmuMVy3rk2ipw7Vxt:2:employee:2.0",
+    "cred_def_id": "Vtw2qgmuMVy3rk2ipw7Vxt:3:CL:32:1",
+    "nonce": "59298028826146711048577",
+    "key_correctness_proof": {
+      "c": "43528388817271839361716917004860162003097547838730110778303415280950995442864",
+      "xz_cap": "1036928844971417185257245375909212096192408990077535544696997625173239167590116282270508963132116661686113110338491522636197682318164615260082463213331844440400764389342608328025288551186315420379454413564219853549773865779869124780130909262377946515857681884251436495695461235315119939504138381944861034882294199421374824567097444722153936728816202786234082756059277425027382512249361390352142990279532179240024653602115324638914790157813780346102414225761391907274543672795021256093360003573539044577510620115699958129670750008273426869354172856730933845316509535751591013719309089862350323551613449673645143731189868643658663774128435967965374680813365211014851680115706653398504417068246570",
+      "xr_cap": [
+        [
+          "name",
+          "1029522093332287312554620898487565192709874247645752508545104320084145969313103305871470560947930665305415557040008158901792371854561712889637540540050731804513495583670662059859210253376298336665783599023176661556186530436890137896258747864664874344806891293986590583433977403815429534267614097451664211975857351445207211124559870753432249539033862076132108427992090740636715638584745568731896236791334770787747931721314824560746039885457491681974663398622882037585534327312958563498301251216691039385721229617003440001618788466324700528346881545879418869768829017441772190490436970014854675498615362109783936354918157477273107948126160423099796854169712207521556128970017970967762537898675233"
+        ],
+        [
+          "master_secret",
+          "457042503415697320904715528341729982593733785030994576956209115608709017239235346160129200955746239145139198538077096159516072966189272148178406575855159732769965039547800593092134671915918551220130477735874079186026991454799799337442019410828418505600806767305836311765195201961109114294114182200214537097552191676224442367956415447472764497322301062190080730974679520275216356202635916847375705354867873703066548972120450354139593523498667138467555078290308309401123945016968551540539217821757679675390779427174883188346975287103480736927473152675804358749710287958819178280055831136175519783466419824874769041966996085679627524839661101159184248174565865449386168452877808423834336723391870"
+        ],
+        [
+          "department",
+          "559621797229859629608728092177358082104460473466033830003047650489134678990867129984099712400621642865521174499434995944098523611622759008447657298887663825424267487961913053756524516924396296415939271280280851545689546670335501567448392713944076187189691497389013903581542846094646753131519820164899346090171738753741390607693692637830457987704619387796397060535094955908670132254876032680275273435623839626123996375865702545407327641157015139458170195014559000803021074175475582357676063954249188308565014573489920353161680396717551545151444700451058492742000199436781782358269265457735547810171570989049747949551271307401183436652945952572617235154805830692184366630921893674126215871542099"
+        ],
+        [
+          "employee_id",
+          "471195948833380267370229945355918681325499814355562480145959516525625767565444490813215928946116808766344612373953015777995072608362983843587400687739527750359724466159827269725754895112834082304133060847969597167177047701314443309400151759982448879591777281071357141390692889119883823857631811991919276535747648116373668627921449919386543383884784840435743589160323786172070056419529320141249688047797791017999533255462823897104315909199454233441470841599893395700857949042127365605319423638112880133310430926335869747471286605852558672794540227581299245952814256279857009520695910060604242779990361274224150275414113687615780117155215588664161610204621989586779779193513049722990394076276468"
+        ]
+      ]
+    }
+  },
+  "role": "holder"
+}
+</code></pre>
+<p>次にIssuerからVCを発行します。</p>
+<pre><code class="language-bash line-numbers"># request
+curl -X 'POST' \
+  'http://localhost:8031/issue-credential/records/ee6aee58-0628-4fd3-abd9-7b681c9ebb39/issue' \
+  -H 'accept: application/json' \
+  -H 'Content-Type: application/json' \
+  -d '{
+  "comment": "issue Alices employee card."
+}'
+
+# response
+{
+  "role": "issuer",
+  "schema_id": "Vtw2qgmuMVy3rk2ipw7Vxt:2:employee:2.0",
+  "credential_offer_dict": {
+    "@type": "did:sov:BzCbsNYhMrjHiqZDTUASHg;spec/issue-credential/1.0/offer-credential",
+    "@id": "3f8d2e23-660c-4a91-b484-f1333a3018db",
+    "~thread": {},
+    "~trace": {
+      "target": "log",
+      "full_thread": true,
+      "trace_reports": []
+    },
+    "comment": "vc offer",
+    "offers~attach": [
+      {
+        "@id": "libindy-cred-offer-0",
+        "mime-type": "application/json",
+        "data": {
+          "base64": "eyJzY2hlbWFfaWQiOiAiVnR3MnFnbXVNVnkzcmsyaXB3N1Z4dDoyOmVtcGxveWVlOjIuMCIsICJjcmVkX2RlZl9pZCI6ICJWdHcycWdtdU1WeTNyazJpcHc3Vnh0OjM6Q0w6MzI6MSIsICJrZXlfY29ycmVjdG5lc3NfcHJvb2YiOiB7ImMiOiAiNDM1MjgzODg4MTcyNzE4MzkzNjE3MTY5MTcwMDQ4NjAxNjIwMDMwOTc1NDc4Mzg3MzAxMTA3NzgzMDM0MTUyODA5NTA5OTU0NDI4NjQiLCAieHpfY2FwIjogIjEwMzY5Mjg4NDQ5NzE0MTcxODUyNTcyNDUzNzU5MDkyMTIwOTYxOTI0MDg5OTAwNzc1MzU1NDQ2OTY5OTc2MjUxNzMyMzkxNjc1OTAxMTYyODIyNzA1MDg5NjMxMzIxMTY2NjE2ODYxMTMxMTAzMzg0OTE1MjI2MzYxOTc2ODIzMTgxNjQ2MTUyNjAwODI0NjMyMTMzMzE4NDQ0NDA0MDA3NjQzODkzNDI2MDgzMjgwMjUyODg1NTExODYzMTU0MjAzNzk0NTQ0MTM1NjQyMTk4NTM1NDk3NzM4NjU3Nzk4NjkxMjQ3ODAxMzA5MDkyNjIzNzc5NDY1MTU4NTc2ODE4ODQyNTE0MzY0OTU2OTU0NjEyMzUzMTUxMTk5Mzk1MDQxMzgzODE5NDQ4NjEwMzQ4ODIyOTQxOTk0MjEzNzQ4MjQ1NjcwOTc0NDQ3MjIxNTM5MzY3Mjg4MTYyMDI3ODYyMzQwODI3NTYwNTkyNzc0MjUwMjczODI1MTIyNDkzNjEzOTAzNTIxNDI5OTAyNzk1MzIxNzkyNDAwMjQ2NTM2MDIxMTUzMjQ2Mzg5MTQ3OTAxNTc4MTM3ODAzNDYxMDI0MTQyMjU3NjEzOTE5MDcyNzQ1NDM2NzI3OTUwMjEyNTYwOTMzNjAwMDM1NzM1MzkwNDQ1Nzc1MTA2MjAxMTU2OTk5NTgxMjk2NzA3NTAwMDgyNzM0MjY4NjkzNTQxNzI4NTY3MzA5MzM4NDUzMTY1MDk1MzU3NTE1OTEwMTM3MTkzMDkwODk4NjIzNTAzMjM1NTE2MTM0NDk2NzM2NDUxNDM3MzExODk4Njg2NDM2NTg2NjM3NzQxMjg0MzU5Njc5NjUzNzQ2ODA4MTMzNjUyMTEwMTQ4NTE2ODAxMTU3MDY2NTMzOTg1MDQ0MTcwNjgyNDY1NzAiLCAieHJfY2FwIjogW1sibmFtZSIsICIxMDI5NTIyMDkzMzMyMjg3MzEyNTU0NjIwODk4NDg3NTY1MTkyNzA5ODc0MjQ3NjQ1NzUyNTA4NTQ1MTA0MzIwMDg0MTQ1OTY5MzEzMTAzMzA1ODcxNDcwNTYwOTQ3OTMwNjY1MzA1NDE1NTU3MDQwMDA4MTU4OTAxNzkyMzcxODU0NTYxNzEyODg5NjM3NTQwNTQwMDUwNzMxODA0NTEzNDk1NTgzNjcwNjYyMDU5ODU5MjEwMjUzMzc2Mjk4MzM2NjY1NzgzNTk5MDIzMTc2NjYxNTU2MTg2NTMwNDM2ODkwMTM3ODk2MjU4NzQ3ODY0NjY0ODc0MzQ0ODA2ODkxMjkzOTg2NTkwNTgzNDMzOTc3NDAzODE1NDI5NTM0MjY3NjE0MDk3NDUxNjY0MjExOTc1ODU3MzUxNDQ1MjA3MjExMTI0NTU5ODcwNzUzNDMyMjQ5NTM5MDMzODYyMDc2MTMyMTA4NDI3OTkyMDkwNzQwNjM2NzE1NjM4NTg0NzQ1NTY4NzMxODk2MjM2NzkxMzM0NzcwNzg3NzQ3OTMxNzIxMzE0ODI0NTYwNzQ2MDM5ODg1NDU3NDkxNjgxOTc0NjYzMzk4NjIyODgyMDM3NTg1NTM0MzI3MzEyOTU4NTYzNDk4MzAxMjUxMjE2NjkxMDM5Mzg1NzIxMjI5NjE3MDAzNDQwMDAxNjE4Nzg4NDY2MzI0NzAwNTI4MzQ2ODgxNTQ1ODc5NDE4ODY5NzY4ODI5MDE3NDQxNzcyMTkwNDkwNDM2OTcwMDE0ODU0Njc1NDk4NjE1MzYyMTA5NzgzOTM2MzU0OTE4MTU3NDc3MjczMTA3OTQ4MTI2MTYwNDIzMDk5Nzk2ODU0MTY5NzEyMjA3NTIxNTU2MTI4OTcwMDE3OTcwOTY3NzYyNTM3ODk4Njc1MjMzIl0sIFsibWFzdGVyX3NlY3JldCIsICI0NTcwNDI1MDM0MTU2OTczMjA5MDQ3MTU1MjgzNDE3Mjk5ODI1OTM3MzM3ODUwMzA5OTQ1NzY5NTYyMDkxMTU2MDg3MDkwMTcyMzkyMzUzNDYxNjAxMjkyMDA5NTU3NDYyMzkxNDUxMzkxOTg1MzgwNzcwOTYxNTk1MTYwNzI5NjYxODkyNzIxNDgxNzg0MDY1NzU4NTUxNTk3MzI3Njk5NjUwMzk1NDc4MDA1OTMwOTIxMzQ2NzE5MTU5MTg1NTEyMjAxMzA0Nzc3MzU4NzQwNzkxODYwMjY5OTE0NTQ3OTk3OTkzMzc0NDIwMTk0MTA4Mjg0MTg1MDU2MDA4MDY3NjczMDU4MzYzMTE3NjUxOTUyMDE5NjExMDkxMTQyOTQxMTQxODIyMDAyMTQ1MzcwOTc1NTIxOTE2NzYyMjQ0NDIzNjc5NTY0MTU0NDc0NzI3NjQ0OTczMjIzMDEwNjIxOTAwODA3MzA5NzQ2Nzk1MjAyNzUyMTYzNTYyMDI2MzU5MTY4NDczNzU3MDUzNTQ4Njc4NzM3MDMwNjY1NDg5NzIxMjA0NTAzNTQxMzk1OTM1MjM0OTg2NjcxMzg0Njc1NTUwNzgyOTAzMDgzMDk0MDExMjM5NDUwMTY5Njg1NTE1NDA1MzkyMTc4MjE3NTc2Nzk2NzUzOTA3Nzk0MjcxNzQ4ODMxODgzNDY5NzUyODcxMDM0ODA3MzY5Mjc0NzMxNTI2NzU4MDQzNTg3NDk3MTAyODc5NTg4MTkxNzgyODAwNTU4MzExMzYxNzU1MTk3ODM0NjY0MTk4MjQ4NzQ3NjkwNDE5NjY5OTYwODU2Nzk2Mjc1MjQ4Mzk2NjExMDExNTkxODQyNDgxNzQ1NjU4NjU0NDkzODYxNjg0NTI4Nzc4MDg0MjM4MzQzMzY3MjMzOTE4NzAiXSwgWyJkZXBhcnRtZW50IiwgIjU1OTYyMTc5NzIyOTg1OTYyOTYwODcyODA5MjE3NzM1ODA4MjEwNDQ2MDQ3MzQ2NjAzMzgzMDAwMzA0NzY1MDQ4OTEzNDY3ODk5MDg2NzEyOTk4NDA5OTcxMjQwMDYyMTY0Mjg2NTUyMTE3NDQ5OTQzNDk5NTk0NDA5ODUyMzYxMTYyMjc1OTAwODQ0NzY1NzI5ODg4NzY2MzgyNTQyNDI2NzQ4Nzk2MTkxMzA1Mzc1NjUyNDUxNjkyNDM5NjI5NjQxNTkzOTI3MTI4MDI4MDg1MTU0NTY4OTU0NjY3MDMzNTUwMTU2NzQ0ODM5MjcxMzk0NDA3NjE4NzE4OTY5MTQ5NzM4OTAxMzkwMzU4MTU0Mjg0NjA5NDY0Njc1MzEzMTUxOTgyMDE2NDg5OTM0NjA5MDE3MTczODc1Mzc0MTM5MDYwNzY5MzY5MjYzNzgzMDQ1Nzk4NzcwNDYxOTM4Nzc5NjM5NzA2MDUzNTA5NDk1NTkwODY3MDEzMjI1NDg3NjAzMjY4MDI3NTI3MzQzNTYyMzgzOTYyNjEyMzk5NjM3NTg2NTcwMjU0NTQwNzMyNzY0MTE1NzAxNTEzOTQ1ODE3MDE5NTAxNDU1OTAwMDgwMzAyMTA3NDE3NTQ3NTU4MjM1NzY3NjA2Mzk1NDI0OTE4ODMwODU2NTAxNDU3MzQ4OTkyMDM1MzE2MTY4MDM5NjcxNzU1MTU0NTE1MTQ0NDcwMDQ1MTA1ODQ5Mjc0MjAwMDE5OTQzNjc4MTc4MjM1ODI2OTI2NTQ1NzczNTU0NzgxMDE3MTU3MDk4OTA0OTc0Nzk0OTU1MTI3MTMwNzQwMTE4MzQzNjY1Mjk0NTk1MjU3MjYxNzIzNTE1NDgwNTgzMDY5MjE4NDM2NjYzMDkyMTg5MzY3NDEyNjIxNTg3MTU0MjA5OSJdLCBbImVtcGxveWVlX2lkIiwgIjQ3MTE5NTk0ODgzMzM4MDI2NzM3MDIyOTk0NTM1NTkxODY4MTMyNTQ5OTgxNDM1NTU2MjQ4MDE0NTk1OTUxNjUyNTYyNTc2NzU2NTQ0NDQ5MDgxMzIxNTkyODk0NjExNjgwODc2NjM0NDYxMjM3Mzk1MzAxNTc3Nzk5NTA3MjYwODM2Mjk4Mzg0MzU4NzQwMDY4NzczOTUyNzc1MDM1OTcyNDQ2NjE1OTgyNzI2OTcyNTc1NDg5NTExMjgzNDA4MjMwNDEzMzA2MDg0Nzk2OTU5NzE2NzE3NzA0NzcwMTMxNDQ0MzMwOTQwMDE1MTc1OTk4MjQ0ODg3OTU5MTc3NzI4MTA3MTM1NzE0MTM5MDY5Mjg4OTExOTg4MzgyMzg1NzYzMTgxMTk5MTkxOTI3NjUzNTc0NzY0ODExNjM3MzY2ODYyNzkyMTQ0OTkxOTM4NjU0MzM4Mzg4NDc4NDg0MDQzNTc0MzU4OTE2MDMyMzc4NjE3MjA3MDA1NjQxOTUyOTMyMDE0MTI0OTY4ODA0Nzc5Nzc5MTAxNzk5OTUzMzI1NTQ2MjgyMzg5NzEwNDMxNTkwOTE5OTQ1NDIzMzQ0MTQ3MDg0MTU5OTg5MzM5NTcwMDg1Nzk0OTA0MjEyNzM2NTYwNTMxOTQyMzYzODExMjg4MDEzMzMxMDQzMDkyNjMzNTg2OTc0NzQ3MTI4NjYwNTg1MjU1ODY3Mjc5NDU0MDIyNzU4MTI5OTI0NTk1MjgxNDI1NjI3OTg1NzAwOTUyMDY5NTkxMDA2MDYwNDI0Mjc3OTk5MDM2MTI3NDIyNDE1MDI3NTQxNDExMzY4NzYxNTc4MDExNzE1NTIxNTU4ODY2NDE2MTYxMDIwNDYyMTk4OTU4Njc3OTc3OTE5MzUxMzA0OTcyMjk5MDM5NDA3NjI3NjQ2OCJdXX0sICJub25jZSI6ICI1OTI5ODAyODgyNjE0NjcxMTA0ODU3NyJ9"
+        }
+      }
+    ],
+    "credential_preview": {
+      "@type": "did:sov:BzCbsNYhMrjHiqZDTUASHg;spec/issue-credential/1.0/credential-preview",
+      "attributes": [
+        {
+          "name": "name",
+          "value": "Alice"
+        },
+        {
+          "name": "department",
+          "value": "R&amp;D"
+        },
+        {
+          "name": "employee_id",
+          "value": "12345"
+        }
+      ]
+    }
+  },
+  "credential_exchange_id": "ee6aee58-0628-4fd3-abd9-7b681c9ebb39",
+  "initiator": "self",
+  "state": "credential_issued",
+  "auto_remove": false,
+  "updated_at": "2022-06-10T04:17:42.209362Z",
+  "credential_offer": {
+    "schema_id": "Vtw2qgmuMVy3rk2ipw7Vxt:2:employee:2.0",
+    "cred_def_id": "Vtw2qgmuMVy3rk2ipw7Vxt:3:CL:32:1",
+    "nonce": "59298028826146711048577",
+    "key_correctness_proof": {
+      "c": "43528388817271839361716917004860162003097547838730110778303415280950995442864",
+      "xz_cap": "1036928844971417185257245375909212096192408990077535544696997625173239167590116282270508963132116661686113110338491522636197682318164615260082463213331844440400764389342608328025288551186315420379454413564219853549773865779869124780130909262377946515857681884251436495695461235315119939504138381944861034882294199421374824567097444722153936728816202786234082756059277425027382512249361390352142990279532179240024653602115324638914790157813780346102414225761391907274543672795021256093360003573539044577510620115699958129670750008273426869354172856730933845316509535751591013719309089862350323551613449673645143731189868643658663774128435967965374680813365211014851680115706653398504417068246570",
+      "xr_cap": [
+        [
+          "name",
+          "1029522093332287312554620898487565192709874247645752508545104320084145969313103305871470560947930665305415557040008158901792371854561712889637540540050731804513495583670662059859210253376298336665783599023176661556186530436890137896258747864664874344806891293986590583433977403815429534267614097451664211975857351445207211124559870753432249539033862076132108427992090740636715638584745568731896236791334770787747931721314824560746039885457491681974663398622882037585534327312958563498301251216691039385721229617003440001618788466324700528346881545879418869768829017441772190490436970014854675498615362109783936354918157477273107948126160423099796854169712207521556128970017970967762537898675233"
+        ],
+        [
+          "master_secret",
+          "457042503415697320904715528341729982593733785030994576956209115608709017239235346160129200955746239145139198538077096159516072966189272148178406575855159732769965039547800593092134671915918551220130477735874079186026991454799799337442019410828418505600806767305836311765195201961109114294114182200214537097552191676224442367956415447472764497322301062190080730974679520275216356202635916847375705354867873703066548972120450354139593523498667138467555078290308309401123945016968551540539217821757679675390779427174883188346975287103480736927473152675804358749710287958819178280055831136175519783466419824874769041966996085679627524839661101159184248174565865449386168452877808423834336723391870"
+        ],
+        [
+          "department",
+          "559621797229859629608728092177358082104460473466033830003047650489134678990867129984099712400621642865521174499434995944098523611622759008447657298887663825424267487961913053756524516924396296415939271280280851545689546670335501567448392713944076187189691497389013903581542846094646753131519820164899346090171738753741390607693692637830457987704619387796397060535094955908670132254876032680275273435623839626123996375865702545407327641157015139458170195014559000803021074175475582357676063954249188308565014573489920353161680396717551545151444700451058492742000199436781782358269265457735547810171570989049747949551271307401183436652945952572617235154805830692184366630921893674126215871542099"
+        ],
+        [
+          "employee_id",
+          "471195948833380267370229945355918681325499814355562480145959516525625767565444490813215928946116808766344612373953015777995072608362983843587400687739527750359724466159827269725754895112834082304133060847969597167177047701314443309400151759982448879591777281071357141390692889119883823857631811991919276535747648116373668627921449919386543383884784840435743589160323786172070056419529320141249688047797791017999533255462823897104315909199454233441470841599893395700857949042127365605319423638112880133310430926335869747471286605852558672794540227581299245952814256279857009520695910060604242779990361274224150275414113687615780117155215588664161610204621989586779779193513049722990394076276468"
+        ]
+      ]
+    }
+  },
+  "revoc_reg_id": "Vtw2qgmuMVy3rk2ipw7Vxt:4:Vtw2qgmuMVy3rk2ipw7Vxt:3:CL:32:1:CL_ACCUM:c9a32814-a024-4ce3-a29c-30723ecc6aac",
+  "thread_id": "3f8d2e23-660c-4a91-b484-f1333a3018db",
+  "credential": {
+    "schema_id": "Vtw2qgmuMVy3rk2ipw7Vxt:2:employee:2.0",
+    "cred_def_id": "Vtw2qgmuMVy3rk2ipw7Vxt:3:CL:32:1",
+    "rev_reg_id": "Vtw2qgmuMVy3rk2ipw7Vxt:4:Vtw2qgmuMVy3rk2ipw7Vxt:3:CL:32:1:CL_ACCUM:c9a32814-a024-4ce3-a29c-30723ecc6aac"
+  },
+  "credential_proposal_dict": {
+    "@type": "did:sov:BzCbsNYhMrjHiqZDTUASHg;spec/issue-credential/1.0/propose-credential",
+    "@id": "864bda0c-7015-4cad-8829-b796f000ea1f",
+    "~trace": {
+      "target": "log",
+      "full_thread": true,
+      "trace_reports": []
+    },
+    "comment": "vc offer",
+    "credential_proposal": {
+      "@type": "did:sov:BzCbsNYhMrjHiqZDTUASHg;spec/issue-credential/1.0/credential-preview",
+      "attributes": [
+        {
+          "name": "name",
+          "value": "Alice"
+        },
+        {
+          "name": "department",
+          "value": "R&amp;D"
+        },
+        {
+          "name": "employee_id",
+          "value": "12345"
+        }
+      ]
+    },
+    "cred_def_id": "Vtw2qgmuMVy3rk2ipw7Vxt:3:CL:32:1"
+  },
+  "auto_offer": false,
+  "revocation_id": "1",
+  "trace": true,
+  "connection_id": "5e66ac87-2352-42d8-9323-24606ce908ae",
+  "created_at": "2022-06-10T04:10:51.597006Z",
+  "credential_request": {
+    "prover_did": "uknCtyaYnbfLCZzcYoq1g",
+    "cred_def_id": "Vtw2qgmuMVy3rk2ipw7Vxt:3:CL:32:1",
+    "blinded_ms": {
+      "u": "2654108041051076614837622051611587821609951914498798550575012043701953791412930792689028318462499045786188754121662199638909003471381204474947529555521333239775768659303330017096200685950998690797765723344800286288045793767121779555062463860464068687755336279215680250991710261630692657823848057999308702806829941901509625010907419507899797332876626073371240059731984796759233324195010078037398462400609219525940878511646394577379172505151690663555138840556333228570947037606809126232296052790553036585123102079808218407810278923121246030153501029804013114053176153478770502728710936401632030085552000433371083184084",
+      "ur": "1 0830F0405F498D62484DAA777262399E26B91EE2DADA7E72166F603F4ECAA388 1 10AC8AB2B0AEF50EEF6C33F46760E00B521D8057BB3B7896CBA38DE6D4C8D4BA 2 095E45DDF417D05FB10933FFC63D474548B7FFFF7888802F07FFFFFF7D07A8A8",
+      "hidden_attributes": [
+        "master_secret"
+      ],
+      "committed_attributes": {}
+    },
+    "blinded_ms_correctness_proof": {
+      "c": "108193927554951790886134619125769453934803554080485768282334857152800064468720",
+      "v_dash_cap": "1655991392743571386787461230060033656214701866685866949540831428557531093199711363202952463158214912207661470888255637191791825700672715202092290300643758722204214564829983679401668419629188696682098188446599633425499330079009374633341190956917049943101012446219532426277910025915068686866947161911235586111867637598321963662302919498215827069848727479020637185154856447153443588174637336686309333520270710602331445204801305414221475264648808296569492906189313609425741147069608287797899097592669442664070727823028645911163250407098865643662897576773332840844368299075422510482775204456208353691581749248825985034258562101911144757356276519745041914635382044695308112791921571703879971435727209471149340306442205210920",
+      "m_caps": {
+        "master_secret": "31949768915287456863415968710100752650736836791516609491699021329439323902960800188720980942855501134110607979678197722174969136188646545853248408079532404676896901226752798703858"
+      },
+      "r_caps": {}
+    },
+    "nonce": "780368230261730679676771"
+  },
+  "credential_definition_id": "Vtw2qgmuMVy3rk2ipw7Vxt:3:CL:32:1"
+}
+</code></pre>
+<p>次にHolderで発行されたCredentialをWalletに保管します。</p>
+<pre><code class="language-bash line-numbers"># request
+curl -X 'POST' \
+  'http://localhost:8041/issue-credential/records/c68375ad-7b2c-4344-9ed6-2d43e20f4c49/store' \
+  -H 'accept: application/json' \
+  -H 'Content-Type: application/json' \
+  -d '{
+  "credential_id": "employee12345"
+}'
+
+# response
+{
+  "role": "issuer",
+  "schema_id": "Vtw2qgmuMVy3rk2ipw7Vxt:2:employee:2.0",
+  "credential_offer_dict": {
+    "@type": "did:sov:BzCbsNYhMrjHiqZDTUASHg;spec/issue-credential/1.0/offer-credential",
+    "@id": "3f8d2e23-660c-4a91-b484-f1333a3018db",
+    "~thread": {},
+    "~trace": {
+      "target": "log",
+      "full_thread": true,
+      "trace_reports": []
+    },
+    "comment": "vc offer",
+    "offers~attach": [
+      {
+        "@id": "libindy-cred-offer-0",
+        "mime-type": "application/json",
+        "data": {
+          "base64": "eyJzY2hlbWFfaWQiOiAiVnR3MnFnbXVNVnkzcmsyaXB3N1Z4dDoyOmVtcGxveWVlOjIuMCIsICJjcmVkX2RlZl9pZCI6ICJWdHcycWdtdU1WeTNyazJpcHc3Vnh0OjM6Q0w6MzI6MSIsICJrZXlfY29ycmVjdG5lc3NfcHJvb2YiOiB7ImMiOiAiNDM1MjgzODg4MTcyNzE4MzkzNjE3MTY5MTcwMDQ4NjAxNjIwMDMwOTc1NDc4Mzg3MzAxMTA3NzgzMDM0MTUyODA5NTA5OTU0NDI4NjQiLCAieHpfY2FwIjogIjEwMzY5Mjg4NDQ5NzE0MTcxODUyNTcyNDUzNzU5MDkyMTIwOTYxOTI0MDg5OTAwNzc1MzU1NDQ2OTY5OTc2MjUxNzMyMzkxNjc1OTAxMTYyODIyNzA1MDg5NjMxMzIxMTY2NjE2ODYxMTMxMTAzMzg0OTE1MjI2MzYxOTc2ODIzMTgxNjQ2MTUyNjAwODI0NjMyMTMzMzE4NDQ0NDA0MDA3NjQzODkzNDI2MDgzMjgwMjUyODg1NTExODYzMTU0MjAzNzk0NTQ0MTM1NjQyMTk4NTM1NDk3NzM4NjU3Nzk4NjkxMjQ3ODAxMzA5MDkyNjIzNzc5NDY1MTU4NTc2ODE4ODQyNTE0MzY0OTU2OTU0NjEyMzUzMTUxMTk5Mzk1MDQxMzgzODE5NDQ4NjEwMzQ4ODIyOTQxOTk0MjEzNzQ4MjQ1NjcwOTc0NDQ3MjIxNTM5MzY3Mjg4MTYyMDI3ODYyMzQwODI3NTYwNTkyNzc0MjUwMjczODI1MTIyNDkzNjEzOTAzNTIxNDI5OTAyNzk1MzIxNzkyNDAwMjQ2NTM2MDIxMTUzMjQ2Mzg5MTQ3OTAxNTc4MTM3ODAzNDYxMDI0MTQyMjU3NjEzOTE5MDcyNzQ1NDM2NzI3OTUwMjEyNTYwOTMzNjAwMDM1NzM1MzkwNDQ1Nzc1MTA2MjAxMTU2OTk5NTgxMjk2NzA3NTAwMDgyNzM0MjY4NjkzNTQxNzI4NTY3MzA5MzM4NDUzMTY1MDk1MzU3NTE1OTEwMTM3MTkzMDkwODk4NjIzNTAzMjM1NTE2MTM0NDk2NzM2NDUxNDM3MzExODk4Njg2NDM2NTg2NjM3NzQxMjg0MzU5Njc5NjUzNzQ2ODA4MTMzNjUyMTEwMTQ4NTE2ODAxMTU3MDY2NTMzOTg1MDQ0MTcwNjgyNDY1NzAiLCAieHJfY2FwIjogW1sibmFtZSIsICIxMDI5NTIyMDkzMzMyMjg3MzEyNTU0NjIwODk4NDg3NTY1MTkyNzA5ODc0MjQ3NjQ1NzUyNTA4NTQ1MTA0MzIwMDg0MTQ1OTY5MzEzMTAzMzA1ODcxNDcwNTYwOTQ3OTMwNjY1MzA1NDE1NTU3MDQwMDA4MTU4OTAxNzkyMzcxODU0NTYxNzEyODg5NjM3NTQwNTQwMDUwNzMxODA0NTEzNDk1NTgzNjcwNjYyMDU5ODU5MjEwMjUzMzc2Mjk4MzM2NjY1NzgzNTk5MDIzMTc2NjYxNTU2MTg2NTMwNDM2ODkwMTM3ODk2MjU4NzQ3ODY0NjY0ODc0MzQ0ODA2ODkxMjkzOTg2NTkwNTgzNDMzOTc3NDAzODE1NDI5NTM0MjY3NjE0MDk3NDUxNjY0MjExOTc1ODU3MzUxNDQ1MjA3MjExMTI0NTU5ODcwNzUzNDMyMjQ5NTM5MDMzODYyMDc2MTMyMTA4NDI3OTkyMDkwNzQwNjM2NzE1NjM4NTg0NzQ1NTY4NzMxODk2MjM2NzkxMzM0NzcwNzg3NzQ3OTMxNzIxMzE0ODI0NTYwNzQ2MDM5ODg1NDU3NDkxNjgxOTc0NjYzMzk4NjIyODgyMDM3NTg1NTM0MzI3MzEyOTU4NTYzNDk4MzAxMjUxMjE2NjkxMDM5Mzg1NzIxMjI5NjE3MDAzNDQwMDAxNjE4Nzg4NDY2MzI0NzAwNTI4MzQ2ODgxNTQ1ODc5NDE4ODY5NzY4ODI5MDE3NDQxNzcyMTkwNDkwNDM2OTcwMDE0ODU0Njc1NDk4NjE1MzYyMTA5NzgzOTM2MzU0OTE4MTU3NDc3MjczMTA3OTQ4MTI2MTYwNDIzMDk5Nzk2ODU0MTY5NzEyMjA3NTIxNTU2MTI4OTcwMDE3OTcwOTY3NzYyNTM3ODk4Njc1MjMzIl0sIFsibWFzdGVyX3NlY3JldCIsICI0NTcwNDI1MDM0MTU2OTczMjA5MDQ3MTU1MjgzNDE3Mjk5ODI1OTM3MzM3ODUwMzA5OTQ1NzY5NTYyMDkxMTU2MDg3MDkwMTcyMzkyMzUzNDYxNjAxMjkyMDA5NTU3NDYyMzkxNDUxMzkxOTg1MzgwNzcwOTYxNTk1MTYwNzI5NjYxODkyNzIxNDgxNzg0MDY1NzU4NTUxNTk3MzI3Njk5NjUwMzk1NDc4MDA1OTMwOTIxMzQ2NzE5MTU5MTg1NTEyMjAxMzA0Nzc3MzU4NzQwNzkxODYwMjY5OTE0NTQ3OTk3OTkzMzc0NDIwMTk0MTA4Mjg0MTg1MDU2MDA4MDY3NjczMDU4MzYzMTE3NjUxOTUyMDE5NjExMDkxMTQyOTQxMTQxODIyMDAyMTQ1MzcwOTc1NTIxOTE2NzYyMjQ0NDIzNjc5NTY0MTU0NDc0NzI3NjQ0OTczMjIzMDEwNjIxOTAwODA3MzA5NzQ2Nzk1MjAyNzUyMTYzNTYyMDI2MzU5MTY4NDczNzU3MDUzNTQ4Njc4NzM3MDMwNjY1NDg5NzIxMjA0NTAzNTQxMzk1OTM1MjM0OTg2NjcxMzg0Njc1NTUwNzgyOTAzMDgzMDk0MDExMjM5NDUwMTY5Njg1NTE1NDA1MzkyMTc4MjE3NTc2Nzk2NzUzOTA3Nzk0MjcxNzQ4ODMxODgzNDY5NzUyODcxMDM0ODA3MzY5Mjc0NzMxNTI2NzU4MDQzNTg3NDk3MTAyODc5NTg4MTkxNzgyODAwNTU4MzExMzYxNzU1MTk3ODM0NjY0MTk4MjQ4NzQ3NjkwNDE5NjY5OTYwODU2Nzk2Mjc1MjQ4Mzk2NjExMDExNTkxODQyNDgxNzQ1NjU4NjU0NDkzODYxNjg0NTI4Nzc4MDg0MjM4MzQzMzY3MjMzOTE4NzAiXSwgWyJkZXBhcnRtZW50IiwgIjU1OTYyMTc5NzIyOTg1OTYyOTYwODcyODA5MjE3NzM1ODA4MjEwNDQ2MDQ3MzQ2NjAzMzgzMDAwMzA0NzY1MDQ4OTEzNDY3ODk5MDg2NzEyOTk4NDA5OTcxMjQwMDYyMTY0Mjg2NTUyMTE3NDQ5OTQzNDk5NTk0NDA5ODUyMzYxMTYyMjc1OTAwODQ0NzY1NzI5ODg4NzY2MzgyNTQyNDI2NzQ4Nzk2MTkxMzA1Mzc1NjUyNDUxNjkyNDM5NjI5NjQxNTkzOTI3MTI4MDI4MDg1MTU0NTY4OTU0NjY3MDMzNTUwMTU2NzQ0ODM5MjcxMzk0NDA3NjE4NzE4OTY5MTQ5NzM4OTAxMzkwMzU4MTU0Mjg0NjA5NDY0Njc1MzEzMTUxOTgyMDE2NDg5OTM0NjA5MDE3MTczODc1Mzc0MTM5MDYwNzY5MzY5MjYzNzgzMDQ1Nzk4NzcwNDYxOTM4Nzc5NjM5NzA2MDUzNTA5NDk1NTkwODY3MDEzMjI1NDg3NjAzMjY4MDI3NTI3MzQzNTYyMzgzOTYyNjEyMzk5NjM3NTg2NTcwMjU0NTQwNzMyNzY0MTE1NzAxNTEzOTQ1ODE3MDE5NTAxNDU1OTAwMDgwMzAyMTA3NDE3NTQ3NTU4MjM1NzY3NjA2Mzk1NDI0OTE4ODMwODU2NTAxNDU3MzQ4OTkyMDM1MzE2MTY4MDM5NjcxNzU1MTU0NTE1MTQ0NDcwMDQ1MTA1ODQ5Mjc0MjAwMDE5OTQzNjc4MTc4MjM1ODI2OTI2NTQ1NzczNTU0NzgxMDE3MTU3MDk4OTA0OTc0Nzk0OTU1MTI3MTMwNzQwMTE4MzQzNjY1Mjk0NTk1MjU3MjYxNzIzNTE1NDgwNTgzMDY5MjE4NDM2NjYzMDkyMTg5MzY3NDEyNjIxNTg3MTU0MjA5OSJdLCBbImVtcGxveWVlX2lkIiwgIjQ3MTE5NTk0ODgzMzM4MDI2NzM3MDIyOTk0NTM1NTkxODY4MTMyNTQ5OTgxNDM1NTU2MjQ4MDE0NTk1OTUxNjUyNTYyNTc2NzU2NTQ0NDQ5MDgxMzIxNTkyODk0NjExNjgwODc2NjM0NDYxMjM3Mzk1MzAxNTc3Nzk5NTA3MjYwODM2Mjk4Mzg0MzU4NzQwMDY4NzczOTUyNzc1MDM1OTcyNDQ2NjE1OTgyNzI2OTcyNTc1NDg5NTExMjgzNDA4MjMwNDEzMzA2MDg0Nzk2OTU5NzE2NzE3NzA0NzcwMTMxNDQ0MzMwOTQwMDE1MTc1OTk4MjQ0ODg3OTU5MTc3NzI4MTA3MTM1NzE0MTM5MDY5Mjg4OTExOTg4MzgyMzg1NzYzMTgxMTk5MTkxOTI3NjUzNTc0NzY0ODExNjM3MzY2ODYyNzkyMTQ0OTkxOTM4NjU0MzM4Mzg4NDc4NDg0MDQzNTc0MzU4OTE2MDMyMzc4NjE3MjA3MDA1NjQxOTUyOTMyMDE0MTI0OTY4ODA0Nzc5Nzc5MTAxNzk5OTUzMzI1NTQ2MjgyMzg5NzEwNDMxNTkwOTE5OTQ1NDIzMzQ0MTQ3MDg0MTU5OTg5MzM5NTcwMDg1Nzk0OTA0MjEyNzM2NTYwNTMxOTQyMzYzODExMjg4MDEzMzMxMDQzMDkyNjMzNTg2OTc0NzQ3MTI4NjYwNTg1MjU1ODY3Mjc5NDU0MDIyNzU4MTI5OTI0NTk1MjgxNDI1NjI3OTg1NzAwOTUyMDY5NTkxMDA2MDYwNDI0Mjc3OTk5MDM2MTI3NDIyNDE1MDI3NTQxNDExMzY4NzYxNTc4MDExNzE1NTIxNTU4ODY2NDE2MTYxMDIwNDYyMTk4OTU4Njc3OTc3OTE5MzUxMzA0OTcyMjk5MDM5NDA3NjI3NjQ2OCJdXX0sICJub25jZSI6ICI1OTI5ODAyODgyNjE0NjcxMTA0ODU3NyJ9"
+        }
+      }
+    ],
+    "credential_preview": {
+      "@type": "did:sov:BzCbsNYhMrjHiqZDTUASHg;spec/issue-credential/1.0/credential-preview",
+      "attributes": [
+        {
+          "name": "name",
+          "value": "Alice"
+        },
+        {
+          "name": "department",
+          "value": "R&amp;D"
+        },
+        {
+          "name": "employee_id",
+          "value": "12345"
+        }
+      ]
+    }
+  },
+  "credential_exchange_id": "ee6aee58-0628-4fd3-abd9-7b681c9ebb39",
+  "initiator": "self",
+  "state": "credential_issued",
+  "auto_remove": false,
+  "updated_at": "2022-06-10T04:17:42.209362Z",
+  "credential_offer": {
+    "schema_id": "Vtw2qgmuMVy3rk2ipw7Vxt:2:employee:2.0",
+    "cred_def_id": "Vtw2qgmuMVy3rk2ipw7Vxt:3:CL:32:1",
+    "nonce": "59298028826146711048577",
+    "key_correctness_proof": {
+      "c": "43528388817271839361716917004860162003097547838730110778303415280950995442864",
+      "xz_cap": "1036928844971417185257245375909212096192408990077535544696997625173239167590116282270508963132116661686113110338491522636197682318164615260082463213331844440400764389342608328025288551186315420379454413564219853549773865779869124780130909262377946515857681884251436495695461235315119939504138381944861034882294199421374824567097444722153936728816202786234082756059277425027382512249361390352142990279532179240024653602115324638914790157813780346102414225761391907274543672795021256093360003573539044577510620115699958129670750008273426869354172856730933845316509535751591013719309089862350323551613449673645143731189868643658663774128435967965374680813365211014851680115706653398504417068246570",
+      "xr_cap": [
+        [
+          "name",
+          "1029522093332287312554620898487565192709874247645752508545104320084145969313103305871470560947930665305415557040008158901792371854561712889637540540050731804513495583670662059859210253376298336665783599023176661556186530436890137896258747864664874344806891293986590583433977403815429534267614097451664211975857351445207211124559870753432249539033862076132108427992090740636715638584745568731896236791334770787747931721314824560746039885457491681974663398622882037585534327312958563498301251216691039385721229617003440001618788466324700528346881545879418869768829017441772190490436970014854675498615362109783936354918157477273107948126160423099796854169712207521556128970017970967762537898675233"
+        ],
+        [
+          "master_secret",
+          "457042503415697320904715528341729982593733785030994576956209115608709017239235346160129200955746239145139198538077096159516072966189272148178406575855159732769965039547800593092134671915918551220130477735874079186026991454799799337442019410828418505600806767305836311765195201961109114294114182200214537097552191676224442367956415447472764497322301062190080730974679520275216356202635916847375705354867873703066548972120450354139593523498667138467555078290308309401123945016968551540539217821757679675390779427174883188346975287103480736927473152675804358749710287958819178280055831136175519783466419824874769041966996085679627524839661101159184248174565865449386168452877808423834336723391870"
+        ],
+        [
+          "department",
+          "559621797229859629608728092177358082104460473466033830003047650489134678990867129984099712400621642865521174499434995944098523611622759008447657298887663825424267487961913053756524516924396296415939271280280851545689546670335501567448392713944076187189691497389013903581542846094646753131519820164899346090171738753741390607693692637830457987704619387796397060535094955908670132254876032680275273435623839626123996375865702545407327641157015139458170195014559000803021074175475582357676063954249188308565014573489920353161680396717551545151444700451058492742000199436781782358269265457735547810171570989049747949551271307401183436652945952572617235154805830692184366630921893674126215871542099"
+        ],
+        [
+          "employee_id",
+          "471195948833380267370229945355918681325499814355562480145959516525625767565444490813215928946116808766344612373953015777995072608362983843587400687739527750359724466159827269725754895112834082304133060847969597167177047701314443309400151759982448879591777281071357141390692889119883823857631811991919276535747648116373668627921449919386543383884784840435743589160323786172070056419529320141249688047797791017999533255462823897104315909199454233441470841599893395700857949042127365605319423638112880133310430926335869747471286605852558672794540227581299245952814256279857009520695910060604242779990361274224150275414113687615780117155215588664161610204621989586779779193513049722990394076276468"
+        ]
+      ]
+    }
+  },
+  "revoc_reg_id": "Vtw2qgmuMVy3rk2ipw7Vxt:4:Vtw2qgmuMVy3rk2ipw7Vxt:3:CL:32:1:CL_ACCUM:c9a32814-a024-4ce3-a29c-30723ecc6aac",
+  "thread_id": "3f8d2e23-660c-4a91-b484-f1333a3018db",
+  "credential": {
+    "schema_id": "Vtw2qgmuMVy3rk2ipw7Vxt:2:employee:2.0",
+    "cred_def_id": "Vtw2qgmuMVy3rk2ipw7Vxt:3:CL:32:1",
+    "rev_reg_id": "Vtw2qgmuMVy3rk2ipw7Vxt:4:Vtw2qgmuMVy3rk2ipw7Vxt:3:CL:32:1:CL_ACCUM:c9a32814-a024-4ce3-a29c-30723ecc6aac"
+  },
+  "credential_proposal_dict": {
+    "@type": "did:sov:BzCbsNYhMrjHiqZDTUASHg;spec/issue-credential/1.0/propose-credential",
+    "@id": "864bda0c-7015-4cad-8829-b796f000ea1f",
+    "~trace": {
+      "target": "log",
+      "full_thread": true,
+      "trace_reports": []
+    },
+    "comment": "vc offer",
+    "credential_proposal": {
+      "@type": "did:sov:BzCbsNYhMrjHiqZDTUASHg;spec/issue-credential/1.0/credential-preview",
+      "attributes": [
+        {
+          "name": "name",
+          "value": "Alice"
+        },
+        {
+          "name": "department",
+          "value": "R&amp;D"
+        },
+        {
+          "name": "employee_id",
+          "value": "12345"
+        }
+      ]
+    },
+    "cred_def_id": "Vtw2qgmuMVy3rk2ipw7Vxt:3:CL:32:1"
+  },
+  "auto_offer": false,
+  "revocation_id": "1",
+  "trace": true,
+  "connection_id": "5e66ac87-2352-42d8-9323-24606ce908ae",
+  "created_at": "2022-06-10T04:10:51.597006Z",
+  "credential_request": {
+    "prover_did": "uknCtyaYnbfLCZzcYoq1g",
+    "cred_def_id": "Vtw2qgmuMVy3rk2ipw7Vxt:3:CL:32:1",
+    "blinded_ms": {
+      "u": "2654108041051076614837622051611587821609951914498798550575012043701953791412930792689028318462499045786188754121662199638909003471381204474947529555521333239775768659303330017096200685950998690797765723344800286288045793767121779555062463860464068687755336279215680250991710261630692657823848057999308702806829941901509625010907419507899797332876626073371240059731984796759233324195010078037398462400609219525940878511646394577379172505151690663555138840556333228570947037606809126232296052790553036585123102079808218407810278923121246030153501029804013114053176153478770502728710936401632030085552000433371083184084",
+      "ur": "1 0830F0405F498D62484DAA777262399E26B91EE2DADA7E72166F603F4ECAA388 1 10AC8AB2B0AEF50EEF6C33F46760E00B521D8057BB3B7896CBA38DE6D4C8D4BA 2 095E45DDF417D05FB10933FFC63D474548B7FFFF7888802F07FFFFFF7D07A8A8",
+      "hidden_attributes": [
+        "master_secret"
+      ],
+      "committed_attributes": {}
+    },
+    "blinded_ms_correctness_proof": {
+      "c": "108193927554951790886134619125769453934803554080485768282334857152800064468720",
+      "v_dash_cap": "1655991392743571386787461230060033656214701866685866949540831428557531093199711363202952463158214912207661470888255637191791825700672715202092290300643758722204214564829983679401668419629188696682098188446599633425499330079009374633341190956917049943101012446219532426277910025915068686866947161911235586111867637598321963662302919498215827069848727479020637185154856447153443588174637336686309333520270710602331445204801305414221475264648808296569492906189313609425741147069608287797899097592669442664070727823028645911163250407098865643662897576773332840844368299075422510482775204456208353691581749248825985034258562101911144757356276519745041914635382044695308112791921571703879971435727209471149340306442205210920",
+      "m_caps": {
+        "master_secret": "31949768915287456863415968710100752650736836791516609491699021329439323902960800188720980942855501134110607979678197722174969136188646545853248408079532404676896901226752798703858"
+      },
+      "r_caps": {}
+    },
+    "nonce": "780368230261730679676771"
+  },
+  "credential_definition_id": "Vtw2qgmuMVy3rk2ipw7Vxt:3:CL:32:1"
+}
+</code></pre>
+<p>最後にHolderにて発行されたVCを確認します。</p>
+<pre><code class="language-bash line-numbers"># request
+curl -X 'GET' \
+  'http://localhost:8041/credentials' \
+  -H 'accept: application/json'
+
+# response
+{
+  "results": [
+    {
+      "referent": "employee12345",
+      "attrs": {
+        "department": "R&amp;D",
+        "employee_id": "12345",
+        "name": "Alice"
+      },
+      "schema_id": "Vtw2qgmuMVy3rk2ipw7Vxt:2:employee:2.0",
+      "cred_def_id": "Vtw2qgmuMVy3rk2ipw7Vxt:3:CL:32:1",
+      "rev_reg_id": "Vtw2qgmuMVy3rk2ipw7Vxt:4:Vtw2qgmuMVy3rk2ipw7Vxt:3:CL:32:1:CL_ACCUM:c9a32814-a024-4ce3-a29c-30723ecc6aac",
+      "cred_rev_id": "1"
+    }
+  ]
+}
+</code></pre>
+<h4 id="outline_1__4_4_7">7. IssuerによるVCの失効</h4>
+<p>Issuerから失効させます。</p>
+<pre><code class="language-bash line-numbers"># request
+curl -X 'POST' \
+  'http://localhost:8031/revocation/revoke' \
+  -H 'accept: application/json' \
+  -H 'Content-Type: application/json' \
+  -d '{
+  "connection_id": "5e66ac87-2352-42d8-9323-24606ce908ae",
+  "cred_ex_id": "ee6aee58-0628-4fd3-abd9-7b681c9ebb39",
+  "publish": true
+}'
+
+#response
+{}
+</code></pre>
+<p>次にHolderからVCが失効したかを確認します。<br/>
+Admin API EndpointのパスパラメータにCredential IDを指定します。</p>
+<pre><code class="language-bash line-numbers"># request
+curl -X 'GET' \
+  'http://localhost:8041/credential/revoked/employee12345' \
+  -H 'accept: application/json'
+
+# response
+{
+  "revoked": true
+}
+</code></pre>
+<p>失効を確認できました。</p>
+<h4 id="outline_1__4_4_8">8. Revocation Registry Entryの確認</h4>
+<p>上記のVC失効と同時に新たなRevocation Registry EntryのTransactionが作成されます。またそのAccumlated Valueは更新されていることがわかります。</p>
+<p><a class="wp-editor-md-post-content-link" href="../wp-content/uploads/2022/05/aca-py-revoke-11.png"><img alt="" decoding="async" src="../wp-content/uploads/2022/05/aca-py-revoke-11-1024x371.png"/></a></p>
+<p>また以下の通り、Raw Dataを開くとRevocation Registry作成時の初回Trasanctionにはなかった”revoked”配列が作成されています。この値がTail Fileのインデックスを指していると考えます。</p>
+<p><a class="wp-editor-md-post-content-link" href="../wp-content/uploads/2022/05/aca-py-revoke-12.png"><img alt="" decoding="async" src="../wp-content/uploads/2022/05/aca-py-revoke-12-1024x722.png"/></a></p>
+<h4 id="outline_1__4_4_9">9. Proof検証が失敗することの確認</h4>
+<p>まずHolderとVerifierの間にコネクションを張ります。詳細は割愛します。<br/>
+次にVerifierからHolderにProof提示のリクエストを出します。</p>
+<p><strong>ポイントはリクエストボディ内のfromとto属性を持つnon_revokedオブジェクトです。これを含めないとVerifierは”失効していないこと”の検証をスルーします。Verifierはここで指定した任意の”瞬間”において各Claimが失効していないことの証明をHolderに求めるわけです。</strong></p>
+<p>前述の<a class="wp-editor-md-post-content-link" href="https://github.com/hyperledger/aries-rfcs/tree/main/concepts/0441-present-proof-best-practices#verifier-non-revocation-interval-formulation">参考資料No.3</a>によると（私の理解が正しければ）、from/toと範囲を指定できますが、ベストプラクティスとしては同じ数値（エポック秒）を指定するようです。つまりはある瞬間を指定するわけです。（範囲指定に関して、前述の<a class="wp-editor-md-post-content-link" href="https://github.com/hyperledger/indy-hipe/tree/master/text/0011-cred-revocation#proof-of-non-revocation-intervals">参考資料No.1</a>に、その複雑さの説明があります。その期間中にVC発行と失効が起きると検証結果の意味が曖昧になることが理由のように感じましたが（実際はtoのみが効く？）、明瞭に理解するまでに至りませんでした。）</p>
+<p>以下では、Proof検証が失敗するようにfrom/toにVC失効後の時間を指定しています。</p>
+<pre><code class="language-bash line-numbers"># request
+curl -X 'POST' \
+  'http://localhost:8021/present-proof/send-request' \
+  -H 'accept: application/json' \
+  -H 'Content-Type: application/json' \
+  -d '{
+  "comment": "Proof of Employee",
+  "trace": true,
+  "connection_id": "7c705513-8c00-450d-9325-d479def7b9e8",
+  "proof_request": {
+    "name": "Employee Proof Request",
+    "non_revoked": {
+      "from": 1656379110,
+      "to": 1656379110
+    },
+    "version": "1.0",
+    "requested_attributes": {
+      "0_name_uuid": {
+        "name": "name",
+        "restrictions": [
+          {
+            "cred_def_id": "Vtw2qgmuMVy3rk2ipw7Vxt:3:CL:32:1"
+          }
+        ]
+      },
+      "0_department_uuid": {
+        "name": "department",
+        "restrictions": [
+          {
+            "cred_def_id": "Vtw2qgmuMVy3rk2ipw7Vxt:3:CL:32:1"
+          }
+        ]
+      },
+      "0_employee_id_uuid": {
+        "name": "employee_id",
+        "restrictions": [
+          {
+            "cred_def_id": "Vtw2qgmuMVy3rk2ipw7Vxt:3:CL:32:1"
+          }
+        ]
+      }
+    },
+    "requested_predicates": {}
+  }
+}
+'
+
+# response
+{
+  "trace": true,
+  "auto_present": false,
+  "presentation_exchange_id": "f3a9c72b-8dfa-4f04-a790-199d9559eb91",
+  "updated_at": "2022-06-28T02:17:45.751141Z",
+  "created_at": "2022-06-28T02:17:45.751141Z",
+  "connection_id": "7c705513-8c00-450d-9325-d479def7b9e8",
+  "initiator": "self",
+  "presentation_request_dict": {
+    "@type": "did:sov:BzCbsNYhMrjHiqZDTUASHg;spec/present-proof/1.0/request-presentation",
+    "@id": "cfa2e059-3dce-4fe6-8240-7d47c0071891",
+    "~trace": {
+      "target": "log",
+      "full_thread": true,
+      "trace_reports": []
+    },
+    "request_presentations~attach": [
+      {
+        "@id": "libindy-request-presentation-0",
+        "mime-type": "application/json",
+        "data": {
+          "base64": "eyJuYW1lIjogIkVtcGxveWVlIFByb29mIFJlcXVlc3QiLCAibm9uX3Jldm9rZWQiOiB7ImZyb20iOiAxNjU2Mzc5MTEwLCAidG8iOiAxNjU2Mzc5MTEwfSwgInZlcnNpb24iOiAiMS4wIiwgInJlcXVlc3RlZF9hdHRyaWJ1dGVzIjogeyIwX25hbWVfdXVpZCI6IHsibmFtZSI6ICJuYW1lIiwgInJlc3RyaWN0aW9ucyI6IFt7ImNyZWRfZGVmX2lkIjogIlZ0dzJxZ211TVZ5M3JrMmlwdzdWeHQ6MzpDTDozMjoxIn1dfSwgIjBfZGVwYXJ0bWVudF91dWlkIjogeyJuYW1lIjogImRlcGFydG1lbnQiLCAicmVzdHJpY3Rpb25zIjogW3siY3JlZF9kZWZfaWQiOiAiVnR3MnFnbXVNVnkzcmsyaXB3N1Z4dDozOkNMOjMyOjEifV19LCAiMF9lbXBsb3llZV9pZF91dWlkIjogeyJuYW1lIjogImVtcGxveWVlX2lkIiwgInJlc3RyaWN0aW9ucyI6IFt7ImNyZWRfZGVmX2lkIjogIlZ0dzJxZ211TVZ5M3JrMmlwdzdWeHQ6MzpDTDozMjoxIn1dfX0sICJyZXF1ZXN0ZWRfcHJlZGljYXRlcyI6IHt9LCAibm9uY2UiOiAiODAxNTg3ODkzMDU4NTEyMTk5MDgzOTM2In0="
+        }
+      }
+    ],
+    "comment": "Proof of Employee"
+  },
+  "role": "verifier",
+  "thread_id": "cfa2e059-3dce-4fe6-8240-7d47c0071891",
+  "state": "request_sent",
+  "presentation_request": {
+    "nonce": "801587893058512199083936",
+    "name": "Employee Proof Request",
+    "version": "1.0",
+    "requested_attributes": {
+      "0_name_uuid": {
+        "restrictions": [
+          {
+            "cred_def_id": "Vtw2qgmuMVy3rk2ipw7Vxt:3:CL:32:1"
+          }
+        ],
+        "name": "name"
+      },
+      "0_department_uuid": {
+        "restrictions": [
+          {
+            "cred_def_id": "Vtw2qgmuMVy3rk2ipw7Vxt:3:CL:32:1"
+          }
+        ],
+        "name": "department"
+      },
+      "0_employee_id_uuid": {
+        "restrictions": [
+          {
+            "cred_def_id": "Vtw2qgmuMVy3rk2ipw7Vxt:3:CL:32:1"
+          }
+        ],
+        "name": "employee_id"
+      }
+    },
+    "requested_predicates": {},
+    "non_revoked": {
+      "to": 1656379110,
+      "from": 1656379110
+    }
+  }
+}
+</code></pre>
+<p>次にHolderからVerifierにProofを送信します。</p>
+<pre><code class="language-bash line-numbers"># request
+curl -X 'POST' \
+  'http://localhost:8041/present-proof/records/1eb83fe1-00b7-463d-97a7-96c21545a78e/send-presentation' \
+  -H 'accept: application/json' \
+  -H 'Content-Type: application/json' \
+  -d '{
+  "requested_attributes": {
+    "0_name_uuid": {
+      "cred_id": "employee12345",
+      "revealed": true
+    },
+    "0_department_uuid": {
+      "cred_id": "employee12345",
+      "revealed": true
+    },
+    "0_employee_id_uuid": {
+      "cred_id": "employee12345",
+      "revealed": true
+    }
+  },
+  "requested_predicates": {
+  },
+  "self_attested_attributes": {
+  },
+  "trace": true
+}'
+
+# response
+(長いため割愛します。)
+</code></pre>
+<p>最後にVerifierでProofを検証します。</p>
+<pre><code class="language-bash line-numbers"># request
+curl -X 'POST' \
+  'http://localhost:8021/present-proof/records/f3a9c72b-8dfa-4f04-a790-199d9559eb91/verify-presentation' \
+  -H 'accept: application/json' \
+  -d ''
+
+# response
+{
+  "verified": "false",
+  "trace": true,
+  "auto_present": false,
+  "presentation_exchange_id": "f3a9c72b-8dfa-4f04-a790-199d9559eb91",
+  "updated_at": "2022-06-28T02:20:11.614952Z",
+  "created_at": "2022-06-28T02:17:45.751141Z",
+  "connection_id": "7c705513-8c00-450d-9325-d479def7b9e8",
+  "initiator": "self",
+    （長いため省略します。）
+</code></pre>
+<p><strong>“verified:false”となり、Proofの検証に失敗したこと(Proofが無効であること)を確認できました。</strong></p>
+<p>また詳細は省きますが、non_revokedに対し以下のバリエーションでProof検証を確認しました。</p>
+<ul>
+<li>Proofリクエストにnon_revokedを含めない場合、失効済みだとしてもProofの検証に成功すること。</li>
+<li>失効済みVCに対して、発行後かつ失効前の時間を指定した場合、Proofの検証に成功すること。</li>
+<li>未失効VCに対して、発行後の時間を指定した場合、Proofの検証に成功すること。</li>
+<li>Revocation Registry作成前の時間を指定した場合、またはRevocation Registry作成後だがVC発行前の時間を指定した場合、HolderからのProof送信時点で失敗すること。Admin APIのエラーメッセージは以下の通り。
+<ul>
+<li>400: Exception parsing rev reg delta response (interval ends before rev reg creation?): Error: Item not found on ledger.</li>
+</ul>
+</li>
+</ul>
+<h3 id="outline_1__4_5">終わりに</h3>
+<p>ACA-PyでVerifiable Credentialの失効が機能することを確認できました。<br/>
+どなたかのお役に立てたならば幸いです。</p>
+</section>
+<aside class="social-bottom"><ul class="socialList socialList-type02">
+<li class="socialList__item"><a class="socialList__link icon-facebook" href="http://www.facebook.com/sharer.php?u=https%3A%2F%2Ftech.gmogshd.com%2Faca-py-vc-revocation%2F&amp;t=%E3%80%90Hyperledger+Indy%2FAries%E3%80%91ACA-Py%E3%81%A7Verifiable+Credential%E3%82%92%E5%A4%B1%E5%8A%B9%E3%81%95%E3%81%9B%E3%82%8B" target="_blank" title="Facebook"></a></li><li class="socialList__item"><a class="socialList__link icon-twitter" href="http://twitter.com/intent/tweet?text=%E3%80%90Hyperledger+Indy%2FAries%E3%80%91ACA-Py%E3%81%A7Verifiable+Credential%E3%82%92%E5%A4%B1%E5%8A%B9%E3%81%95%E3%81%9B%E3%82%8B&amp;https%3A%2F%2Ftech.gmogshd.com%2Faca-py-vc-revocation%2F&amp;url=https%3A%2F%2Ftech.gmogshd.com%2Faca-py-vc-revocation%2F" target="_blank" title="Twitter"></a></li></ul>
+</aside>
+</div>
+<!--/postContents-->
+<!-- 記事下CTA -->
+<div class="content postCta postcta-bg">
+</div>
+<!-- /記事下CTA -->
+<!-- Prev Next記事 -->
+<ul class="prevNext">
+<li class="prevNext__item prevNext__item-prev">
+<div class="eyecatch">
+<div class="prevNext__pop">前の記事</div>
+<a class="eyecatch__link" href="../drone-security/">
+<img alt="ドローンと空飛ぶクルマのセキュリティ" height="211" src="../wp-content/uploads/2022/06/istock-drone1-375x211.jpg" width="375"/>
+<div class="prevNext__title">
+<span class="icon-clock">2022-06-17</span>
+<h3 class="heading heading-secondary">ドローンと空飛ぶクルマのセキュリティ</h3>
+</div>
+</a>
+</div>
+</li>
+<li class="prevNext__item prevNext__item-next">
+<div class="eyecatch">
+<div class="prevNext__pop">次の記事</div>
+<a class="eyecatch__link" href="../aca-py-connection/">
+<img alt="【Hyperledger Aries】ACA-Pyと3つのコネクション生成プロトコル" height="265" src="../wp-content/uploads/2022/06/connection-eye-catch-375x265.jpg" width="375"/>
+<div class="prevNext__title">
+<span class="icon-clock">2022-07-01</span>
+<h3 class="heading heading-secondary">【Hyperledger Aries】ACA-Pyと3つのコネクション生成プロトコル</h3>
+</div>
+</a>
+</div>
+</li>
+</ul>
+<!-- /Prev Next記事 -->
+<aside class="related"><h2 class="heading heading-sub">関連する記事</h2><ul class="related__list">
+<!-- 関連記事 -->
+<li class="related__item">
+<div class="eyecatch">
+<span class="eyecatch__cat cc-bg13"><a href="../category/ai/">AI</a></span> <a class="eyecatch__link" href="../catchup-eic-arf-2025/">
+<img alt="EUDIW ARF v2.0やEIC2025に関するキャッチアップ" height="211" src="../wp-content/uploads/2024/01/eyecatch-dec-id-3-375x211.jpg" width="375"/>
+</a>
+</div>
+<div class="archive__contents">
+<h3 class="heading heading-secondary">
+<a href="../catchup-eic-arf-2025/">EUDIW ARF v2.0やEIC2025に関するキャッチアップ</a>
+</h3>
+</div>
+</li>
+<!-- /関連記事 -->
+<!-- 関連記事 -->
+<li class="related__item">
+<div class="eyecatch">
+<span class="eyecatch__cat cc-bg3"><a href="../category/decentralized-identity/">Decentralized Identity</a></span> <a class="eyecatch__link" href="../ssi-poc-agify-latter/">
+<img alt="SSI/VCモデルとHyperledger Indy/Ariesを使ったシステム構築実証[後編]" height="217" src="../wp-content/uploads/2020/10/agify-blog-pic2-375x217.png" width="375"/>
+</a>
+</div>
+<div class="archive__contents">
+<h3 class="heading heading-secondary">
+<a href="../ssi-poc-agify-latter/">SSI/VCモデルとHyperledger Indy/Ariesを使ったシステム構築実証[後編]</a>
+</h3>
+</div>
+</li>
+<!-- /関連記事 -->
+<!-- 関連記事 -->
+<li class="related__item">
+<div class="eyecatch">
+<span class="eyecatch__cat cc-bg13"><a href="../category/ai/">AI</a></span> <a class="eyecatch__link" href="../ai-agent-vc-poc/">
+<img alt="Verifiable CredentialsによるAIエージェント間の相互認証 ― VESS Labsさんとの共同実証のご紹介" height="250" src="../wp-content/uploads/2026/11/blog-ai-agent-vc-375x250.png" width="375"/>
+</a>
+</div>
+<div class="archive__contents">
+<h3 class="heading heading-secondary">
+<a href="../ai-agent-vc-poc/">Verifiable CredentialsによるAIエージェント間の相互認証 ― VESS Labsさんとの共同実証のご紹介</a>
+</h3>
+</div>
+</li>
+<!-- /関連記事 -->
+</ul></aside>
+<!-- コメント -->
+
+<!-- /コメント -->
+<!-- PVカウンター -->
+<!-- /PVカウンター -->
+</div>
+</main>
+<!--/l-main-->
+</div>
+<!--/l-wrapper-->
+<!-- schema -->
+
+<!-- /schema -->
+<!--l-footerTop-->
+<div class="l-footerTop">
+</div>
+<!--/l-footerTop-->
+<!--l-footer-->
+<footer class="l-footer">
+<div class="wider">
+<!--bottomFooter-->
+<div class="bottomFooter">
+<div class="container">
+<div class="bottomFooter__copyright">
+<div class="gmo-security-footer">
+<div class="gmo-security-footer__inner">
+<div class="logo-gmogshd">
+<a href="https://www.gmogshd.com/" rel="noopener noreferrer" target="_blank" title="GMOグローバルサイン・ホールディングス株式会社ウェブサイト">
+<img alt="GSHD Logo" src="../wp-content/uploads/2025/03/gshd_logo.png" width="287"/>
+</a>
+</div>
+<div class="sns-icons">
+<ul></ul>
+</div>
+</div>
+<div id="gmosecuritytag_parent"></div>
+</div>
+<div class="footer" style="justify-content: space-between;align-items: center;width: 100%;padding: 10px">
+<div style="flex: 1;justify-content: flex-end">
+<div id="ss_gmo_globalsign_secured_site_seal" style="width:100px;height:50px">
+
+</div>
+<span id="csi_siteseal_tag" style="margin: 0px 10px">
+<a id="csi_siteseal_profile_link">
+
+</a>
+</span>
+</div>
+</div>
+</div>
+</div>
+<a class="bottomFooter__topBtn" href="#top" id="bottomFooter__topBtn"></a>
+</div>
+<!--/bottomFooter-->
+</div>
+</footer>
+<!-- /l-footer -->
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- Global site tag (gtag.js) - Google Analytics -->
+
+
+<!--- GlobalSign SiteSeal --->
+
+<!--- gmo-cybersecurity SiteSeal --->
+
+<!-- GMOグループヘッダー -->
+
+<!-- GMOグループフッター -->
+
+<!-- Security Footer -->
+
+
+</body>
+</html>

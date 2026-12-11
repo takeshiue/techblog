@@ -24,6 +24,7 @@ CSS_REFERENCE = re.compile(r'''url\(\s*(["']?)(.*?)\1\s*\)|@import\s+(["'])(.*?)
 STATIC_LINKS = {"icon", "apple-touch-icon", "stylesheet"}
 EXECUTABLE_TYPES = {"text/html", "application/javascript", "text/javascript", "image/svg+xml"}
 MAX_BYTES = 100 * 1024 * 1024
+PRIVATE_KEY_MARKER = re.compile(r"-----BEGIN (?:[A-Z0-9 ]+ )?PRIVATE KEY-----")
 
 
 def fetch_once(path: str) -> bytes:
@@ -195,8 +196,20 @@ def update_links(soup: BeautifulSoup, context: str, pages: set[str], collect: se
             link["href"] = urljoin(SOURCE + quote(context, safe="/%"), href)
 
 
+def redact_private_key_examples(soup: BeautifulSoup) -> int:
+    count = 0
+    for block in soup.find_all(["pre", "code"]):
+        if block.parent is None or not PRIVATE_KEY_MARKER.search(block.get_text()):
+            continue
+        block.clear()
+        block.string = "[秘密鍵を含む可能性のあるコード例を省略]"
+        count += 1
+    return count
+
+
 def render(source: bytes, context: str, pages: set[str], collect: set[str], available: set[str] | None = None) -> str:
     soup = BeautifulSoup(source, "html.parser")
+    redact_private_key_examples(soup)
     for node in soup.select("script, iframe, audio, video, object, embed, form, noscript, base, #comments, #respond, .comments-area"):
         node.decompose()
     for node in soup.find_all("meta"):

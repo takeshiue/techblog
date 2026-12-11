@@ -1,0 +1,929 @@
+
+<!DOCTYPE html>
+
+<html class="t-html t-middle" lang="ja" prefix="og: http://ogp.me/ns#">
+<head prefix="og: http://ogp.me/ns# fb: http://ogp.me/ns/fb# article: http://ogp.me/ns/article#">
+<meta charset="utf-8"/>
+<title>AIによるコードレビューでより良いコード品質を提供する方法を考える | One Tech Blog</title>
+
+
+
+
+
+<style id="wp-img-auto-sizes-contain-inline-css">
+img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
+/*# sourceURL=wp-img-auto-sizes-contain-inline-css */
+</style>
+<link href="../wp-includes/css/dashicons.min.css" id="dashicons-css" media="all" rel="stylesheet"/>
+<link href="../wp-includes/js/thickbox/thickbox.css" id="thickbox-css" media="all" rel="stylesheet"/>
+<style id="wp-block-library-inline-css">
+:root{--wp-block-synced-color:#7a00df;--wp-block-synced-color--rgb:122,0,223;--wp-bound-block-color:var(--wp-block-synced-color);--wp-editor-canvas-background:#ddd;--wp-admin-theme-color:#007cba;--wp-admin-theme-color--rgb:0,124,186;--wp-admin-theme-color-darker-10:#006ba1;--wp-admin-theme-color-darker-10--rgb:0,107,160.5;--wp-admin-theme-color-darker-20:#005a87;--wp-admin-theme-color-darker-20--rgb:0,90,135;--wp-admin-border-width-focus:2px}@media (min-resolution:192dpi){:root{--wp-admin-border-width-focus:1.5px}}.wp-element-button{cursor:pointer}:root .has-very-light-gray-background-color{background-color:#eee}:root .has-very-dark-gray-background-color{background-color:#313131}:root .has-very-light-gray-color{color:#eee}:root .has-very-dark-gray-color{color:#313131}:root .has-vivid-green-cyan-to-vivid-cyan-blue-gradient-background{background:linear-gradient(135deg,#00d084,#0693e3)}:root .has-purple-crush-gradient-background{background:linear-gradient(135deg,#34e2e4,#4721fb 50%,#ab1dfe)}:root .has-hazy-dawn-gradient-background{background:linear-gradient(135deg,#faaca8,#dad0ec)}:root .has-subdued-olive-gradient-background{background:linear-gradient(135deg,#fafae1,#67a671)}:root .has-atomic-cream-gradient-background{background:linear-gradient(135deg,#fdd79a,#004a59)}:root .has-nightshade-gradient-background{background:linear-gradient(135deg,#330968,#31cdcf)}:root .has-midnight-gradient-background{background:linear-gradient(135deg,#020381,#2874fc)}:root{--wp--preset--font-size--normal:16px;--wp--preset--font-size--huge:42px}.has-regular-font-size{font-size:1em}.has-larger-font-size{font-size:2.625em}.has-normal-font-size{font-size:var(--wp--preset--font-size--normal)}.has-huge-font-size{font-size:var(--wp--preset--font-size--huge)}:root .has-text-align-center{text-align:center}:root .has-text-align-left{text-align:left}:root .has-text-align-right{text-align:right}.has-fit-text{white-space:nowrap!important}#end-resizable-editor-section{display:none}.aligncenter{clear:both}.items-justified-left{justify-content:flex-start}.items-justified-center{justify-content:center}.items-justified-right{justify-content:flex-end}.items-justified-space-between{justify-content:space-between}.screen-reader-text{word-wrap:normal!important;border:0;clip-path:inset(50%);height:1px;margin:-1px;overflow:hidden;padding:0;position:absolute;width:1px;word-break:normal!important}.screen-reader-text:focus{background-color:#ddd;clip-path:none;color:#444;display:block;font-size:1em;height:auto;left:5px;line-height:normal;padding:15px 23px 14px;text-decoration:none;top:5px;width:auto;z-index:100000}html :where(.has-border-color){border-style:solid}html :where([style^=border-color],[style*=";border-color"],[style*="; border-color"]){border-style:solid}html :where([style^=border-top-color],[style*=";border-top-color"],[style*="; border-top-color"]){border-top-style:solid}html :where([style^=border-right-color],[style*=";border-right-color"],[style*="; border-right-color"]){border-right-style:solid}html :where([style^=border-bottom-color],[style*=";border-bottom-color"],[style*="; border-bottom-color"]){border-bottom-style:solid}html :where([style^=border-left-color],[style*=";border-left-color"],[style*="; border-left-color"]){border-left-style:solid}html :where([style^=border-width],[style*=";border-width"],[style*="; border-width"]){border-style:solid}html :where([style^=border-top-width],[style*=";border-top-width"],[style*="; border-top-width"]){border-top-style:solid}html :where([style^=border-right-width],[style*=";border-right-width"],[style*="; border-right-width"]){border-right-style:solid}html :where([style^=border-bottom-width],[style*=";border-bottom-width"],[style*="; border-bottom-width"]){border-bottom-style:solid}html :where([style^=border-left-width],[style*=";border-left-width"],[style*="; border-left-width"]){border-left-style:solid}html :where(img[class*=wp-image-]){height:auto;max-width:100%}:where(figure){margin:0 0 1em}html :where(.is-position-sticky){--wp-admin--admin-bar--position-offset:var(--wp-admin--admin-bar--height,0px)}@media screen and (max-width:600px){html :where(.is-position-sticky){--wp-admin--admin-bar--position-offset:0px}}
+
+/*# sourceURL=/wp-includes/css/dist/block-library/common.min.css */
+</style>
+<style id="classic-theme-styles-inline-css">
+/*! This file is auto-generated */
+.wp-block-button__link{color:#fff;background-color:#32373c;border-radius:9999px;box-shadow:none;text-decoration:none;padding:calc(.667em + 2px) calc(1.333em + 2px);font-size:1.125em}.wp-block-file__button{background:#32373c;color:#fff;text-decoration:none}
+/*# sourceURL=/wp-includes/css/classic-themes.min.css */
+</style>
+<style id="global-styles-inline-css">
+:root{--wp--preset--aspect-ratio--square: 1;--wp--preset--aspect-ratio--4-3: 4/3;--wp--preset--aspect-ratio--3-4: 3/4;--wp--preset--aspect-ratio--3-2: 3/2;--wp--preset--aspect-ratio--2-3: 2/3;--wp--preset--aspect-ratio--16-9: 16/9;--wp--preset--aspect-ratio--9-16: 9/16;--wp--preset--color--black: #000000;--wp--preset--color--cyan-bluish-gray: #abb8c3;--wp--preset--color--white: #ffffff;--wp--preset--color--pale-pink: #f78da7;--wp--preset--color--vivid-red: #cf2e2e;--wp--preset--color--luminous-vivid-orange: #ff6900;--wp--preset--color--luminous-vivid-amber: #fcb900;--wp--preset--color--light-green-cyan: #7bdcb5;--wp--preset--color--vivid-green-cyan: #00d084;--wp--preset--color--pale-cyan-blue: #8ed1fc;--wp--preset--color--vivid-cyan-blue: #0693e3;--wp--preset--color--vivid-purple: #9b51e0;--wp--preset--gradient--vivid-cyan-blue-to-vivid-purple: linear-gradient(135deg,rgb(6,147,227) 0%,rgb(155,81,224) 100%);--wp--preset--gradient--light-green-cyan-to-vivid-green-cyan: linear-gradient(135deg,rgb(122,220,180) 0%,rgb(0,208,130) 100%);--wp--preset--gradient--luminous-vivid-amber-to-luminous-vivid-orange: linear-gradient(135deg,rgb(252,185,0) 0%,rgb(255,105,0) 100%);--wp--preset--gradient--luminous-vivid-orange-to-vivid-red: linear-gradient(135deg,rgb(255,105,0) 0%,rgb(207,46,46) 100%);--wp--preset--gradient--very-light-gray-to-cyan-bluish-gray: linear-gradient(135deg,rgb(238,238,238) 0%,rgb(169,184,195) 100%);--wp--preset--gradient--cool-to-warm-spectrum: linear-gradient(135deg,rgb(74,234,220) 0%,rgb(151,120,209) 20%,rgb(207,42,186) 40%,rgb(238,44,130) 60%,rgb(251,105,98) 80%,rgb(254,248,76) 100%);--wp--preset--gradient--blush-light-purple: linear-gradient(135deg,rgb(255,206,236) 0%,rgb(152,150,240) 100%);--wp--preset--gradient--blush-bordeaux: linear-gradient(135deg,rgb(254,205,165) 0%,rgb(254,45,45) 50%,rgb(107,0,62) 100%);--wp--preset--gradient--luminous-dusk: linear-gradient(135deg,rgb(255,203,112) 0%,rgb(199,81,192) 50%,rgb(65,88,208) 100%);--wp--preset--gradient--pale-ocean: linear-gradient(135deg,rgb(255,245,203) 0%,rgb(182,227,212) 50%,rgb(51,167,181) 100%);--wp--preset--gradient--electric-grass: linear-gradient(135deg,rgb(202,248,128) 0%,rgb(113,206,126) 100%);--wp--preset--gradient--midnight: linear-gradient(135deg,rgb(2,3,129) 0%,rgb(40,116,252) 100%);--wp--preset--font-size--small: 13px;--wp--preset--font-size--medium: 20px;--wp--preset--font-size--large: 36px;--wp--preset--font-size--x-large: 42px;--wp--preset--spacing--20: 0.44rem;--wp--preset--spacing--30: 0.67rem;--wp--preset--spacing--40: 1rem;--wp--preset--spacing--50: 1.5rem;--wp--preset--spacing--60: 2.25rem;--wp--preset--spacing--70: 3.38rem;--wp--preset--spacing--80: 5.06rem;--wp--preset--shadow--natural: 6px 6px 9px rgba(0, 0, 0, 0.2);--wp--preset--shadow--deep: 12px 12px 50px rgba(0, 0, 0, 0.4);--wp--preset--shadow--sharp: 6px 6px 0px rgba(0, 0, 0, 0.2);--wp--preset--shadow--outlined: 6px 6px 0px -3px rgb(255, 255, 255), 6px 6px rgb(0, 0, 0);--wp--preset--shadow--crisp: 6px 6px 0px rgb(0, 0, 0);}.wp-block-button{--wp--preset--dimension--25: 25%;--wp--preset--dimension--50: 50%;--wp--preset--dimension--75: 75%;--wp--preset--dimension--100: 100%;}:where(body) { margin: 0; }:where(.is-layout-flex){gap: 0.5em;}:where(.is-layout-grid){gap: 0.5em;}body .is-layout-flex{display: flex;}.is-layout-flex{flex-wrap: wrap;align-items: center;}.is-layout-flex > :is(*, div){margin: 0;}body .is-layout-grid{display: grid;}.is-layout-grid > :is(*, div){margin: 0;}body{padding-top: 0px;padding-right: 0px;padding-bottom: 0px;padding-left: 0px;}:root :where(.wp-element-button, .wp-block-button__link){background-color: #32373c;border-width: 0;color: #fff;font-family: inherit;font-size: inherit;font-style: inherit;font-weight: inherit;letter-spacing: inherit;line-height: inherit;padding-top: calc(0.667em + 2px);padding-right: calc(1.333em + 2px);padding-bottom: calc(0.667em + 2px);padding-left: calc(1.333em + 2px);text-decoration: none;text-transform: inherit;}.has-black-color{color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-color{color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-color{color: var(--wp--preset--color--white) !important;}.has-pale-pink-color{color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-color{color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-color{color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-color{color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-color{color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-color{color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-color{color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-color{color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-color{color: var(--wp--preset--color--vivid-purple) !important;}.has-black-background-color{background-color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-background-color{background-color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-background-color{background-color: var(--wp--preset--color--white) !important;}.has-pale-pink-background-color{background-color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-background-color{background-color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-background-color{background-color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-background-color{background-color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-background-color{background-color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-background-color{background-color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-background-color{background-color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-background-color{background-color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-background-color{background-color: var(--wp--preset--color--vivid-purple) !important;}.has-black-border-color{border-color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-border-color{border-color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-border-color{border-color: var(--wp--preset--color--white) !important;}.has-pale-pink-border-color{border-color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-border-color{border-color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-border-color{border-color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-border-color{border-color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-border-color{border-color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-border-color{border-color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-border-color{border-color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-border-color{border-color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-border-color{border-color: var(--wp--preset--color--vivid-purple) !important;}.has-vivid-cyan-blue-to-vivid-purple-gradient-background{background: var(--wp--preset--gradient--vivid-cyan-blue-to-vivid-purple) !important;}.has-light-green-cyan-to-vivid-green-cyan-gradient-background{background: var(--wp--preset--gradient--light-green-cyan-to-vivid-green-cyan) !important;}.has-luminous-vivid-amber-to-luminous-vivid-orange-gradient-background{background: var(--wp--preset--gradient--luminous-vivid-amber-to-luminous-vivid-orange) !important;}.has-luminous-vivid-orange-to-vivid-red-gradient-background{background: var(--wp--preset--gradient--luminous-vivid-orange-to-vivid-red) !important;}.has-very-light-gray-to-cyan-bluish-gray-gradient-background{background: var(--wp--preset--gradient--very-light-gray-to-cyan-bluish-gray) !important;}.has-cool-to-warm-spectrum-gradient-background{background: var(--wp--preset--gradient--cool-to-warm-spectrum) !important;}.has-blush-light-purple-gradient-background{background: var(--wp--preset--gradient--blush-light-purple) !important;}.has-blush-bordeaux-gradient-background{background: var(--wp--preset--gradient--blush-bordeaux) !important;}.has-luminous-dusk-gradient-background{background: var(--wp--preset--gradient--luminous-dusk) !important;}.has-pale-ocean-gradient-background{background: var(--wp--preset--gradient--pale-ocean) !important;}.has-electric-grass-gradient-background{background: var(--wp--preset--gradient--electric-grass) !important;}.has-midnight-gradient-background{background: var(--wp--preset--gradient--midnight) !important;}.has-small-font-size{font-size: var(--wp--preset--font-size--small) !important;}.has-medium-font-size{font-size: var(--wp--preset--font-size--medium) !important;}.has-large-font-size{font-size: var(--wp--preset--font-size--large) !important;}.has-x-large-font-size{font-size: var(--wp--preset--font-size--x-large) !important;}
+/*# sourceURL=global-styles-inline-css */
+</style>
+
+
+<!-- Google タグ (gtag.js) スニペット (Site Kit が追加) -->
+<!-- Google アナリティクス スニペット (Site Kit が追加) -->
+
+
+
+
+
+
+<link href="../wp-content/themes/the-thor/style.min.css" rel="stylesheet"/>
+
+
+
+<meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
+<style>
+.widget.widget_nav_menu ul.menu{border-color: rgba(65,166,222,0.15);}.widget.widget_nav_menu ul.menu li{border-color: rgba(65,166,222,0.75);}.widget.widget_nav_menu ul.menu .sub-menu li{border-color: rgba(65,166,222,0.15);}.widget.widget_nav_menu ul.menu .sub-menu li .sub-menu li:first-child{border-color: rgba(65,166,222,0.15);}.widget.widget_nav_menu ul.menu li a:hover{background-color: rgba(65,166,222,0.75);}.widget.widget_nav_menu ul.menu .current-menu-item > a{background-color: rgba(65,166,222,0.75);}.widget.widget_nav_menu ul.menu li .sub-menu li a:before {color:#41a6de;}.widget.widget_nav_menu ul.menu li a{background-color:#41a6de;}.widget.widget_nav_menu ul.menu .sub-menu a:hover{color:#41a6de;}.widget.widget_nav_menu ul.menu .sub-menu .current-menu-item a{color:#41a6de;}.widget.widget_categories ul{border-color: rgba(65,166,222,0.15);}.widget.widget_categories ul li{border-color: rgba(65,166,222,0.75);}.widget.widget_categories ul .children li{border-color: rgba(65,166,222,0.15);}.widget.widget_categories ul .children li .children li:first-child{border-color: rgba(65,166,222,0.15);}.widget.widget_categories ul li a:hover{background-color: rgba(65,166,222,0.75);}.widget.widget_categories ul .current-menu-item > a{background-color: rgba(65,166,222,0.75);}.widget.widget_categories ul li .children li a:before {color:#41a6de;}.widget.widget_categories ul li a{background-color:#41a6de;}.widget.widget_categories ul .children a:hover{color:#41a6de;}.widget.widget_categories ul .children .current-menu-item a{color:#41a6de;}.widgetSearch__input:hover{border-color:#41a6de;}.widgetCatTitle{background-color:#41a6de;}.widgetCatTitle__inner{background-color:#41a6de;}.widgetSearch__submit:hover{background-color:#41a6de;}.widgetProfile__sns{background-color:#41a6de;}.widget.widget_calendar .calendar_wrap tbody a:hover{background-color:#41a6de;}.widget ul li a:hover{color:#41a6de;}.widget.widget_rss .rsswidget:hover{color:#41a6de;}.widget.widget_tag_cloud a:hover{background-color:#41a6de;}.widget select:hover{border-color:#41a6de;}.widgetSearch__checkLabel:hover:after{border-color:#41a6de;}.widgetSearch__check:checked .widgetSearch__checkLabel:before, .widgetSearch__check:checked + .widgetSearch__checkLabel:before{border-color:#41a6de;}.widgetTab__item.current{border-top-color:#41a6de;}.widgetTab__item:hover{border-top-color:#41a6de;}.searchHead__title{background-color:#41a6de;}.searchHead__submit:hover{color:#41a6de;}.menuBtn__close:hover{color:#41a6de;}.menuBtn__link:hover{color:#41a6de;}@media only screen and (min-width: 992px){.menuBtn__link {background-color:#41a6de;}}.t-headerCenter .menuBtn__link:hover{color:#41a6de;}.searchBtn__close:hover{color:#41a6de;}.searchBtn__link:hover{color:#41a6de;}.breadcrumb__item a:hover{color:#41a6de;}.pager__item{color:#41a6de;}.pager__item:hover, .pager__item-current{background-color:#41a6de; color:#fff;}.page-numbers{color:#41a6de;}.page-numbers:hover, .page-numbers.current{background-color:#41a6de; color:#fff;}.pagePager__item{color:#41a6de;}.pagePager__item:hover, .pagePager__item-current{background-color:#41a6de; color:#fff;}.heading a:hover{color:#41a6de;}.eyecatch__cat{background-color:#41a6de;}.the__category{background-color:#41a6de;}.dateList__item a:hover{color:#41a6de;}.controllerFooter__item:last-child{background-color:#41a6de;}.controllerFooter__close{background-color:#41a6de;}.bottomFooter__topBtn{background-color:#41a6de;}.mask-color{background-color:#41a6de;}.mask-colorgray{background-color:#41a6de;}.pickup3__item{background-color:#41a6de;}.categoryBox__title{color:#41a6de;}.comments__list .comment-meta{background-color:#41a6de;}.comment-respond .submit{background-color:#41a6de;}.prevNext__pop{background-color:#41a6de;}.swiper-pagination-bullet-active{background-color:#41a6de;}.swiper-slider .swiper-button-next, .swiper-slider .swiper-container-rtl .swiper-button-prev, .swiper-slider .swiper-button-prev, .swiper-slider .swiper-container-rtl .swiper-button-next	{background-color:#41a6de;}body{background:#ffffff;}.l-header{background-color:#ffffff;}.globalNavi::before{background: -webkit-gradient(linear,left top,right top,color-stop(0%,rgba(255,255,255,0)),color-stop(100%,#ffffff));}.snsFooter{background-color:#41a6de}.widget-main .heading.heading-widget{background-color:#41a6de}.widget-main .heading.heading-widgetsimple{background-color:#41a6de}.widget-main .heading.heading-widgetsimplewide{background-color:#41a6de}.widget-main .heading.heading-widgetwide{background-color:#41a6de}.widget-main .heading.heading-widgetbottom:before{border-color:#41a6de}.widget-main .heading.heading-widgetborder{border-color:#41a6de}.widget-main .heading.heading-widgetborder::before,.widget-main .heading.heading-widgetborder::after{background-color:#41a6de}.widget-side .heading.heading-widget{background-color:#7c9ac1}.widget-side .heading.heading-widgetsimple{background-color:#7c9ac1}.widget-side .heading.heading-widgetsimplewide{background-color:#7c9ac1}.widget-side .heading.heading-widgetwide{background-color:#7c9ac1}.widget-side .heading.heading-widgetbottom:before{border-color:#7c9ac1}.widget-side .heading.heading-widgetborder{border-color:#7c9ac1}.widget-side .heading.heading-widgetborder::before,.widget-side .heading.heading-widgetborder::after{background-color:#7c9ac1}.widget-foot .heading.heading-widget{background-color:#41a6de}.widget-foot .heading.heading-widgetsimple{background-color:#41a6de}.widget-foot .heading.heading-widgetsimplewide{background-color:#41a6de}.widget-foot .heading.heading-widgetwide{background-color:#41a6de}.widget-foot .heading.heading-widgetbottom:before{border-color:#41a6de}.widget-foot .heading.heading-widgetborder{border-color:#41a6de}.widget-foot .heading.heading-widgetborder::before,.widget-foot .heading.heading-widgetborder::after{background-color:#41a6de}.widget-menu .heading.heading-widget{background-color:#005bac}.widget-menu .heading.heading-widgetsimple{background-color:#005bac}.widget-menu .heading.heading-widgetsimplewide{background-color:#005bac}.widget-menu .heading.heading-widgetwide{background-color:#005bac}.widget-menu .heading.heading-widgetbottom:before{border-color:#005bac}.widget-menu .heading.heading-widgetborder{border-color:#005bac}.widget-menu .heading.heading-widgetborder::before,.widget-menu .heading.heading-widgetborder::after{background-color:#005bac}.still{height: 150px;}@media only screen and (min-width: 768px){.still {height: 500px;}}.still__bg.mask.mask-color{background-color:#efe4da}.rankingBox__bg{background-color:#41a6de}.the__ribbon{background-color:#bc3531}.the__ribbon:after{border-left-color:#bc3531; border-right-color:#bc3531}.eyecatch__link.eyecatch__link-mask:hover::after {background-color: rgba(255,255,255,0.5);}.eyecatch__link.eyecatch__link-maskzoom:hover::after {background-color: rgba(255,255,255,0.5);}.eyecatch__link.eyecatch__link-maskzoomrotate:hover::after {background-color: rgba(255,255,255,0.5);}.postcta-bg{background-color:#3970a2}.content .afTagBox__btnDetail{background-color:#005bac;}.widget .widgetAfTag__btnDetail{background-color:#005bac;}.content .afTagBox__btnAf{background-color:#005bac;}.widget .widgetAfTag__btnAf{background-color:#005bac;}.content a{color:#005bac;}.phrase a{color:#005bac;}.content .sitemap li a:hover{color:#005bac;}.content h2 a:hover,.content h3 a:hover,.content h4 a:hover,.content h5 a:hover{color:#005bac;}.content ul.menu li a:hover{color:#005bac;}.content .es-LiconBox:before{background-color:#a83f3f;}.content .es-LiconCircle:before{background-color:#a83f3f;}.content .es-BTiconBox:before{background-color:#a83f3f;}.content .es-BTiconCircle:before{background-color:#a83f3f;}.content .es-BiconObi{border-color:#a83f3f;}.content .es-BiconCorner:before{background-color:#a83f3f;}.content .es-BiconCircle:before{background-color:#a83f3f;}.content .es-BmarkHatena::before{background-color:#005293;}.content .es-BmarkExcl::before{background-color:#b60105;}.content .es-BmarkQ::before{background-color:#005293;}.content .es-BmarkQ::after{border-top-color:#005293;}.content .es-BmarkA::before{color:#b60105;}.content .es-BsubTradi::before{color:#ffffff;background-color:#b60105;border-color:#b60105;}.btn__link-primary{color:#ffffff; background-color:#b2384e;}.content .btn__link-primary{color:#ffffff; background-color:#b2384e;}.searchBtn__contentInner .btn__link-search{color:#ffffff; background-color:#b2384e;}.btn__link-secondary{color:#ffffff; background-color:#b2384e;}.content .btn__link-secondary{color:#ffffff; background-color:#b2384e;}.btn__link-search{color:#ffffff; background-color:#b2384e;}.btn__link-normal{color:#b2384e;}.content .btn__link-normal{color:#b2384e;}.btn__link-normal:hover{background-color:#b2384e;}.content .btn__link-normal:hover{background-color:#b2384e;}.comments__list .comment-reply-link{color:#b2384e;}.comments__list .comment-reply-link:hover{background-color:#b2384e;}@media only screen and (min-width: 992px){.subNavi__link-pickup{color:#b2384e;}}@media only screen and (min-width: 992px){.subNavi__link-pickup:hover{background-color:#b2384e;}}.partsH2-4 h2{color:#191919;}.partsH2-4 h2::before{border-color:#b2384e;}.partsH2-4 h2::after{border-color:#d8d8d8;}.partsH3-61 h3{color:#191919;}.partsH3-61 h3::after{background-color:#b2384e;}.content h4{color:#191919}.content h5{color:#191919}.content ul > li::before{color:#a83f3f;}.content ul{color:#191919;}.content ol > li::before{color:#a83f3f; border-color:#a83f3f;}.content ol > li > ol > li::before{background-color:#a83f3f; border-color:#a83f3f;}.content ol > li > ol > li > ol > li::before{color:#a83f3f; border-color:#a83f3f;}.content ol{color:#191919;}.content .balloon .balloon__text{color:#191919; background-color:#f2f2f2;}.content .balloon .balloon__text-left:before{border-left-color:#f2f2f2;}.content .balloon .balloon__text-right:before{border-right-color:#f2f2f2;}.content .balloon-boder .balloon__text{color:#191919; background-color:#ffffff;  border-color:#d8d8d8;}.content .balloon-boder .balloon__text-left:before{border-left-color:#d8d8d8;}.content .balloon-boder .balloon__text-left:after{border-left-color:#ffffff;}.content .balloon-boder .balloon__text-right:before{border-right-color:#d8d8d8;}.content .balloon-boder .balloon__text-right:after{border-right-color:#ffffff;}.content blockquote{color:#191919; background-color:#f2f2f2;}.content blockquote::before{color:#d8d8d8;}.content table{color:#191919; border-top-color:#E5E5E5; border-left-color:#E5E5E5;}.content table th{background:#7f7f7f; color:#ffffff; ;border-right-color:#E5E5E5; border-bottom-color:#E5E5E5;}.content table td{background:#ffffff; ;border-right-color:#E5E5E5; border-bottom-color:#E5E5E5;}.content table tr:nth-child(odd) td{background-color:#f2f2f2;}
+</style>
+<link href="../wp-content/uploads/2020/10/cropped-ico_otb-32x32.png" rel="icon" sizes="32x32"/>
+<link href="../wp-content/uploads/2020/10/cropped-ico_otb-192x192.png" rel="icon" sizes="192x192"/>
+<link href="../wp-content/uploads/2020/10/cropped-ico_otb-180x180.png" rel="apple-touch-icon"/>
+
+<style id="wp-custom-css">
+.eyecatch .eyecatch__link img{transition:.8s;}
+.bottomFooter{background:#ebeef2;}
+.bottomFooter__copyright, .bottomFooter__producer{color:#888;}
+.searchHead__keywordItem{color:rgba(0,0,0,.5);}
+.searchHead__keywordItem a:hover{color:#41a6de;}
+.breadcrumb{background:#fff;border-bottom:none;}
+.searchHead{border-top:1px solid #ddd;border-bottom:1px solid #ddd;}
+.searchHead__input{border:1px solid #ddd}
+.searchHead__submit{background:#41a6de;color:#fff;}
+.searchHead__title{background:#ebeef2;color:#888;}
+.partsH2-4 h2::before, .partsH3-4 h3::before, .partsH4-4 h4::before, .partsH5-4 h5::before{border-color:#41a6de;}
+.partsH3-61 h3::after{background-color:#41a6de;}
+.content ol>li:before, .content ul>li:before{color:#41a6de;border-color:#41a6de;}
+.postcta-bg{background-color:#fff;}
+
+.t-logoPc70 .siteTitle__logo{height:80px!important;}
+.footer{
+    display: flex;
+    justify-content: space-between;
+    width: 90%;
+    max-width: 1200px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* 画像がダウンロードできないようにする */
+/* 
+img {
+pointer-events: none;
+}
+*/
+
+/* サイトシール */
+#ss_gmo_globalsign_secured_site_seal {
+    display: inline-block;
+}
+#ss_gmo_globalsign_img{
+	  pointer-events: auto;
+}
+#csi_siteseal_image{
+	  pointer-events: auto;
+}
+
+/* Security Footer */
+.gmo-security-footer {
+	padding-bottom: 20px;
+	line-height: 1;
+}
+
+.gmo-security-footer__inner,
+.sns-icons ul {
+	display: flex;
+}
+
+.gmo-security-footer__inner {
+	width: 100%;
+	max-width: 1040px;
+	box-sizing: border-box;
+	margin: 0 auto;
+	padding: 20px 10px;
+	gap: 20px;
+
+	@media screen and (max-width: 768px) {
+		flex-direction: column;
+		align-items: center;
+
+	}
+}
+
+.sns-icons ul {
+	align-items: center;
+	gap: 10px;
+}
+
+/**
+ * WP Editor.mdが廃止になったので、CSSだけコピー
+ * prism.js default theme for JavaScript, CSS and HTML
+ * Based on dabblet (http://dabblet.com)
+ * @author Lea Verou
+ */
+
+code[class*="language-"],
+pre[class*="language-"] {
+	color: black;
+	background: none;
+	text-shadow: 0 1px white;
+	font-family: Consolas, Monaco, 'Andale Mono', 'Ubuntu Mono', monospace;
+	font-size: 1em;
+	text-align: left;
+	white-space: pre;
+	word-spacing: normal;
+	word-break: normal;
+	word-wrap: normal;
+	line-height: 1.5;
+
+	-moz-tab-size: 4;
+	-o-tab-size: 4;
+	tab-size: 4;
+
+	-webkit-hyphens: none;
+	-moz-hyphens: none;
+	-ms-hyphens: none;
+	hyphens: none;
+}
+
+pre[class*="language-"]::-moz-selection, pre[class*="language-"] ::-moz-selection,
+code[class*="language-"]::-moz-selection, code[class*="language-"] ::-moz-selection {
+	text-shadow: none;
+	background: #b3d4fc;
+}
+
+pre[class*="language-"]::selection, pre[class*="language-"] ::selection,
+code[class*="language-"]::selection, code[class*="language-"] ::selection {
+	text-shadow: none;
+	background: #b3d4fc;
+}
+
+@media print {
+	code[class*="language-"],
+	pre[class*="language-"] {
+		text-shadow: none;
+	}
+}
+
+/* Code blocks */
+pre[class*="language-"] {
+	padding: 1em;
+	margin: .5em 0;
+	overflow: auto;
+}
+
+:not(pre) > code[class*="language-"],
+pre[class*="language-"] {
+	background: #f5f2f0;
+}
+
+/* Inline code */
+:not(pre) > code[class*="language-"] {
+	padding: .1em;
+	border-radius: .3em;
+	white-space: normal;
+}
+
+.token.comment,
+.token.prolog,
+.token.doctype,
+.token.cdata {
+	color: slategray;
+}
+
+.token.punctuation {
+	color: #999;
+}
+
+.token.namespace {
+	opacity: .7;
+}
+
+.token.property,
+.token.tag,
+.token.boolean,
+.token.number,
+.token.constant,
+.token.symbol,
+.token.deleted {
+	color: #905;
+}
+
+.token.selector,
+.token.attr-name,
+.token.string,
+.token.char,
+.token.builtin,
+.token.inserted {
+	color: #690;
+}
+
+.token.operator,
+.token.entity,
+.token.url,
+.language-css .token.string,
+.style .token.string {
+	color: #9a6e3a;
+	background: hsla(0, 0%, 100%, .5);
+}
+
+.token.atrule,
+.token.attr-value,
+.token.keyword {
+	color: #07a;
+}
+
+.token.function,
+.token.class-name {
+	color: #DD4A68;
+}
+
+.token.regex,
+.token.important,
+.token.variable {
+	color: #e90;
+}
+
+.token.important,
+.token.bold {
+	font-weight: bold;
+}
+.token.italic {
+	font-style: italic;
+}
+
+.token.entity {
+	cursor: help;
+}
+</style>
+
+
+
+
+
+
+
+
+
+
+<meta content="noindex, nofollow" name="robots"/></head>
+<body class="t-noto t-logoSp40 t-logoPc70 t-naviNoneSp t-naviNonePc t-headerCenter" id="top"><aside style="padding:.4rem 1rem;text-align:center;background:#f1f3f5;color:#30343b;font:14px sans-serif">配信検証用のコピーです。元サイトは tech.gmogshd.com です。</aside>
+<!--l-header-->
+<header class="l-header l-header-border">
+<div class="container container-header">
+<!--logo-->
+<p class="siteTitle">
+<a class="siteTitle__link" href="../">
+<img alt="One Tech Blog" class="siteTitle__logo" height="320" src="../wp-content/uploads/2024/07/logo.png" width="510"/>
+</a>
+</p> <!--/logo-->
+<!--searchBtn-->
+<div class="searchBtn searchBtn-right">
+<input class="searchBtn__checkbox" id="searchBtn-checkbox" type="checkbox"/>
+<label class="searchBtn__link searchBtn__link-text icon-search" for="searchBtn-checkbox"></label>
+<label class="searchBtn__unshown" for="searchBtn-checkbox"></label>
+<div class="searchBtn__content">
+<div class="searchBtn__scroll">
+<label class="searchBtn__close" for="searchBtn-checkbox"><i class="icon-close"></i>CLOSE</label>
+<div class="searchBtn__contentInner">
+<aside class="widget">
+<div class="widgetSearch">
+
+</div>
+</aside>
+</div>
+</div>
+</div>
+</div>
+<!--/searchBtn-->
+<!--menuBtn-->
+<div class="menuBtn">
+<input class="menuBtn__checkbox" id="menuBtn-checkbox" type="checkbox"/>
+<label class="menuBtn__link menuBtn__link-text icon-menu" for="menuBtn-checkbox"></label>
+<label class="menuBtn__unshown" for="menuBtn-checkbox"></label>
+<div class="menuBtn__content">
+<div class="menuBtn__scroll">
+<label class="menuBtn__close" for="menuBtn-checkbox"><i class="icon-close"></i>CLOSE</label>
+<div class="menuBtn__contentInner">
+<aside class="widget widget-menu widget_categories"><h2 class="heading heading-widget">カテゴリー一覧</h2>
+<ul>
+<li class="cat-item cat-item-84"><a href="../category/3dcg/">3DCG</a>
+</li>
+<li class="cat-item cat-item-13"><a href="../category/ai/">AI</a>
+</li>
+<li class="cat-item cat-item-43"><a href="../category/backend/">Backend</a>
+</li>
+<li class="cat-item cat-item-29"><a href="../category/blockchain/">Blockchain</a>
+</li>
+<li class="cat-item cat-item-3"><a href="../category/decentralized-identity/">Decentralized Identity</a>
+</li>
+<li class="cat-item cat-item-103"><a href="../category/decision-model/">Decision model</a>
+</li>
+<li class="cat-item cat-item-60"><a href="../category/drone/">Drone</a>
+</li>
+<li class="cat-item cat-item-61"><a href="../category/evtol/">eVTOL</a>
+</li>
+<li class="cat-item cat-item-16"><a href="../category/frontend/">Frontend</a>
+</li>
+<li class="cat-item cat-item-15"><a href="../category/general/">General</a>
+</li>
+<li class="cat-item cat-item-83"><a href="../category/infra/">Infra</a>
+</li>
+<li class="cat-item cat-item-8"><a href="../category/iot/">IoT</a>
+</li>
+<li class="cat-item cat-item-49"><a href="../category/mobile/">Mobile</a>
+</li>
+<li class="cat-item cat-item-30"><a href="../category/nft/">NFT</a>
+</li>
+<li class="cat-item cat-item-56"><a href="../category/playcanvas/">PlayCanvas</a>
+</li>
+<li class="cat-item cat-item-23"><a href="../category/programming/">Programming</a>
+</li>
+<li class="cat-item cat-item-2"><a href="../category/security/">Security</a>
+</li>
+<li class="cat-item cat-item-101"><a href="../category/voice/">voice</a>
+</li>
+<li class="cat-item cat-item-57"><a href="../category/xr/">XR</a>
+</li>
+</ul>
+</aside><aside class="widget widget-menu widget_tag_cloud"><h2 class="heading heading-widget">タグ一覧</h2><div class="tagcloud"><a aria-label="3DCG (2個の項目)" class="tag-cloud-link tag-link-0 tag-link-position-1" href="https://tech.gmogshd.com/tag/3dcg/" style="font-size: 10.172413793103pt;">3DCG</a>
+<a aria-label="3DGS (2個の項目)" class="tag-cloud-link tag-link-1 tag-link-position-2" href="https://tech.gmogshd.com/tag/3dgs/" style="font-size: 10.172413793103pt;">3DGS</a>
+<a aria-label="A2A (1個の項目)" class="tag-cloud-link tag-link-2 tag-link-position-3" href="https://tech.gmogshd.com/tag/a2a/" style="font-size: 8pt;">A2A</a>
+<a aria-label="Actcast (1個の項目)" class="tag-cloud-link tag-link-3 tag-link-position-4" href="https://tech.gmogshd.com/tag/actcast/" style="font-size: 8pt;">Actcast</a>
+<a aria-label="AI (4個の項目)" class="tag-cloud-link tag-link-4 tag-link-position-5" href="https://tech.gmogshd.com/tag/ai/" style="font-size: 12.827586206897pt;">AI</a>
+<a aria-label="ALTUS (3個の項目)" class="tag-cloud-link tag-link-5 tag-link-position-6" href="https://tech.gmogshd.com/tag/altus/" style="font-size: 11.620689655172pt;">ALTUS</a>
+<a aria-label="Amplify (2個の項目)" class="tag-cloud-link tag-link-6 tag-link-position-7" href="https://tech.gmogshd.com/tag/amplify/" style="font-size: 10.172413793103pt;">Amplify</a>
+<a aria-label="Antigravity (1個の項目)" class="tag-cloud-link tag-link-7 tag-link-position-8" href="https://tech.gmogshd.com/tag/antigravity/" style="font-size: 8pt;">Antigravity</a>
+<a aria-label="AP2 (1個の項目)" class="tag-cloud-link tag-link-8 tag-link-position-9" href="https://tech.gmogshd.com/tag/ap2/" style="font-size: 8pt;">AP2</a>
+<a aria-label="AWS (5個の項目)" class="tag-cloud-link tag-link-9 tag-link-position-10" href="https://tech.gmogshd.com/tag/aws/" style="font-size: 13.793103448276pt;">AWS</a>
+<a aria-label="Azure (1個の項目)" class="tag-cloud-link tag-link-10 tag-link-position-11" href="https://tech.gmogshd.com/tag/azure/" style="font-size: 8pt;">Azure</a>
+<a aria-label="Blockchain (1個の項目)" class="tag-cloud-link tag-link-11 tag-link-position-12" href="https://tech.gmogshd.com/tag/blockchain/" style="font-size: 8pt;">Blockchain</a>
+<a aria-label="C2PA (3個の項目)" class="tag-cloud-link tag-link-12 tag-link-position-13" href="https://tech.gmogshd.com/tag/c2pa/" style="font-size: 11.620689655172pt;">C2PA</a>
+<a aria-label="ChatGPT (1個の項目)" class="tag-cloud-link tag-link-13 tag-link-position-14" href="https://tech.gmogshd.com/tag/chatgpt/" style="font-size: 8pt;">ChatGPT</a>
+<a aria-label="CI/CD (2個の項目)" class="tag-cloud-link tag-link-14 tag-link-position-15" href="https://tech.gmogshd.com/tag/ci-cd/" style="font-size: 10.172413793103pt;">CI/CD</a>
+<a aria-label="cloud (1個の項目)" class="tag-cloud-link tag-link-15 tag-link-position-16" href="https://tech.gmogshd.com/tag/cloud/" style="font-size: 8pt;">cloud</a>
+<a aria-label="Cloudstack (1個の項目)" class="tag-cloud-link tag-link-16 tag-link-position-17" href="https://tech.gmogshd.com/tag/cloudstack/" style="font-size: 8pt;">Cloudstack</a>
+<a aria-label="Docker (3個の項目)" class="tag-cloud-link tag-link-17 tag-link-position-18" href="https://tech.gmogshd.com/tag/docker/" style="font-size: 11.620689655172pt;">Docker</a>
+<a aria-label="Drone (2個の項目)" class="tag-cloud-link tag-link-18 tag-link-position-19" href="https://tech.gmogshd.com/tag/drone/" style="font-size: 10.172413793103pt;">Drone</a>
+<a aria-label="ECS (1個の項目)" class="tag-cloud-link tag-link-19 tag-link-position-20" href="https://tech.gmogshd.com/tag/ecs/" style="font-size: 8pt;">ECS</a>
+<a aria-label="Ethereum (1個の項目)" class="tag-cloud-link tag-link-20 tag-link-position-21" href="https://tech.gmogshd.com/tag/ethereum/" style="font-size: 8pt;">Ethereum</a>
+<a aria-label="eVTOL (1個の項目)" class="tag-cloud-link tag-link-21 tag-link-position-22" href="https://tech.gmogshd.com/tag/evtol/" style="font-size: 8pt;">eVTOL</a>
+<a aria-label="Fargate (1個の項目)" class="tag-cloud-link tag-link-22 tag-link-position-23" href="https://tech.gmogshd.com/tag/fargate/" style="font-size: 8pt;">Fargate</a>
+<a aria-label="Flask (1個の項目)" class="tag-cloud-link tag-link-23 tag-link-position-24" href="https://tech.gmogshd.com/tag/flask/" style="font-size: 8pt;">Flask</a>
+<a aria-label="Gaussian Splatting (1個の項目)" class="tag-cloud-link tag-link-24 tag-link-position-25" href="https://tech.gmogshd.com/tag/gaussian-splatting/" style="font-size: 8pt;">Gaussian Splatting</a>
+<a aria-label="Hypeledger (1個の項目)" class="tag-cloud-link tag-link-25 tag-link-position-26" href="https://tech.gmogshd.com/tag/hypeledger/" style="font-size: 8pt;">Hypeledger</a>
+<a aria-label="Hyperledger (20個の項目)" class="tag-cloud-link tag-link-26 tag-link-position-27" href="https://tech.gmogshd.com/tag/hyperledger/" style="font-size: 20.310344827586pt;">Hyperledger</a>
+<a aria-label="Iac (1個の項目)" class="tag-cloud-link tag-link-27 tag-link-position-28" href="https://tech.gmogshd.com/tag/iac/" style="font-size: 8pt;">Iac</a>
+<a aria-label="Identity (1個の項目)" class="tag-cloud-link tag-link-28 tag-link-position-29" href="https://tech.gmogshd.com/tag/identity/" style="font-size: 8pt;">Identity</a>
+<a aria-label="Identity Wallet (1個の項目)" class="tag-cloud-link tag-link-29 tag-link-position-30" href="https://tech.gmogshd.com/tag/identity-wallet/" style="font-size: 8pt;">Identity Wallet</a>
+<a aria-label="iOS (1個の項目)" class="tag-cloud-link tag-link-30 tag-link-position-31" href="https://tech.gmogshd.com/tag/ios/" style="font-size: 8pt;">iOS</a>
+<a aria-label="IoT (1個の項目)" class="tag-cloud-link tag-link-31 tag-link-position-32" href="https://tech.gmogshd.com/tag/iot/" style="font-size: 8pt;">IoT</a>
+<a aria-label="JAMStack (1個の項目)" class="tag-cloud-link tag-link-32 tag-link-position-33" href="https://tech.gmogshd.com/tag/jamstack/" style="font-size: 8pt;">JAMStack</a>
+<a aria-label="Java (1個の項目)" class="tag-cloud-link tag-link-33 tag-link-position-34" href="https://tech.gmogshd.com/tag/java/" style="font-size: 8pt;">Java</a>
+<a aria-label="JOSE (1個の項目)" class="tag-cloud-link tag-link-34 tag-link-position-35" href="https://tech.gmogshd.com/tag/jose/" style="font-size: 8pt;">JOSE</a>
+<a aria-label="JWT (2個の項目)" class="tag-cloud-link tag-link-35 tag-link-position-36" href="https://tech.gmogshd.com/tag/jwt/" style="font-size: 10.172413793103pt;">JWT</a>
+<a aria-label="KERI (2個の項目)" class="tag-cloud-link tag-link-36 tag-link-position-37" href="https://tech.gmogshd.com/tag/keri/" style="font-size: 10.172413793103pt;">KERI</a>
+<a aria-label="Node.js (1個の項目)" class="tag-cloud-link tag-link-37 tag-link-position-38" href="https://tech.gmogshd.com/tag/node-js/" style="font-size: 8pt;">Node.js</a>
+<a aria-label="OID4VC (1個の項目)" class="tag-cloud-link tag-link-38 tag-link-position-39" href="https://tech.gmogshd.com/tag/oid4vc/" style="font-size: 8pt;">OID4VC</a>
+<a aria-label="Open Wallet Foundation (1個の項目)" class="tag-cloud-link tag-link-39 tag-link-position-40" href="https://tech.gmogshd.com/tag/open-wallet-foundation/" style="font-size: 8pt;">Open Wallet Foundation</a>
+<a aria-label="PlayCanvas (1個の項目)" class="tag-cloud-link tag-link-40 tag-link-position-41" href="https://tech.gmogshd.com/tag/playcanvas/" style="font-size: 8pt;">PlayCanvas</a>
+<a aria-label="Plesk (2個の項目)" class="tag-cloud-link tag-link-41 tag-link-position-42" href="https://tech.gmogshd.com/tag/plesk/" style="font-size: 10.172413793103pt;">Plesk</a>
+<a aria-label="Python (1個の項目)" class="tag-cloud-link tag-link-42 tag-link-position-43" href="https://tech.gmogshd.com/tag/python/" style="font-size: 8pt;">Python</a>
+<a aria-label="RaspberryPi (4個の項目)" class="tag-cloud-link tag-link-43 tag-link-position-44" href="https://tech.gmogshd.com/tag/raspberrypi/" style="font-size: 12.827586206897pt;">RaspberryPi</a>
+<a aria-label="Serverless (2個の項目)" class="tag-cloud-link tag-link-44 tag-link-position-45" href="https://tech.gmogshd.com/tag/serverless/" style="font-size: 10.172413793103pt;">Serverless</a>
+<a aria-label="Shap-E (1個の項目)" class="tag-cloud-link tag-link-45 tag-link-position-46" href="https://tech.gmogshd.com/tag/shap-e/" style="font-size: 8pt;">Shap-E</a>
+<a aria-label="SSI (4個の項目)" class="tag-cloud-link tag-link-46 tag-link-position-47" href="https://tech.gmogshd.com/tag/ssi/" style="font-size: 12.827586206897pt;">SSI</a>
+<a aria-label="Stablecoin (1個の項目)" class="tag-cloud-link tag-link-47 tag-link-position-48" href="https://tech.gmogshd.com/tag/stablecoin/" style="font-size: 8pt;">Stablecoin</a>
+<a aria-label="Swift (1個の項目)" class="tag-cloud-link tag-link-48 tag-link-position-49" href="https://tech.gmogshd.com/tag/swift/" style="font-size: 8pt;">Swift</a>
+<a aria-label="SwiftUI (1個の項目)" class="tag-cloud-link tag-link-49 tag-link-position-50" href="https://tech.gmogshd.com/tag/swiftui/" style="font-size: 8pt;">SwiftUI</a>
+<a aria-label="Terraform (1個の項目)" class="tag-cloud-link tag-link-50 tag-link-position-51" href="https://tech.gmogshd.com/tag/terraform/" style="font-size: 8pt;">Terraform</a>
+<a aria-label="UIKit (1個の項目)" class="tag-cloud-link tag-link-51 tag-link-position-52" href="https://tech.gmogshd.com/tag/uikit/" style="font-size: 8pt;">UIKit</a>
+<a aria-label="Verifiable Credentials (28個の項目)" class="tag-cloud-link tag-link-52 tag-link-position-53" href="https://tech.gmogshd.com/tag/verifiable-credentials/" style="font-size: 22pt;">Verifiable Credentials</a>
+<a aria-label="Vue.js (2個の項目)" class="tag-cloud-link tag-link-53 tag-link-position-54" href="https://tech.gmogshd.com/tag/vue-js/" style="font-size: 10.172413793103pt;">Vue.js</a>
+<a aria-label="W3C DIDs (26個の項目)" class="tag-cloud-link tag-link-54 tag-link-position-55" href="https://tech.gmogshd.com/tag/w3c-dids/" style="font-size: 21.637931034483pt;">W3C DIDs</a>
+<a aria-label="Web5 (2個の項目)" class="tag-cloud-link tag-link-55 tag-link-position-56" href="https://tech.gmogshd.com/tag/web5/" style="font-size: 10.172413793103pt;">Web5</a>
+<a aria-label="WebXR (1個の項目)" class="tag-cloud-link tag-link-56 tag-link-position-57" href="https://tech.gmogshd.com/tag/webxr/" style="font-size: 8pt;">WebXR</a>
+<a aria-label="x.509 (2個の項目)" class="tag-cloud-link tag-link-57 tag-link-position-58" href="https://tech.gmogshd.com/tag/x-509/" style="font-size: 10.172413793103pt;">x.509</a>
+<a aria-label="ZKP (1個の項目)" class="tag-cloud-link tag-link-58 tag-link-position-59" href="https://tech.gmogshd.com/tag/zkp/" style="font-size: 8pt;">ZKP</a>
+<a aria-label="ホラクラシー (1個の項目)" class="tag-cloud-link tag-link-59 tag-link-position-60" href="https://tech.gmogshd.com/tag/%e3%83%9b%e3%83%a9%e3%82%af%e3%83%a9%e3%82%b7%e3%83%bc/" style="font-size: 8pt;">ホラクラシー</a>
+<a aria-label="技術書典 (1個の項目)" class="tag-cloud-link tag-link-60 tag-link-position-61" href="https://tech.gmogshd.com/tag/%e6%8a%80%e8%a1%93%e6%9b%b8%e5%85%b8/" style="font-size: 8pt;">技術書典</a>
+<a aria-label="画像処理 (1個の項目)" class="tag-cloud-link tag-link-61 tag-link-position-62" href="https://tech.gmogshd.com/tag/%e7%94%bb%e5%83%8f%e5%87%a6%e7%90%86/" style="font-size: 8pt;">画像処理</a>
+<a aria-label="空飛ぶクルマ (2個の項目)" class="tag-cloud-link tag-link-62 tag-link-position-63" href="https://tech.gmogshd.com/tag/%e7%a9%ba%e9%a3%9b%e3%81%b6%e3%82%af%e3%83%ab%e3%83%9e/" style="font-size: 10.172413793103pt;">空飛ぶクルマ</a></div>
+</aside> </div>
+</div>
+</div>
+</div>
+<!--/menuBtn-->
+</div>
+</header>
+<!--/l-header-->
+<!--l-headerBottom-->
+<div class="l-headerBottom">
+</div>
+<!--l-headerBottom-->
+<div class="wider">
+<div class="breadcrumb"><ul class="breadcrumb__list container"><li class="breadcrumb__item icon-home"><a href="../">HOME</a></li><li class="breadcrumb__item"><a href="../category/ai/">AI</a></li><li class="breadcrumb__item breadcrumb__item-current"><a href="./">AIによるコードレビューでより良いコード品質を提供する方法を考える</a></li></ul></div> </div>
+<!--l-wrapper-->
+<div class="l-wrapper">
+<!--l-main-->
+<main class="l-main l-main-wide700">
+<div class="dividerBottom">
+<h1 class="heading heading-primary">AIによるコードレビューでより良いコード品質を提供する方法を考える</h1>
+<ul class="dateList dateList-main">
+<li class="dateList__item icon-clock">2025-05-01</li>
+<li class="dateList__item icon-folder"><a href="../category/ai/" rel="category tag">AI</a>, <a href="../category/programming/" rel="category tag">Programming</a></li>
+<li class="dateList__item icon-eye">1881回</li>
+<li class="dateList__item icon-bubble2" title="コメント数">0件</li>
+</ul>
+<div class="eyecatch eyecatch-main">
+<span class="eyecatch__cat eyecatch__cat-big cc-bg13"><a href="../category/ai/">AI</a></span> <span class="eyecatch__link">
+<img alt="" class="attachment-icatch768 size-icatch768 wp-post-image" decoding="async" fetchpriority="high" height="436" src="../wp-content/uploads/2025/05/codereview-ai-thumbnail-768x436.png" width="768"/> </span>
+</div>
+<!--postContents-->
+<div class="postContents">
+<aside class="social-top"><ul class="socialList socialList-type02">
+<li class="socialList__item"><a class="socialList__link icon-facebook" href="http://www.facebook.com/sharer.php?u=https%3A%2F%2Ftech.gmogshd.com%2Faicodereview%2F&amp;t=AI%E3%81%AB%E3%82%88%E3%82%8B%E3%82%B3%E3%83%BC%E3%83%89%E3%83%AC%E3%83%93%E3%83%A5%E3%83%BC%E3%81%A7%E3%82%88%E3%82%8A%E8%89%AF%E3%81%84%E3%82%B3%E3%83%BC%E3%83%89%E5%93%81%E8%B3%AA%E3%82%92%E6%8F%90%E4%BE%9B%E3%81%99%E3%82%8B%E6%96%B9%E6%B3%95%E3%82%92%E8%80%83%E3%81%88%E3%82%8B" target="_blank" title="Facebook"></a></li><li class="socialList__item"><a class="socialList__link icon-twitter" href="http://twitter.com/intent/tweet?text=AI%E3%81%AB%E3%82%88%E3%82%8B%E3%82%B3%E3%83%BC%E3%83%89%E3%83%AC%E3%83%93%E3%83%A5%E3%83%BC%E3%81%A7%E3%82%88%E3%82%8A%E8%89%AF%E3%81%84%E3%82%B3%E3%83%BC%E3%83%89%E5%93%81%E8%B3%AA%E3%82%92%E6%8F%90%E4%BE%9B%E3%81%99%E3%82%8B%E6%96%B9%E6%B3%95%E3%82%92%E8%80%83%E3%81%88%E3%82%8B&amp;https%3A%2F%2Ftech.gmogshd.com%2Faicodereview%2F&amp;url=https%3A%2F%2Ftech.gmogshd.com%2Faicodereview%2F" target="_blank" title="Twitter"></a></li></ul>
+</aside>
+<section class="content partsH2-4 partsH3-61">
+<p>こんにちは。GMOグローバルサイン・ホールディングスの城戸（<a class="wp-editor-md-post-content-link" href="https://x.com/sutobu000">@sutobu000</a>）です。<br/>
+普段はビジュアルシステムの研究開発やインハウスでの映像制作・配信を担当しています。</p>
+<p>コードレビューは、ソフトウェア開発において品質を保証するための重要なプロセスです。しかし、多くの組織ではレビューに費やす時間や人的リソースの確保に課題を抱えています。<br/>
+本記事では、AIを活用したコードレビューの可能性について、オライリー出版の「リーダブルコード」の原則を踏まえながら探っていきます。具体的には、AIと人間それぞれの強みを活かしたハイブリッドアプローチを提案し、ClaudeとGeminiを使った実例も紹介します。これにより、コードレビューの効率化と品質向上を同時に実現する方法を解説していきます。</p>
+<div class="outline">
+<span class="outline__title">目次</span>
+<input class="outline__toggle" id="outline__toggle" type="checkbox"/>
+<label class="outline__switch" for="outline__toggle"></label>
+<ul class="outline__list outline__list-2"><li class="outline__item"><a class="outline__link" href="#outline_1__1"><span class="outline__number">1</span> コードレビューとは</a></li><li class="outline__item"><a class="outline__link" href="#outline_1__2"><span class="outline__number">2</span> コードレビューの価値</a></li><li class="outline__item"><a class="outline__link" href="#outline_1__3"><span class="outline__number">3</span> コードレビューの課題</a></li><li class="outline__item"><a class="outline__link" href="#outline_1__4"><span class="outline__number">4</span> リーダブルコードの観点</a></li><li class="outline__item"><a class="outline__link" href="#outline_1__5"><span class="outline__number">5</span> AIによるコードレビューの可能性</a><ul class="outline__list outline__list-3"><li class="outline__item"><a class="outline__link" href="#outline_1__5_1"><span class="outline__number">5.1</span> AIによるレビュアーが特に得意とするもの</a></li><li class="outline__item"><a class="outline__link" href="#outline_1__5_2"><span class="outline__number">5.2</span> 人間のレビュアーが得意とするもの</a></li></ul></li><li class="outline__item"><a class="outline__link" href="#outline_1__6"><span class="outline__number">6</span> AIと人間の協働によるコードレビュー</a></li><li class="outline__item"><a class="outline__link" href="#outline_1__7"><span class="outline__number">7</span> 実際にAIによるコードレビューを試してみた</a><ul class="outline__list outline__list-3"><li class="outline__item"><a class="outline__link" href="#outline_1__7_1"><span class="outline__number">7.1</span> Claude</a></li><li class="outline__item"><a class="outline__link" href="#outline_1__7_2"><span class="outline__number">7.2</span> Gemini</a></li></ul></li><li class="outline__item"><a class="outline__link" href="#outline_1__8"><span class="outline__number">8</span> まとめ</a></li></ul>
+</div><h2 id="outline_1__1">コードレビューとは</h2>
+<p>コードレビューとは、開発者が書いたコードを他の開発者が検査し、フィードバックを提供するプロセスです。<br/>
+主なレビュー方法には以下のようなものがあります</p>
+<ul>
+<li><strong>ペアプログラミング</strong>：リアルタイムでのレビュー</li>
+<li><strong>フォーマルレビュー</strong>：計画的な会議形式のレビュー</li>
+<li><strong>プルリクエストベース</strong>：GitHubなどで行う非同期レビュー</li>
+<li><strong>ツール支援レビュー</strong>：静的解析ツールを活用したレビュー</li>
+</ul>
+<p>これらのレビュー方法のフローとしては大きな差はありませんが、基本的なフローは以下の通りです</p>
+<ol>
+<li>コード変更の提出</li>
+<li>レビュアーによる確認</li>
+<li>フィードバックの提供</li>
+<li>修正と再レビュー</li>
+<li>承認と取り込み</li>
+</ol>
+<p>他レビュー方法と比較するとペアプログラミングに関してはこのようなフローを行っている実感はないと思いますが、指示するナビゲーターとコードを記述するドライバーで行うもので、上記のフローを基に紐どいていくと、指示によりコードを記述し、ナビゲーターが確認しフィードバックも同時に行い、修正と再度レビューして承認するというようなフローをリアルタイムで行っているものと考えられます。</p>
+<p>このプロセスを通じて、コードの品質向上と知識共有が図られています。</p>
+<h2 id="outline_1__2">コードレビューの価値</h2>
+<p>複数メンバーによる開発においてコードレビューは必要不可欠なものになっています。<br/>
+一人が読みづらいコードを書いてしまうだけでも、全体に影響を及ぼしかねないものになる恐れがあります。<br/>
+そのような場合にコードレビューを行うことで、コード全体の品質が保たれ、コーディング知識の共有などによりチーム全体の向上にもつながっていきます。</p>
+<p>良いコードレビューには次のような価値があります</p>
+<ul>
+<li><strong>コード品質の向上</strong>：バグの早期発見、パフォーマンス改善</li>
+<li><strong>知識の共有とチーム学習</strong>：暗黙知の共有、技術向上</li>
+<li><strong>コーディング標準の維持</strong>：一貫性のあるコードベース</li>
+<li><strong>チーム文化の醸成と帰属意識</strong>：協力的な開発環境</li>
+<li><strong>技術的負債の蓄積防止</strong>：長期的なメンテナンス性の向上</li>
+</ul>
+<h2 id="outline_1__3">コードレビューの課題</h2>
+<p>コードレビューを行うことで様々なメリットがありましたが、メリットだけではありません。</p>
+<p>実際にレビューを導入する際には、以下のような課題が生じることがあります</p>
+<ul>
+<li><strong>レビューに費やす時間</strong>：貴重な開発リソースの消費</li>
+<li><strong>レビュー品質のばらつき</strong>：レビュアーの経験や知識による差</li>
+<li><strong>フィードバックの遅延</strong>：開発サイクルの長期化</li>
+<li><strong>主観的な判断と感情的摩擦</strong>：チーム間の不和</li>
+<li><strong>レビュアーの確保難</strong>：特に専門知識が必要な場合</li>
+</ul>
+<p>特にレビュー時間は貴重な開発リソースを消費するため、効率化の余地が大きいといえます。大規模な開発になればなるほどコードレビューに費やされるリソースは比例して増大していくものと思います。</p>
+<p>コードレビューを専門とする人がいれば話は変わりますが、多くの場合は開発を共にするチームメンバー間でレビューを分担しています。これにより、本来のコード開発時間が圧迫され、プロジェクトの進行速度に影響することも少なくありません。</p>
+<h2 id="outline_1__4">リーダブルコードの観点</h2>
+<p>今回はオライリーから出版されている「リーダブルコード」の観点を踏まえて今回のAIによるコードレビューに当てはめてみたいと思います。</p>
+<p>リーダブルコードが提唱するコードの原則は以下の通りです。</p>
+<p><em>「コードは他の人が最短期間で理解できるように書かなければならない」 – リーダブルコード</em></p>
+<p>複数メンバーによる開発においてコードが最短期間で理解できるようなものであることは、本質的な目的を表している原則だと思います。</p>
+<p>コードをレビューするためにはそのコードを理解することが必然になります。<br/>
+そのためリーダブルコードの原則のように、最短で理解できるようなコードを求めることはコードレビューにおいても大事な要素であると考えられます。</p>
+<p><a class="wp-editor-md-post-content-link" href="https://www.oreilly.co.jp/books/9784873115658/"><img alt="" decoding="async" src="../wp-content/uploads/2025/05/img-01-212x300.jpg"/></a></p>
+<p>リーダブルコードの核は「理解するまでにかかる時間」を短くすることにあります。<br/>
+単にコードが短いことより理解しやすいことを優先し、「他の意味と間違えられることはないか」を常に考えることが重要です。</p>
+<p>こうした基準を活用する価値として</p>
+<ul>
+<li>共通言語としての活用（「これはリーダブルコードの〇〇だね」）</li>
+<li>デザインパターンのカタログ的な考え方</li>
+<li>チーム全体のコード品質向上</li>
+</ul>
+<p>これらの原則は、AIによるコードレビューを考える上でも重要な指針となります。</p>
+<h2 id="outline_1__5">AIによるコードレビューの可能性</h2>
+<p>コードレビューの課題としてレビューに費やされるリソースの確保などが主になります。<br/>
+その課題をAIを使って解決し、コードレビューの効率化を計れる可能性を考えてみます。</p>
+<h3 id="outline_1__5_1">AIによるレビュアーが特に得意とするもの</h3>
+<p>AIは人間が処理するには時間がかかる単純作業などを短時間で処理することができるのがメリットと思います。<br/>
+現にデータをまとめる際などにはAIを通してデータの整理を行ったり、日常業務などでも活用されていると思います。</p>
+<p>今回のコードレビューにおいても同じように活用はできるものと考えています。</p>
+<p>AIは以下の点で特に効果を発揮します</p>
+<ul>
+<li><strong>パターン認識と一貫性チェック</strong>：コーディング規約への準拠</li>
+<li><strong>大量のコードの高速処理</strong>：人間よりも多くのコードを短時間で分析</li>
+<li><strong>ベストプラクティスとの比較</strong>：既知のパターンとの照合</li>
+<li><strong>24時間365日稼働可能</strong>：時間的制約のない対応</li>
+</ul>
+<p>パターン認識と一貫性チェック、大量コードの高速処理は大きなメリットと思います。<br/>
+コードレビューの課題であった時間的リソースの確保の問題を大幅に解決できるものになり得ますね。</p>
+<h3 id="outline_1__5_2">人間のレビュアーが得意とするもの</h3>
+<p>一方で、人間のレビュアーは以下の点で優れていると考えられます</p>
+<ul>
+<li><strong>コンテキストの理解</strong>：プロジェクト背景や開発経緯の理解</li>
+<li><strong>意図の把握</strong>：コードの目的と実装の一致</li>
+<li><strong>ビジネス要件との整合性</strong>：機能的要件の満足度</li>
+<li><strong>創造的な代替案の提示</strong>：より良い設計の提案</li>
+</ul>
+<p>コンテキストの理解などAIでは考慮ができづらい内容については、人間によるコードレビューが必要になってくるものと思います。<br/>
+もちろん進化し続けているAIが補ってくることも考えられますが、意図しないコードレビューが行われる可能性も考えられるため少なくとも人間によるレビューは必要になってくるのではないかと考えています。</p>
+<h2 id="outline_1__6">AIと人間の協働によるコードレビュー</h2>
+<p>AIと人間によるコードレビューについてそれぞれの強みについてまとめてみましたが、AIによる時間的リソースの確保ができたりとメリットはありました。一方で人間じゃないと確認できないようなコンテキストの理解などはまだまだ人間によるコードレビューが必要になるという印象です。</p>
+<p>どちらか一方だけでコードレビューをすることはまだ難しいという点から、AIと人間それぞれの強みを活かした協働モデルとして、以下のようなフローが考えてみました</p>
+<ol>
+<li><strong>AIによる自動レビュー</strong>：基本的なエラーや一貫性の問題を自動チェック</li>
+<li><strong>開発者によるAIフィードバックへの対応</strong>：機械的な問題の修正</li>
+<li><strong>人間によるフォーカスを絞ったレビュー</strong>：コンテキストや意図の理解など</li>
+<li><strong>AIモデルへのフィードバック</strong>：より精度の高い自動レビューへつなげる</li>
+</ol>
+<p>どちらの強みも踏まえたコードレビューの協働モデルは、AIによる大量のコード高速処理や一貫性チェックといった、人間が時間を費やしてしまうものを対応してもらい、以降のコンテキストや要件の整合性など人間が確認するべき内容についてレビューするようなフローになってくるものと思います。<br/>
+全体的なコード品質をAIでレビューし、整理されたコードを基に人間によるコードレビューを行うことでより品質の高いコードレビューを提供できるようになるのではないかと思います。</p>
+<h2 id="outline_1__7">実際にAIによるコードレビューを試してみた</h2>
+<p>先の協働モデルを行うために、AIに先述したリーダブルコードの要約をナレッジとして登録し、AIによるコードレビューを試してみます。</p>
+<p>今回は以下を利用しました。</p>
+<ul>
+<li>Claude 3.7 Sonnet</li>
+<li>Gemini 2.0 Flash</li>
+<li><a class="wp-editor-md-post-content-link" href="https://gist.github.com/AKB428/b8970cea987577ec93c2">リーダブルコードの要約 (AKB428さんによる要約)</a></li>
+</ul>
+<h3 id="outline_1__7_1">Claude</h3>
+<p>簡単なコードレビューを試す方法に、Claudeには <a class="wp-editor-md-post-content-link" href="https://support.anthropic.com/ja/articles/9517075-%E3%83%97%E3%83%AD%E3%82%B8%E3%82%A7%E3%82%AF%E3%83%88%E3%81%A8%E3%81%AF%E4%BD%95%E3%81%A7%E3%81%99%E3%81%8B">プロジェクト</a> という機能があります。</p>
+<blockquote><p>
+  プロジェクトは、Claude ProまたはClaude for Workプランのユーザーが、独自のチャット履歴とナレッジベースを持つ自己完結型のワークスペースを作成できるようにします。各プロジェクト内で、ドキュメントをアップロードし、コンテキストを提供し、Claudeと集中的なチャットを行うことができます
+</p></blockquote>
+<p>つまりは用意したドキュメントのコンテキストを提供して、それを基にチャットを行うことができるというものです。Claude Proプランが必要ではありますが、簡単な方法で行えるというところで今回はこちらを使用していきます。</p>
+<p>Claudeのクライアントからプロジェクトを作成し、プロジェクトナレッジを設定します。</p>
+<p><img alt="" decoding="async" src="../wp-content/uploads/2025/05/img-02.png"/></p>
+<p>先ほどのリーダブルコードの要約を読み込んでもらい、こちらから提示するコードに対してレビューをしてもらうような指示を与えています。</p>
+<p>簡単なコードで試してみます。<br/>
+以下のコードは、HTMLドキュメント内の空の入力フィールドを検索するJavaScript関数です。具体的には「input1」、「input2」というように連番のIDを持つ入力要素を順番に調べ、最初に見つかった空の入力フィールドに新しい値を設定します。<br/>
+シンプルですが、今回AIによるコードレビューの効果を確認するために、変数の使い方や制御フローに改善の余地があるものにしています。</p>
+<pre><code class="language-js line-numbers">var setFirstEmptyInput = function (new_value) {
+    var found = false;
+    var i = 1;
+    var elem = document.getElementById('input' + i);
+    while (elem !== null) {
+        if (elem.value === '') {
+            found = true;
+            break;
+        }
+        i++;
+        elem = document.getElementById('input' + i);
+    }
+    if (found) elem.value = new_value;
+    return elem;
+};
+</code></pre>
+<p>AIからは次のように返されます。</p>
+<hr/>
+<p><strong>リーダブルコードの観点からのコードレビュー</strong></p>
+<p>提示されたコードをリーダブルコードの原則に沿ってレビューします。</p>
+<p><strong>コードの分析</strong></p>
+<p>このコードは空の入力欄を見つけて値を設定する関数です。ID が “input1”, “input2” などの命名パターンに従った要素を順番に検索しています。</p>
+<p><strong>改善ポイント</strong></p>
+<ol>
+<li>制御フロー変数の使用<br/>
+<code>found</code> 変数はリーダブルコードでいう「<strong>制御フロー変数</strong>」の典型例です。このような変数はコードの流れを追いにくくします。</li>
+<li>重複コード<br/>
+<code>elem = document.getElementById('input' + i)</code> がループの外と中で2回出現しています。DRY（Don’t Repeat Yourself）原則に反しています。</li>
+<li>ブロック構造の不明瞭さ<br/>
+最後の <code>if (found)</code> が1行で書かれており、視覚的にブロック構造がわかりにくくなっています。</li>
+<li>関数の目的と名前の不一致<br/>
+関数名 <code>setFirstEmptyInput</code> は「最初の空入力欄を設定する」ことを示していますが、関数は設定した要素を返しています。名前と振る舞いが完全に一致していません。</li>
+</ol>
+<p><strong>リファクタリング提案</strong></p>
+<pre><code class="language-javascript line-numbers">var setFirstEmptyInput = function (new_value) { 
+   for (var i = 1; true; i++) {
+      var elem = document.getElementById('input' + i); 
+
+      // 要素が見つからなければ検索終了
+      if (elem === null) {
+         return null; // 空の入力欄が見つからなかった
+      }
+
+      // 空の入力欄が見つかったら値を設定して返す
+      if (elem.value === '') { 
+         elem.value = new_value; 
+         return elem; 
+      }
+   } 
+};
+</code></pre>
+<p><strong>改善の説明</strong></p>
+<ol>
+<li><strong>ガード節の適用</strong>: 早期リターンを使って制御フローをシンプルにしました</li>
+<li><strong>制御フロー変数の除去</strong>: <code>found</code> 変数を完全に除去しました</li>
+<li><strong>whileループからforループへ</strong>: 変数の初期化とインクリメントを1か所にまとめました</li>
+<li><strong>コードの重複を排除</strong>: 要素の検索を一か所にまとめました</li>
+<li><strong>適切なコメント</strong>: コードの意図を明確にするコメントを追加しました</li>
+<li><strong>改行と空白</strong>: 視覚的に処理の区分を示す空白行を入れました</li>
+</ol>
+<p><strong>追加の提案</strong></p>
+<p>関数名と戻り値の一貫性を高めるためには、次のいずれかの対応も検討できます</p>
+<ol>
+<li>関数名を <code>findAndSetFirstEmptyInput</code> に変更して、要素を検索して設定する目的を明確にする</li>
+<li>または、設定が成功したかどうかのブール値を返す形に変更して、関数名との一致を高める</li>
+</ol>
+<p>これらの改善により、「コードを理解するための時間」が短縮され、メンテナンス性が向上します。</p>
+<hr/>
+<p>上記のようにリーダブルコードの要約の観点に則ってレビューをしてくれました。<br/>
+簡単なコードではありましたが、大量なコードでも同様な結果を得られました。</p>
+<h3 id="outline_1__7_2">Gemini</h3>
+<p>GeminiにもClaudeのプロジェクトと同じような機能に <a class="wp-editor-md-post-content-link" href="https://support.google.com/gemini/answer/15236405?hl=ja">Gem</a> があります。</p>
+<blockquote><p>
+  目的と設定に関するすべての情報を含めて Gem を作成するか、特定のアクション用に作られたプリメイド Gem を使用すれば、同じような指示で特定のトピックについて調べる際の手間を減らすことができます。独自のニーズに合わせて個別の Gem を作成し、それを再利用して Gemini アプリでのプロンプトと質問を簡略化できます。
+</p></blockquote>
+<p>ClaudeはProなど有料プランでないとプロジェクトという機能が使えないものでしたが、GeminiのGemは無償で利用することができますので、より簡単に試しやすいと思います。</p>
+<p>Claudeのプロジェクトと同じようにGeminiのGemでも指示を設定します。</p>
+<p><img alt="" decoding="async" src="../wp-content/uploads/2025/05/img-03.png"/></p>
+<p>先ほどと同じように簡単なコードで試してみます。</p>
+<p>以下のコードをチャットします。</p>
+<pre><code class="language-js line-numbers">var setFirstEmptyInput = function (new_value) {
+    var found = false;
+    var i = 1;
+    var elem = document.getElementById('input' + i);
+    while (elem !== null) {
+        if (elem.value === '') {
+            found = true;
+            break;
+        }
+        i++;
+        elem = document.getElementById('input' + i);
+    }
+    if (found) elem.value = new_value;
+    return elem;
+};
+</code></pre>
+<p>AIからは次のように返されます。</p>
+<hr/>
+<p>はい、承知いたしました。「リーダブルコード」の考え方に則って、提示されたJavaScriptのコードをレビューします。</p>
+<p>このコードは、最初に値が空のinput要素を探し、そこに<code>new_value</code>を設定する関数のようですね。</p>
+<p><strong>レビューポイント</strong></p>
+<ol>
+<li><strong>制御フロー変数の削除 (9章)</strong>: <code>found</code> 変数は、ループ内で空のinput要素が見つかったかどうかを示す制御フロー変数として使われています。ループを途中で抜ける <code>break</code> 文と組み合わせることで、この変数を削除し、より直接的なコードにできます。
+</li>
+<li>
+<p><strong>変数のスコープを縮める (9章)</strong>: <code>elem</code> 変数は <code>while</code> ループの外でも宣言されていますが、ループ内でのみ使用されます。変数のスコープをループ内に限定することで、コードの可読性と保守性を向上させることができます。</p>
+</li>
+<li>
+<p><strong>早期リターンによるネストの削減 (7章)</strong>: 空のinput要素が見つかった場合、すぐに値を設定して関数からリターンすることで、<code>if (found)</code> のブロックをなくし、ネストを浅くできます。また、要素が見つからなかった場合の処理も明確にできます。</p>
+</li>
+<li>
+<p><strong>マジックナンバーの排除 (該当する場合)</strong>: <code>'input' + i</code> のような文字列結合は、input要素のID生成規則がコード中に直接書かれているため、変更があった場合に複数の箇所を修正する必要があります。もしこの規則が複数箇所で使われている場合は、定数として定義することを検討しても良いでしょう。</p>
+</li>
+</ol>
+<p><strong>改善案</strong></p>
+<p>上記の点を踏まえ、コードを以下のように改善できます。</p>
+<pre><code class="language-javascript line-numbers">var setFirstEmptyInput = function (new_value) {
+    var i = 1;
+    while (true) {
+        var elem = document.getElementById('input' + i);
+        if (elem === null) {
+            return null; // 見つからなかった場合を明示的に返す
+        }
+        if (elem.value === '') {
+            elem.value = new_value;
+            return elem;
+        }
+        i++;
+    }
+};
+</code></pre>
+<p><strong>改善点</strong></p>
+<ul>
+<li><code>found</code> 変数を削除し、ループ内で条件が満たされたらすぐに <code>return</code> するように変更しました。</li>
+<li><code>elem</code> 変数のスコープを <code>while</code> ループ内に限定しました。</li>
+<li>無限ループ (<code>while (true)</code>) を使用し、要素が見つからなかった場合は <code>return null</code> で明示的に示すようにしました。これにより、ループの終了条件がより明確になります。</li>
+</ul>
+<p>この改善案は、元のコードよりも制御フローがシンプルになり、変数の役割が明確になるため、より理解しやすいコードになったと考えられます。</p>
+<p>もし、input要素のID生成規則が複雑である場合や、他の場所でも使用されている場合は、その規則を定数として定義することを検討してみてください。例えば以下のようになります。</p>
+<pre><code class="language-javascript line-numbers">const INPUT_ID_PREFIX = 'input';
+
+var setFirstEmptyInput = function (new_value) {
+    var i = 1;
+    while (true) {
+        var elem = document.getElementById(INPUT_ID_PREFIX + i);
+        if (elem === null) {
+            return null;
+        }
+        if (elem.value === '') {
+            elem.value = new_value;
+            return elem;
+        }
+        i++;
+    }
+};
+</code></pre>
+<p>このようにすることで、ID生成規則の変更に強く、保守性の高いコードになります。</p>
+<p>いかがでしょうか？このレビューが、よりリーダブルなコードを書くための一助となれば幸いです。他に気になる点や、さらにレビューしてほしいコードがあれば、遠慮なくお申し付けください。</p>
+<hr/>
+<p>GeminiでもClaudeと同じようにリーダブルコードの要約に則ってレビューしてくれていることがわかります。</p>
+<p>ClaudeとGeminiの双方からアウトプットされたコードには、多少の違いはあるものの改善点はおおよそ同様に示されているものと思います。</p>
+<p>このようにAIで一貫性やパターン認識を事前にチェックしてもらい、その後から人間によるコードレビューを行うというフローを実施することで、時間的リソースの確保ができるかつコードレビュー品質も上げられるものと思います。</p>
+<h2 id="outline_1__8">まとめ</h2>
+<p>AIによるコードレビューは、人間のレビュアーを完全に置き換えるものではなく、むしろ補完するものとして考えるべきだと思います。<br/>
+AIが機械的かつ一貫性のあるチェックを担当し、人間のレビュアーはより文脈に依存する部分に集中することで、コードレビューの効率と品質の両方を向上させることが期待できるものになっていくと思います。<br/>
+特に技術標準化を進める上では、AIによるコードレビューは大きな助けとなると思います。新規事業の立ち上げ時や既存プロジェクトの移行時などに、一貫したコード品質を維持することが容易になってくるのではないかと思います。</p>
+<p>実際に導入するステップとしては以下のようなフローになると思います。</p>
+<ol>
+<li><strong>AIレビューツールの選定</strong>: GitHub Copilot, Claude, Geminiなど目的に合ったツールを選ぶ</li>
+<li><strong>レビュー基準の設定</strong>: リーダブルコードなどの原則をAIに理解させる</li>
+<li><strong>ハイブリッドワークフローの確立</strong>: AI→人間の二段階レビュープロセスを構築する</li>
+<li><strong>継続的な改善</strong>: AIのフィードバックを記録し、精度を向上させる</li>
+</ol>
+<p>昨今では<a class="wp-editor-md-post-content-link" href="https://docs.github.com/ja/copilot/using-github-copilot/code-review/using-copilot-code-review">GitHub Copilotによるコードレビュー</a>も提供されています。<br/>
+プルリクエストしたコードに対してレビューしフィードバックをくれるといった機能もあり、導入もしやすくハードルを下げてくれているものになっています。</p>
+<p>AIによるコード生成自体はまだ発展途上の面もありますが、コードレビューという限定的な用途では、AIの強みを最大限に活かすことができます。今後もAIの進化とともに、より高度なコードレビューが可能になり、開発プロセス全体の効率化が進むことを期待しています！</p>
+</section>
+<aside class="social-bottom"><ul class="socialList socialList-type02">
+<li class="socialList__item"><a class="socialList__link icon-facebook" href="http://www.facebook.com/sharer.php?u=https%3A%2F%2Ftech.gmogshd.com%2Faicodereview%2F&amp;t=AI%E3%81%AB%E3%82%88%E3%82%8B%E3%82%B3%E3%83%BC%E3%83%89%E3%83%AC%E3%83%93%E3%83%A5%E3%83%BC%E3%81%A7%E3%82%88%E3%82%8A%E8%89%AF%E3%81%84%E3%82%B3%E3%83%BC%E3%83%89%E5%93%81%E8%B3%AA%E3%82%92%E6%8F%90%E4%BE%9B%E3%81%99%E3%82%8B%E6%96%B9%E6%B3%95%E3%82%92%E8%80%83%E3%81%88%E3%82%8B" target="_blank" title="Facebook"></a></li><li class="socialList__item"><a class="socialList__link icon-twitter" href="http://twitter.com/intent/tweet?text=AI%E3%81%AB%E3%82%88%E3%82%8B%E3%82%B3%E3%83%BC%E3%83%89%E3%83%AC%E3%83%93%E3%83%A5%E3%83%BC%E3%81%A7%E3%82%88%E3%82%8A%E8%89%AF%E3%81%84%E3%82%B3%E3%83%BC%E3%83%89%E5%93%81%E8%B3%AA%E3%82%92%E6%8F%90%E4%BE%9B%E3%81%99%E3%82%8B%E6%96%B9%E6%B3%95%E3%82%92%E8%80%83%E3%81%88%E3%82%8B&amp;https%3A%2F%2Ftech.gmogshd.com%2Faicodereview%2F&amp;url=https%3A%2F%2Ftech.gmogshd.com%2Faicodereview%2F" target="_blank" title="Twitter"></a></li></ul>
+</aside>
+</div>
+<!--/postContents-->
+<!-- 記事下CTA -->
+<div class="content postCta postcta-bg">
+</div>
+<!-- /記事下CTA -->
+<!-- Prev Next記事 -->
+<ul class="prevNext">
+<li class="prevNext__item prevNext__item-prev">
+<div class="eyecatch">
+<div class="prevNext__pop">前の記事</div>
+<a class="eyecatch__link" href="../try-to-issue-acdc/">
+<img alt="KERI Suiteを実装するオープンソースを利用してACDCの発行を試す" height="210" src="../wp-content/uploads/2024/10/keri-blog-1-375x210.png" width="375"/>
+<div class="prevNext__title">
+<span class="icon-clock">2025-04-08</span>
+<h3 class="heading heading-secondary">KERI Suiteを実装するオープンソースを利用してACDCの発行を試す</h3>
+</div>
+</a>
+</div>
+</li>
+<li class="prevNext__item prevNext__item-next">
+<div class="eyecatch">
+<div class="prevNext__pop">次の記事</div>
+<a class="eyecatch__link" href="../%E7%94%9F%E6%88%90ai%E3%82%92%E6%B4%BB%E7%94%A8%E3%81%97%E3%81%9F3d%E3%82%AD%E3%83%A3%E3%83%A9%E3%82%AF%E3%82%BF%E3%83%BC%E5%88%B6%E4%BD%9C%E3%81%AE%E5%8A%B9%E7%8E%87%E5%8C%96/">
+<img alt="生成AIを活用した3Dキャラクター制作の効率化" height="375" src="../wp-content/uploads/2025/05/c8399f8c-7952-495e-8aba-7ccd1e4d0025-375x375.jpg" width="375"/>
+<div class="prevNext__title">
+<span class="icon-clock">2025-05-21</span>
+<h3 class="heading heading-secondary">生成AIを活用した3Dキャラクター制作の効率化</h3>
+</div>
+</a>
+</div>
+</li>
+</ul>
+<!-- /Prev Next記事 -->
+<aside class="related"><h2 class="heading heading-sub">関連する記事</h2><ul class="related__list">
+<!-- 関連記事 -->
+<li class="related__item">
+<div class="eyecatch">
+<span class="eyecatch__cat cc-bg13"><a href="../category/ai/">AI</a></span> <a class="eyecatch__link" href="../catchup-eic-arf-2025/">
+<img alt="EUDIW ARF v2.0やEIC2025に関するキャッチアップ" height="211" src="../wp-content/uploads/2024/01/eyecatch-dec-id-3-375x211.jpg" width="375"/>
+</a>
+</div>
+<div class="archive__contents">
+<h3 class="heading heading-secondary">
+<a href="../catchup-eic-arf-2025/">EUDIW ARF v2.0やEIC2025に関するキャッチアップ</a>
+</h3>
+</div>
+</li>
+<!-- /関連記事 -->
+<!-- 関連記事 -->
+<li class="related__item">
+<div class="eyecatch">
+<span class="eyecatch__cat cc-bg13"><a href="../category/ai/">AI</a></span> <a class="eyecatch__link" href="../ai-agent-vc-poc/">
+<img alt="Verifiable CredentialsによるAIエージェント間の相互認証 ― VESS Labsさんとの共同実証のご紹介" height="250" src="../wp-content/uploads/2026/11/blog-ai-agent-vc-375x250.png" width="375"/>
+</a>
+</div>
+<div class="archive__contents">
+<h3 class="heading heading-secondary">
+<a href="../ai-agent-vc-poc/">Verifiable CredentialsによるAIエージェント間の相互認証 ― VESS Labsさんとの共同実証のご紹介</a>
+</h3>
+</div>
+</li>
+<!-- /関連記事 -->
+<!-- 関連記事 -->
+<li class="related__item">
+<div class="eyecatch">
+<span class="eyecatch__cat cc-bg84"><a href="../category/3dcg/">3DCG</a></span> <a class="eyecatch__link" href="../%E7%94%9F%E6%88%90ai%E3%82%92%E6%B4%BB%E7%94%A8%E3%81%97%E3%81%9F3d%E3%82%AD%E3%83%A3%E3%83%A9%E3%82%AF%E3%82%BF%E3%83%BC%E5%88%B6%E4%BD%9C%E3%81%AE%E5%8A%B9%E7%8E%87%E5%8C%96/">
+<img alt="生成AIを活用した3Dキャラクター制作の効率化" height="375" src="../wp-content/uploads/2025/05/c8399f8c-7952-495e-8aba-7ccd1e4d0025-375x375.jpg" width="375"/>
+</a>
+</div>
+<div class="archive__contents">
+<h3 class="heading heading-secondary">
+<a href="../%E7%94%9F%E6%88%90ai%E3%82%92%E6%B4%BB%E7%94%A8%E3%81%97%E3%81%9F3d%E3%82%AD%E3%83%A3%E3%83%A9%E3%82%AF%E3%82%BF%E3%83%BC%E5%88%B6%E4%BD%9C%E3%81%AE%E5%8A%B9%E7%8E%87%E5%8C%96/">生成AIを活用した3Dキャラクター制作の効率化</a>
+</h3>
+</div>
+</li>
+<!-- /関連記事 -->
+</ul></aside>
+<!-- コメント -->
+
+<!-- /コメント -->
+<!-- PVカウンター -->
+<!-- /PVカウンター -->
+</div>
+</main>
+<!--/l-main-->
+</div>
+<!--/l-wrapper-->
+<!-- schema -->
+
+<!-- /schema -->
+<!--l-footerTop-->
+<div class="l-footerTop">
+</div>
+<!--/l-footerTop-->
+<!--l-footer-->
+<footer class="l-footer">
+<div class="wider">
+<!--bottomFooter-->
+<div class="bottomFooter">
+<div class="container">
+<div class="bottomFooter__copyright">
+<div class="gmo-security-footer">
+<div class="gmo-security-footer__inner">
+<div class="logo-gmogshd">
+<a href="https://www.gmogshd.com/" rel="noopener noreferrer" target="_blank" title="GMOグローバルサイン・ホールディングス株式会社ウェブサイト">
+<img alt="GSHD Logo" src="../wp-content/uploads/2025/03/gshd_logo.png" width="287"/>
+</a>
+</div>
+<div class="sns-icons">
+<ul></ul>
+</div>
+</div>
+<div id="gmosecuritytag_parent"></div>
+</div>
+<div class="footer" style="justify-content: space-between;align-items: center;width: 100%;padding: 10px">
+<div style="flex: 1;justify-content: flex-end">
+<div id="ss_gmo_globalsign_secured_site_seal" style="width:100px;height:50px">
+
+</div>
+<span id="csi_siteseal_tag" style="margin: 0px 10px">
+<a id="csi_siteseal_profile_link">
+
+</a>
+</span>
+</div>
+</div>
+</div>
+</div>
+<a class="bottomFooter__topBtn" href="#top" id="bottomFooter__topBtn"></a>
+</div>
+<!--/bottomFooter-->
+</div>
+</footer>
+<!-- /l-footer -->
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- Global site tag (gtag.js) - Google Analytics -->
+
+
+<!--- GlobalSign SiteSeal --->
+
+<!--- gmo-cybersecurity SiteSeal --->
+
+<!-- GMOグループヘッダー -->
+
+<!-- GMOグループフッター -->
+
+<!-- Security Footer -->
+
+
+</body>
+</html>
