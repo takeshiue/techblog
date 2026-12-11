@@ -7,7 +7,7 @@ from urllib.parse import unquote, urlsplit
 from bs4 import BeautifulSoup
 
 
-BLOCKED = "script, iframe, audio, video, object, embed, form, base"
+BLOCKED = "script, iframe, audio, video, object, embed, form, base, meta[http-equiv]"
 ASSET_TAGS = {"img": "src", "link": "href", "source": "src"}
 
 
@@ -43,6 +43,8 @@ def inspect_page(page: Path, root: Path) -> list[str]:
                     problems.append(f"unavailable resource {parts[0]}")
         if node.name == "a" and (href := str(node.get("href", ""))):
             parsed = urlsplit(href)
+            if parsed.scheme and parsed.scheme not in {"http", "https", "mailto", "tel"}:
+                problems.append("contains a link with an unsupported scheme")
             if parsed.path and not (parsed.scheme or parsed.netloc) and not inspect_reference(href, page, root):
                 problems.append(f"unavailable local link {href}")
     return problems

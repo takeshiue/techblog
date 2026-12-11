@@ -1,0 +1,57 @@
+3dcg:
+  name: 3DCG
+  color: cc-bg84
+ai:
+  name: AI
+  color: cc-bg13
+backend:
+  name: Backend
+  color: cc-bg43
+blockchain:
+  name: Blockchain
+  color: cc-bg29
+decentralized-identity:
+  name: Decentralized Identity
+  color: cc-bg3
+decision-model:
+  name: Decision model
+  color: cc-bg103
+drone:
+  name: Drone
+  color: cc-bg60
+evtol:
+  name: eVTOL
+  color: cc-bg61
+frontend:
+  name: Frontend
+  color: cc-bg16
+general:
+  name: General
+  color: cc-bg15
+infra:
+  name: Infra
+  color: cc-bg83
+iot:
+  name: IoT
+  color: cc-bg8
+mobile:
+  name: Mobile
+  color: cc-bg49
+nft:
+  name: NFT
+  color: cc-bg30
+playcanvas:
+  name: PlayCanvas
+  color: cc-bg56
+programming:
+  name: Programming
+  color: cc-bg23
+security:
+  name: Security
+  color: cc-bg2
+voice:
+  name: voice
+  color: cc-bg101
+xr:
+  name: XR
+  color: cc-bg57

@@ -21,11 +21,16 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v6
-      - name: Check the publication directory
-        run: test -f site/index.html
+      - name: Build and check the static blog
+        run: |
+          python3 -m venv "$RUNNER_TEMP/blog-venv"
+          "$RUNNER_TEMP/blog-venv/bin/python" -m pip install -r requirements.txt
+          "$RUNNER_TEMP/blog-venv/bin/python" -m unittest discover -s tests -v
+          "$RUNNER_TEMP/blog-venv/bin/python" scripts/build_site.py --output "$RUNNER_TEMP/blog-site"
+          "$RUNNER_TEMP/blog-venv/bin/python" scripts/check_site.py "$RUNNER_TEMP/blog-site"
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v4
         with:
-          path: site
+          path: ${{ runner.temp }}/blog-site
       - uses: actions/deploy-pages@v4
         id: deployment

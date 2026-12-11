@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% import "card.html" as cards with context %}
+{% block main %}
+<div class="wider">
+  <div class="breadcrumb"><ul class="breadcrumb__list container">
+    <li class="breadcrumb__item icon-home"><a href="/">HOME</a></li>
+    {% set primary = article.categories[0] %}
+    <li class="breadcrumb__item"><a href="/category/{{ primary }}/">{{ categories[primary].name }}</a></li>
+    <li class="breadcrumb__item breadcrumb__item-current"><a href="{{ article.route }}">{{ article.title }}</a></li>
+  </ul></div>
+</div>
+<div class="l-wrapper">
+  <main class="l-main l-main-wide700">
+    <div class="dividerBottom">
+      <h1 class="heading heading-primary">{{ article.title }}</h1>
+      <ul class="dateList dateList-main">
+        <li class="dateList__item icon-clock">{{ article.published }}</li>
+        <li class="dateList__item icon-update">{{ article.updated }}</li>
+        {% for category in article.categories %}
+        <li class="dateList__item icon-folder"><a href="/category/{{ category }}/">{{ categories[category].name }}</a></li>
+        {% endfor %}
+      </ul>
+      {% if article.cover %}
+      <div class="eyecatch eyecatch-main">
+        <span class="eyecatch__cat eyecatch__cat-big {{ categories[primary].color }}"><a href="/category/{{ primary }}/">{{ categories[primary].name }}</a></span>
+        <span class="eyecatch__link"><img class="wp-post-image" src="{{ asset(article, article.cover) }}" alt=""></span>
+      </div>
+      {% endif %}
+      <div class="postContents">
+        <section class="content partsH2-4 partsH3-61">
+          {{ body }}
+        </section>
+      </div>
+      {% if older or newer %}
+      <ul class="prevNext">
+        {% if older %}<li class="prevNext__item prevNext__item-prev"><a href="{{ older.route }}">前の記事 {{ older.title }}</a></li>{% endif %}
+        {% if newer %}<li class="prevNext__item prevNext__item-next"><a href="{{ newer.route }}">次の記事 {{ newer.title }}</a></li>{% endif %}
+      </ul>
+      {% endif %}
+      {% if related %}
+      <aside class="related">
+        <h2 class="heading heading-primary">関連記事</h2>
+        <div class="archive">
+          {% for entry in related %}{{ cards.card(entry) }}{% endfor %}
+        </div>
+      </aside>
+      {% endif %}
+    </div>
+  </main>
+</div>
+{% endblock %}

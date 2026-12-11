@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% import "card.html" as cards with context %}
+{% block main %}
+<div class="l-wrapper">
+  <main class="l-main l-main-wide900">
+    {% if category %}
+    <div class="dividerBottom"><h1 class="heading heading-primary {{ category.color | replace('cc-bg', 'cc-ft') }}">{{ category.name }}</h1></div>
+    {% endif %}
+    <div class="dividerBottom">
+      <input class="controller__viewRadio" id="viewWide" name="controller__viewRadio" type="radio" value="viewWide">
+      <input checked class="controller__viewRadio" id="viewCard" name="controller__viewRadio" type="radio" value="viewCard">
+      <input class="controller__viewRadio" id="viewNormal" name="controller__viewRadio" type="radio" value="viewNormal">
+      <div class="archive">
+        {% for entry in articles %}{{ cards.card(entry) }}{% endfor %}
+      </div>
+      {% if navigation | length > 1 %}
+      <nav aria-label="ページ送り">
+        <ul class="pager">
+          {% if index > 0 %}<li class="pager__item pager__item-prev"><a href="{{ navigation[index-1] }}" rel="prev">前へ</a></li>{% endif %}
+          {% for page in navigation %}
+          {% if loop.index0 == index %}
+          <li class="pager__item pager__item-current"><span aria-current="page">{{ loop.index }}</span></li>
+          {% else %}
+          <li class="pager__item"><a href="{{ page }}">{{ loop.index }}</a></li>
+          {% endif %}
+          {% endfor %}
+          {% if index + 1 < navigation | length %}<li class="pager__item pager__item-next"><a href="{{ navigation[index+1] }}" rel="next">次へ</a></li>{% endif %}
+        </ul>
+      </nav>
+      {% endif %}
+    </div>
+  </main>
+</div>
+{% endblock %}

@@ -1,0 +1,21 @@
+{% macro card(entry) %}
+{% set primary = entry.categories[0] %}
+<article class="archive__item">
+  <div class="eyecatch">
+    <span class="eyecatch__cat {{ categories[primary].color }}"><a href="/category/{{ primary }}/">{{ categories[primary].name }}</a></span>
+    {% if entry.thumbnail or entry.cover %}
+    <a class="eyecatch__link" href="{{ entry.route }}">
+      <img class="attachment-icatch375 size-icatch375 wp-post-image" src="{{ asset(entry, entry.thumbnail or entry.cover) }}" alt="">
+    </a>
+    {% endif %}
+  </div>
+  <div class="archive__contents">
+    <ul class="dateList">
+      <li class="dateList__item icon-clock">{{ entry.published }}</li>
+      <li class="dateList__item icon-update">{{ entry.updated }}</li>
+    </ul>
+    <h2 class="heading heading-secondary"><a href="{{ entry.route }}">{{ entry.title }}</a></h2>
+    {% if entry.summary %}<p class="phrase phrase-secondary">{{ entry.summary }}</p>{% endif %}
+  </div>
+</article>
+{% endmacro %}

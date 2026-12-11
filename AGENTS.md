@@ -4,11 +4,11 @@
 
 ## 開発と検証
 
-- 配信対象は `site/`。公開 HTML と参照される静的素材を `scripts/export_site.py` で出力する。
-- ローカル配信は `python3 -m http.server 8768 --bind 127.0.0.1 --directory site`。
-- Phase 5 は `python3 -m py_compile scripts/export_site.py` で構文を確認し、公開対象のファイル・リンクを検査する。
+- 記事原稿は `articles/<担当者ID>/<記事スラッグ>/index.md`、記事画像は同じフォルダの `images/`、共通デザインは `theme/` に置く。
+- ビルドは `python3 scripts/build_site.py --output site`、ローカル配信は `python3 -m http.server 8768 --bind 127.0.0.1 --directory site`。
+- Phase 5 は `python3 -m py_compile scripts/build_site.py scripts/blog_urls.py scripts/check_site.py` と `python3 scripts/check_site.py site`。
 - Phase 6 は `docs/tests/` の計画に従い、ルートとプロジェクト配下の URL で動作を確認する。
 
 ## 公開
 
-GitHub Actions は `site/` のみを GitHub Pages に配信する。公開先の AWS と DNS の設定は `README.md` を参照する。
+GitHub Actions は記事原稿から静的サイトを生成・検査し、その出力を GitHub Pages に配信する。AWS と DNS の設定は `README.md` を参照する。
